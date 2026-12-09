@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="author" content="Chunshen Li">
+  <meta name="description" content="AI Use：Chunshen Li 关于在科研中使用 AI 的系列分享，涵盖 AI 工具的分工、协作与验证。">
+  <meta property="og:title" content="AI Use · Chunshen Li">
+  <meta property="og:description" content="关于在科研中使用 AI 的系列分享。">
+  <title>AI Use · Chunshen Li</title>
+  <link rel="canonical" href="https://cslee.cc/talks/ai-use/">
+  <link rel="icon" href="/images/avatar-icon.png" type="image/png">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Same theme preference as the homepage. */
+    try { if (localStorage.getItem('research-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
+  <style>
+    @font-face { font-family: Inter; src: url("/assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root {
+      --page: #fff; --soft: #f8f8f8; --text: #2f2f2f; --heading: #222; --muted: #686868;
+      --accent: #b03b3b; --accent-hover: #8c242d; --rule: #e5e5e5; --tint: #fbf1f1;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --page: #000; --soft: #161b22; --text: #e6edf3; --heading: #e6edf3; --muted: #a5aeb7;
+      --accent: #ed7676; --accent-hover: #ff9eab; --rule: #30363d; --tint: #2a191d;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box }
+    body { margin: 0; background: var(--page); color: var(--text); font: 1rem/1.7 Inter, "PingFang SC", "Microsoft YaHei", "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased }
+    a { color: var(--accent); text-decoration: none }
+    a:hover { color: var(--accent-hover) }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 16px 72px }
+    .crumb { font-size: .9rem; color: var(--muted) }
+    .crumb a { color: var(--muted) }
+    .crumb a:hover { color: var(--accent) }
+    h1 { margin: 28px 0 6px; color: var(--heading); font-size: 2.2rem; line-height: 1.2; letter-spacing: -.01em }
+    h1::after { content: ""; display: block; width: 64px; height: 3px; margin-top: 12px; background: var(--accent); border-radius: 2px }
+    .lede { margin: 18px 0 36px; color: var(--muted) }
+    .talks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule) }
+    .talk { border-bottom: 1px solid var(--rule) }
+    .talk a { display: grid; grid-template-columns: 3.2rem 1fr; gap: 4px 16px; padding: 22px 8px; color: inherit; border-radius: 6px }
+    .talk a:hover { background: var(--tint) }
+    .num { grid-row: span 3; color: var(--accent); font: 600 1.5rem/1.2 Inter, sans-serif; font-variant-numeric: tabular-nums }
+    .title { color: var(--heading); font-weight: 650; font-size: 1.15rem; line-height: 1.45 }
+    .talk a:hover .title { color: var(--accent) }
+    .sub { color: var(--text) }
+    .meta { color: var(--muted); font-size: .88rem }
+    footer { margin-top: 40px; color: var(--muted); font-size: .85rem }
+    @media (max-width: 520px) {
+      main { padding-top: 32px }
+      h1 { font-size: 1.8rem }
+      .talk a { grid-template-columns: 1fr; padding: 18px 4px }
+      .num { grid-row: auto; font-size: 1.1rem }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="crumb" aria-label="面包屑"><a href="/cn/">← Chunshen Li</a></nav>
+    <h1>AI Use</h1>
+    <p class="lede">关于在科研中使用 AI 的系列分享：怎样给 AI 分工、搭工作环境，以及怎样检查它的产出。</p>
+    <ol class="talks">
+      <li class="talk">
+        <a href="/talks/ai-use/01/">
+          <span class="num">01</span>
+          <span class="title">从“问 AI”到“当 PI”：组建 AI 科研团队</span>
+          <span class="sub">Codex、Claude Code 与 Antigravity 的分工、协作与验证</span>
+          <span class="meta">2026 · 幻灯片 22 页 · 含讲稿</span>
+        </a>
+      </li>
+    </ol>
+    <footer>© 2026 Chunshen Li</footer>
+  </main>
+</body>
+</html>

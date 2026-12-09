@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Chunshen Li">
+<meta name="description" content="AI Use 系列第 01 期：从“问 AI”到“当 PI”，组建 AI 科研团队——Codex、Claude Code 与 Antigravity 的分工、协作与验证。">
+<meta property="og:title" content="从“问 AI”到“当 PI” · AI Use 01">
+<meta property="og:description" content="Codex、Claude Code 与 Antigravity 的分工、协作与验证。">
+<link rel="canonical" href="https://cslee.cc/talks/ai-use/01/">
+<link rel="icon" href="/images/avatar-icon.png" type="image/png">
+<title>从问AI到当PI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a 16:9 stage paged by keyboard on wide screens; a scrolling stack of slide cards on phones. Swimlane motif = the four roles. */
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --surface2:#EEF1F6; --ink:#141A26; --muted:#5D6574; --line:#DCE1E9; --edge:#A9B1BE;
+  --accent:#2F6FDB; --accent-soft:#E2EBFB; --accent-ink:#1F4FA6;
+  --claude:#BC5A37; --gemini:#4A5FD6; --gpt:#16855A; --danger:#C2412D; --danger-soft:#FBE7E3; --warn:#9A6A12; --warn-soft:#F8EED9;
+  --code-bg:#1B2130; --code-ink:#E4E8F0; --code-muted:#93A0B8;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1218; --surface:#161B24; --surface2:#1E2430; --ink:#E7EBF2; --muted:#9AA3B3; --line:#2B3342; --edge:#5A6578;
+  --accent:#6F9DF2; --accent-soft:#1B2944; --accent-ink:#A9C4F7;
+  --claude:#E28A64; --gemini:#8D9BF3; --gpt:#4CC28F; --danger:#F07862; --danger-soft:#3A1F1B; --warn:#E3AE52; --warn-soft:#33291A;
+  --code-bg:#0B0F16; --code-ink:#E4E8F0; --code-muted:#8794AC; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1218; --surface:#161B24; --surface2:#1E2430; --ink:#E7EBF2; --muted:#9AA3B3; --line:#2B3342; --edge:#5A6578;
+  --accent:#6F9DF2; --accent-soft:#1B2944; --accent-ink:#A9C4F7;
+  --claude:#E28A64; --gemini:#8D9BF3; --gpt:#4CC28F; --danger:#F07862; --danger-soft:#3A1F1B; --warn:#E3AE52; --warn-soft:#33291A;
+  --code-bg:#0B0F16; --code-ink:#E4E8F0; --code-muted:#8794AC; color-scheme:dark}
+
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+a{color:var(--accent)}
+
+/* ---------- deck shell ---------- */
+.deck{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.stage{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(10,20,40,.05),0 18px 50px -28px rgba(10,20,50,.35);font-size:20px}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:2.1em 2.8em 2.2em}
+.slide.active{display:flex}
+.pnum{position:absolute;right:1.6em;bottom:1.1em;font-size:.62em;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.controls{display:flex;align-items:center;gap:6px;height:44px;color:var(--muted);font-size:13px}
+.controls button{background:var(--surface);border:1px solid var(--line);border-radius:8px;height:34px;min-width:34px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.controls button:hover{border-color:var(--edge);color:var(--ink)}
+.controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);transition:width .3s}
+.kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted)}
+
+/* fragments */
+[data-step]{transition:opacity .35s ease,transform .35s ease}
+.paged .slide [data-step]:not(.shown){opacity:0;transform:translateY(.35em);pointer-events:none}
+@media (prefers-reduced-motion:reduce){[data-step],.bar i,.flow *{transition:none!important}.paged .slide [data-step]:not(.shown){transform:none}}
+
+/* overlays */
+.overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(6px);z-index:20;display:flex;align-items:center;justify-content:center;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ov-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;max-width:860px;width:100%;max-height:86vh;overflow:auto}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:12px}
+.ov-grid button{text-align:left;background:var(--surface2);border:1px solid transparent;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.35}
+.ov-grid button b{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;font-variant-numeric:tabular-nums}
+.ov-grid button[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.notes-drawer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom,0px));width:min(860px,calc(100% - 32px));
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:15px;line-height:1.7;z-index:15;box-shadow:0 12px 40px -20px rgba(0,0,0,.4);max-height:40vh;overflow:auto}
+.notes-drawer h4{margin:0 0 4px;font-size:12px;color:var(--accent);letter-spacing:.06em}
+aside.notes{display:none}
+
+/* ---------- type & common ---------- */
+.eyebrow{font-size:.66em;font-weight:700;letter-spacing:.12em;color:var(--accent);margin:0}
+.h2-note{font-size:.42em;font-weight:400;color:var(--muted);margin-left:.9em;letter-spacing:0}
+h2{font-family:var(--serif);font-size:1.72em;line-height:1.25;margin:.2em 0 .75em;font-weight:700;letter-spacing:.01em;text-wrap:balance}
+.h2-note{font-family:var(--sans)}
+
+p{margin:0}
+.lead{font-size:.95em;color:var(--muted);line-height:1.6}
+.small{font-size:.7em;color:var(--muted);line-height:1.5}
+.grow{flex:1;min-height:0}
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+.cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9em}
+.card{background:var(--surface2);border-radius:12px;padding:1em 1.2em;min-width:0}
+.card.hl{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.card h3{font-size:1.1em;margin:0 0 .5em;font-weight:700}
+.card .sub{font-size:.72em;font-weight:700;color:var(--accent);margin:-.35em 0 .7em;letter-spacing:.02em}
+ul.list{margin:0;padding:0;list-style:none;display:grid;gap:.5em;font-size:.86em;line-height:1.5}
+ul.list li{position:relative;padding-left:1em}
+ul.list li::before{content:"";position:absolute;left:0;top:.62em;width:.36em;height:.36em;border-radius:50%;background:var(--accent)}
+.m-me{color:var(--accent)} .m-claude{color:var(--claude)} .m-gemini{color:var(--gemini)} .m-gpt{color:var(--gpt)}
+.quote{font-family:var(--serif);font-weight:700}
+.seg{align-self:flex-start;display:inline-flex;background:var(--surface2);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:.35em .9em;font-size:.72em;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:700}
+.ccfa{display:grid;grid-template-columns:1.45fr 1fr;gap:1em;margin-top:.9em;align-items:start}
+.ccfa-skill span{white-space:nowrap}
+.ccfa-skill{font-family:var(--mono);font-weight:700;color:var(--accent);font-size:.86em;margin-bottom:.45em}
+.ccfa-what{font-size:.9em;line-height:1.55;margin-bottom:.8em}
+.ccfa-row{display:grid;grid-template-columns:4.6em 1fr;gap:.6em;font-size:.78em;line-height:1.5;padding-top:.5em;border-top:1px solid var(--line);margin-top:.5em}
+.ccfa-row b{color:var(--muted);font-weight:700}
+.ccfa-row.warn b{color:var(--claude)}
+.ccfa .card ul.list{font-size:.8em}
+.scroll .ccfa{grid-template-columns:1fr}
+.scroll #ccfa-seg{flex-wrap:wrap}
+.ask{grid-template-columns:1.1fr .9fr;align-items:start}
+.scroll .ask{grid-template-columns:1fr}
+.long .card ul.list{font-size:.8em}
+.long-b{grid-template-columns:1fr 1fr .95fr;margin-top:.9em;align-items:stretch}
+.long-b .code{margin:0;font-size:.58em}
+.long-b ul.list{font-size:.8em}
+.scroll .long-b{grid-template-columns:1fr}
+.scroll .cmp td:first-child{white-space:normal}
+.risk-wrap{grid-template-columns:.8fr 1.2fr;align-items:start}
+.risk-wrap .risk{padding:.7em 1em}
+.judge-card{padding:.6em .9em}
+.judge{width:100%;border-collapse:collapse;font-size:.74em;line-height:1.4}
+.judge th{text-align:left;font-size:.88em;color:var(--muted);font-weight:700;padding:.35em .5em;border-bottom:1.5px solid var(--line)}
+.judge td{padding:.45em .5em;border-bottom:1px solid var(--line);vertical-align:top}
+.judge td:first-child{font-weight:700;white-space:nowrap}
+.judge td:last-child{color:var(--accent);font-weight:700}
+.judge tr:last-child td{border-bottom:0}
+.judge tr.no-ai td:nth-child(3){color:var(--danger);font-weight:700}
+.judge td:nth-child(2){color:var(--muted)}
+.judge-full{padding:.8em 1.2em}
+.judge-full .judge{font-size:.86em}
+.scroll .risk-wrap{grid-template-columns:1fr}
+.scroll .judge td:first-child{white-space:normal}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.7em}
+.stat{background:var(--surface2);border-radius:12px;padding:.75em .9em;display:flex;flex-direction:column;gap:.3em;min-width:0}
+.stat b{font-size:1.45em;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.72em;line-height:1.45}
+.stat i{font-style:normal;font-size:.62em;color:var(--muted);margin-top:auto}
+.anth-thesis{margin-top:1.1em}
+.anth-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7em}
+.anth-h{margin:.9em 0 .45em;font-weight:700}
+.anth-grid div{background:var(--surface2);border-radius:12px;padding:.8em .95em;display:flex;flex-direction:column;gap:.35em;min-width:0}
+.anth-grid b{font-size:.9em}
+.anth-grid span{font-size:.72em;line-height:1.5;color:var(--muted)}
+.anth-grid i{font-style:normal;font-size:.64em;color:var(--accent);font-weight:700;margin-top:auto}
+.scroll .stats{grid-template-columns:1fr 1fr}
+.scroll .anth-grid{grid-template-columns:1fr 1fr}
+.case{display:inline-flex;align-items:center;gap:.4em;font-size:.62em;font-weight:700;color:var(--warn);background:var(--warn-soft);border-radius:99px;padding:.22em .85em;white-space:nowrap;letter-spacing:.02em}
+.ex{display:flex;flex-direction:column;gap:.5em}
+.ex p{font-size:.78em;line-height:1.55}
+.ex .code{font-size:.6em;margin:0}
+.ex code{font-family:var(--mono);font-size:.92em;background:var(--surface);border-radius:4px;padding:0 .3em}
+.cmp{width:100%;border-collapse:collapse;font-size:.74em;line-height:1.45}
+.cmp th{text-align:left;font-size:.9em;padding:.35em .6em;border-bottom:1.5px solid var(--line)}
+.cmp td{padding:.42em .6em;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}
+.cmp td:first-child{font-weight:700;white-space:nowrap}
+.cmp td:last-child{font-weight:700}
+.cmp .ok{color:var(--gpt)} .cmp .no{color:var(--danger)} .cmp .you{color:var(--accent)}
+.week{font-size:.72em;color:var(--muted);margin-top:.8em;padding-top:.6em;border-top:1px dashed var(--line);line-height:1.5}
+.week b{color:var(--ink);margin-right:.35em}
+.plan3 .card ul.list{font-size:.8em}
+#s-skills .card ul.list{font-size:.8em}
+#s-skills .ex .small{font-size:.66em}
+.tool{transition:opacity .25s,box-shadow .25s,background .25s;opacity:.55}
+.tool.hl{opacity:1}
+.tool ul.list{font-size:.8em}
+.tool ul.list li.con{color:var(--muted)}
+.tool ul.list li.con::before{background:var(--muted)}
+.tool-why{margin-top:.8em;font-size:.84em;line-height:1.55}
+.scroll .tool{opacity:1}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:.4em .9em;font-size:.72em}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.btn:hover{border-color:var(--edge)}
+.note-line{display:flex;gap:.6em;align-items:baseline;font-size:.72em;color:var(--muted);margin-top:auto;padding-top:.8em}
+
+/* ---------- cover ---------- */
+.cover{justify-content:center;padding-left:3.4em}
+.cover .kicker{font-size:.72em;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+.cover h1{font-family:var(--serif);font-weight:900;font-size:3.5em;line-height:1.08;margin:.3em 0 .25em;letter-spacing:-.01em}
+.cover h1 em{font-style:normal;color:var(--accent)}
+.cover .subtitle{font-size:1.2em;color:var(--ink);margin-bottom:1.6em;text-wrap:balance}
+.cover .trio{display:flex;gap:1.4em;flex-wrap:wrap;font-size:.78em;font-weight:500}
+.cover .trio span{display:inline-flex;align-items:center;gap:.45em}
+.cover .author{margin-top:2em;padding-top:.9em;border-top:1px solid var(--line);font-size:.9em;font-weight:700;letter-spacing:.04em;color:var(--ink);align-self:flex-start;min-width:14em}
+.cover .trio i{width:.55em;height:.55em;border-radius:50%;display:inline-block}
+.lanes-deco{position:absolute;right:0;top:0;bottom:0;width:30%;display:grid;grid-template-rows:repeat(4,1fr);pointer-events:none}
+.lanes-deco div{border-top:1px solid var(--line);display:flex;align-items:flex-start;justify-content:flex-end;padding:.6em 1.4em 0 0;font-size:.6em;font-weight:700;letter-spacing:.1em;color:var(--edge)}
+.lanes-deco div:first-child{border-top:0}
+.lanes-deco div:nth-child(1){color:var(--accent)} .lanes-deco div:nth-child(2){color:var(--claude)}
+.lanes-deco div:nth-child(3){color:var(--gemini)} .lanes-deco div:nth-child(4){color:var(--gpt)}
+.lanes-deco div{opacity:.75}
+.cover .hint{position:absolute;left:3.4em;bottom:2em;font-size:.62em;color:var(--muted)}
+
+/* ---------- s2 ---------- */
+.bigq{font-family:var(--serif);font-size:1.9em;font-weight:700;line-height:1.35;margin:auto 0 .9em}
+#s-q > .thesis{margin-bottom:auto}
+.strip{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}
+.strip .st{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.55em .9em;font-size:.8em}
+.strip .ar{color:var(--edge);font-size:.9em}
+
+/* ---------- s3 chat vs delegate ---------- */
+.convo{display:grid;gap:.5em;font-size:.8em;align-content:start}
+.bub{max-width:82%;padding:.55em .85em;border-radius:12px;line-height:1.5}
+.bub.you{background:var(--accent-soft);justify-self:end;border-bottom-right-radius:4px}
+.bub.ai{background:var(--surface2);justify-self:start;border-bottom-left-radius:4px}
+.bub .who{display:block;font-size:.78em;font-weight:700;color:var(--muted);margin-bottom:.15em}
+.bub.loop{outline:1.5px dashed var(--danger);outline-offset:-1.5px}
+.mode-tag{font-size:.7em;font-weight:700;padding:.2em .6em;border-radius:99px}
+.verdict{font-size:.82em;line-height:1.55;padding:.8em 1em;border-radius:10px}
+
+/* ---------- s4 personality ---------- */
+.matrix{display:grid;grid-template-columns:5.5em repeat(3,1fr);gap:.15em .6em;align-items:center;font-size:.8em}
+.matrix .h{display:flex;justify-content:center}
+.matrix .h button{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:.3em 1em;font-weight:700;font-size:1em}
+.matrix .rl{color:var(--muted);font-size:.9em}
+.cell{display:flex;flex-direction:column;align-items:center;gap:.2em;padding:.45em 0;border-radius:8px;transition:opacity .25s}
+.dots{display:flex;gap:.28em}
+.dots i{width:.62em;height:.62em;border-radius:50%;background:var(--line)}
+.cell .w{font-size:.82em;color:var(--muted)}
+.c-gemini .dots i.on{background:var(--gemini)} .c-claude .dots i.on{background:var(--claude)} .c-gpt .dots i.on{background:var(--gpt)}
+.fit{display:grid;grid-template-columns:5.5em repeat(3,1fr);gap:.6em;margin-top:.5em;font-size:.8em;align-items:stretch}
+.fit .card{padding:.6em .8em;font-size:.95em;line-height:1.45;transition:opacity .25s, box-shadow .25s}
+.fit .card b{display:block;font-size:.8em;margin-bottom:.15em}
+[data-focus="gemini"] .c-claude,[data-focus="gemini"] .c-gpt,
+[data-focus="claude"] .c-gemini,[data-focus="claude"] .c-gpt,
+[data-focus="gpt"] .c-gemini,[data-focus="gpt"] .c-claude{opacity:.28}
+[data-focus="gemini"] .fit .c-gemini{box-shadow:inset 0 0 0 1.5px var(--gemini)}
+[data-focus="claude"] .fit .c-claude{box-shadow:inset 0 0 0 1.5px var(--claude)}
+[data-focus="gpt"] .fit .c-gpt{box-shadow:inset 0 0 0 1.5px var(--gpt)}
+.matrix .h button[aria-pressed="true"].c-gemini{border-color:var(--gemini);color:var(--gemini)}
+.matrix .h button[aria-pressed="true"].c-claude{border-color:var(--claude);color:var(--claude)}
+.matrix .h button[aria-pressed="true"].c-gpt{border-color:var(--gpt);color:var(--gpt)}
+.matrix .h button.c-gemini,.matrix .h button.c-claude,.matrix .h button.c-gpt{opacity:1}
+
+/* ---------- s5 bars ---------- */
+.bars{display:grid;gap:1.1em;margin:1.2em 0 .6em}
+.bar{display:grid;grid-template-columns:7em 1fr;align-items:center;gap:.8em}
+.bar .lbl{font-size:.85em;font-weight:700}
+.bar .track{position:relative;height:2.3em;background:var(--surface2);border-radius:8px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.bar .val{position:absolute;top:50%;transform:translateY(-50%);font-weight:700;font-size:1em;font-variant-numeric:tabular-nums;white-space:nowrap;transition:left .6s cubic-bezier(.2,.7,.2,1)}
+.axis{display:grid;grid-template-columns:7em 1fr;gap:.8em;color:var(--muted)}
+.axis span{font-size:.6em}
+.axis div:last-child{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+
+/* ---------- s6 roles ---------- */
+.me-band{display:flex;align-items:center;gap:1em;background:var(--accent-soft);border-radius:12px;padding:.7em 1.2em;font-size:.95em;font-weight:700;margin-bottom:.9em}
+.me-band .pill{background:var(--surface);color:var(--accent-ink);border-radius:99px;padding:.15em .8em;font-size:.85em}
+.role .name{font-size:1.15em;font-weight:700}
+.role .r{font-size:.75em;font-weight:700;margin:.15em 0 .7em}
+
+/* ---------- s7 flow ---------- */
+.flow-wrap{min-width:0}
+.flow{width:100%;height:auto;display:block}
+.flow text{font-family:var(--sans)}
+.flow .lane-line{stroke:var(--line);stroke-width:1}
+.flow .lane-lbl{font-size:16px;font-weight:700}
+.flow .band{fill:var(--surface2)}
+.flow .me-lane{fill:var(--accent-soft);opacity:.55}
+.flow .band-lbl{fill:var(--muted);font-size:13px;font-weight:700;letter-spacing:.06em}
+.fn rect{fill:var(--surface);stroke:var(--edge);stroke-width:1.4;transition:all .3s}
+.fn.me rect{fill:var(--accent-soft);stroke:var(--accent)}
+.fn .t1{font-size:15px;font-weight:700;fill:var(--ink)}
+.fn .t2{font-size:12.5px;fill:var(--muted)}
+.fn{transition:opacity .3s}
+.fn.future,.fe.future,.fl.future{opacity:.16}
+.fn.now rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3}
+.fe{fill:none;stroke:var(--edge);stroke-width:1.6;transition:all .3s}
+.fe.now{stroke:var(--accent);stroke-width:2.4}
+.fl{font-size:12px;fill:var(--muted);transition:opacity .3s}
+.fl.now{fill:var(--accent);font-weight:700}
+.mk-n path{fill:var(--edge)} .mk-a path{fill:var(--accent)}
+.flow-cap{display:flex;gap:1em;align-items:center;margin-top:.7em}
+.flow-cap .n{font-size:.68em;font-weight:700;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.flow-cap .t{flex:1;font-size:.86em;line-height:1.5;min-height:3em;display:flex;align-items:center}
+.flow-cap .btns{display:flex;gap:.4em}
+
+/* ---------- s8 quiz ---------- */
+.quiz{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em}
+.qcard{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:.8em .95em;min-height:6.4em;display:flex;flex-direction:column;gap:.45em;font-size:.82em;line-height:1.45}
+.thesis{margin-top:.8em;display:flex;flex-direction:column;gap:.3em;padding:.75em 1.2em}
+.thesis b{font-size:1em}
+.thesis span{font-size:.82em;color:var(--muted)}
+.thesis em{font-style:normal;color:var(--accent);font-weight:700}
+.pain-h{margin:.6em 0 .5em;font-weight:700;color:var(--accent)}
+.pain{display:grid;grid-template-columns:repeat(4,1fr);gap:.7em}
+.pain .qcard{min-height:7.6em;cursor:default}
+.pain .quiz .qcard{cursor:default}
+.qcard:hover{border-color:var(--accent)}
+.pain .qcard.open{border-color:var(--accent)}
+.pain .qcard .ans b{display:block;color:var(--accent);margin-bottom:.2em}
+.pain .qcard.open .ans{display:flex;flex-direction:column;flex:1}
+.pain .qcard .to{display:block;margin-top:auto;padding-top:.5em;color:var(--accent);font-weight:700}
+.pain .qcard .task{font-size:1.06em}
+.scroll .pain{grid-template-columns:1fr 1fr}
+.qcard:hover{border-color:var(--edge)}
+.qcard .task{font-weight:700}
+.qcard .ans{display:none;font-size:.88em;color:var(--muted)}
+.qcard .ans b{display:inline-block;font-size:.95em;margin-right:.3em}
+.qcard .tap{font-size:.78em;color:var(--edge);margin-top:auto}
+.qcard.open .ans{display:block}
+.qcard.open .tap{display:none}
+.qcard.open.a-claude{border-color:var(--claude)} .qcard.open.a-gemini{border-color:var(--gemini)} .qcard.open.a-gpt{border-color:var(--gpt)}
+.quiz-bar{display:flex;gap:.6em;align-items:center;margin-top:.8em;font-size:.9em}
+
+/* ---------- s10 code ---------- */
+.code{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:.9em 1.1em;font-family:var(--mono);font-size:.62em;line-height:1.7;white-space:pre-wrap;overflow:auto;min-width:0;margin:0}
+.code .c{color:var(--code-muted)}
+.code-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.45em}
+.files{display:grid;gap:.45em}
+.files div{display:flex;justify-content:space-between;align-items:center;background:var(--surface2);border-radius:9px;padding:.5em .8em;font-size:.78em}
+.files code{font-family:var(--mono);font-weight:600}
+
+/* ---------- s11 ladder ---------- */
+.ladder{display:grid;gap:.6em}
+.rung{display:grid;grid-template-columns:3.2em 1fr;gap:.6em;align-items:center;background:var(--surface2);border-radius:12px;padding:.75em 1em}
+.rung .k{font-size:.72em;font-weight:700;color:var(--muted)}
+.rung.top{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.rung.top .k{color:var(--accent)}
+.rung h4{margin:0;font-size:.98em}
+.rung p{font-size:.74em;color:var(--muted);margin-top:.2em}
+
+/* ---------- s12 wiki ---------- */
+.wflow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.6em;align-items:stretch}
+.wflow .card{text-align:center;display:flex;flex-direction:column;justify-content:center;gap:.4em}
+.wflow .card .big{font-size:1.25em;font-weight:700}
+.wflow .card .big.mono{font-family:var(--mono)}
+.wflow .card p{font-size:.74em;color:var(--muted);line-height:1.5}
+.wflow .arr{align-self:center;color:var(--edge);font-size:1.2em}
+
+/* ---------- s14/15 review ---------- */
+.review{display:grid;grid-template-columns:1.15fr 1fr;gap:1em;min-height:0;align-items:start}
+.draft{background:var(--surface2);border-radius:12px;padding:1em 1.2em;font-size:.82em;line-height:1.85;min-width:0}
+.draft .tag{font-size:.75em;color:var(--muted);font-weight:700;margin-bottom:.4em;display:flex;justify-content:space-between;gap:.5em}
+.mark{border-radius:3px;transition:background .3s, box-shadow .3s}
+.reviewed .mark.sev{background:var(--danger-soft);box-shadow:inset 0 -2px 0 var(--danger)}
+.reviewed .mark.sug{background:var(--warn-soft);box-shadow:inset 0 -2px 0 var(--warn)}
+.reviewed.only-sev .mark.sug{background:none;box-shadow:none}
+.mark sup{display:none;font-size:.65em;font-weight:700;margin-left:1px}
+.reviewed .mark sup{display:inline}
+.reviewed .mark.sev sup{color:var(--danger)} .reviewed .mark.sug sup{color:var(--warn)}
+.reviewed.only-sev .mark.sug sup{display:none}
+.findings{display:flex;flex-direction:column;gap:.45em;min-width:0;min-height:0}
+.findings .empty{font-size:.8em;color:var(--muted);line-height:1.6;background:var(--surface2);border-radius:12px;padding:1em}
+.find{display:grid;grid-template-columns:auto 1fr;gap:.55em;align-items:start;font-size:.74em;line-height:1.5;padding:.5em .7em;border-radius:10px;background:var(--surface);border:1px solid var(--line);opacity:0;transform:translateY(.3em);transition:opacity .3s,transform .3s}
+.reviewed .find{opacity:1;transform:none}
+.reviewed.only-sev .find.sug{display:none}
+.badge{font-size:.82em;font-weight:700;padding:.1em .5em;border-radius:6px;white-space:nowrap}
+.badge.sev{background:var(--danger-soft);color:var(--danger)}
+.badge.sug{background:var(--warn-soft);color:var(--warn)}
+.rv-bar{display:flex;gap:.5em;align-items:center;flex-wrap:wrap;margin-bottom:.6em}
+
+/* ---------- s16 risks ---------- */
+.risk{display:grid;grid-template-columns:2.2em 1fr;gap:.8em;align-items:center;background:var(--surface2);border-radius:12px;padding:.85em 1.1em}
+.risk .no{width:2.2em;height:2.2em;border-radius:50%;background:var(--danger-soft);color:var(--danger);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9em}
+.risk h4{margin:0;font-size:1.05em}
+.risk p{font-size:.76em;color:var(--muted);margin-top:.2em}
+
+/* ---------- s17 end ---------- */
+.end{justify-content:center;padding-left:3.4em}
+.end .q{font-size:2.2em;line-height:1.45;max-width:70%}
+.end .src{font-size:.68em;color:var(--muted);margin:.7em 0 1.6em}
+.end .three{display:flex;gap:2.6em;flex-wrap:wrap}
+.end .three b{display:block;font-size:1.5em;color:var(--accent)}
+.end .three span{font-size:.85em}
+
+/* ---------- s18 refs ---------- */
+.refs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.5em .9em;font-size:.74em;line-height:1.45}
+.refs li{background:var(--surface2);border-radius:10px;padding:.55em .8em;min-width:0}
+.refs a{text-decoration:none;font-weight:700;word-break:break-word}
+.refs span{display:block;color:var(--muted);font-size:.88em}
+
+/* ---------- phone / scroll mode ---------- */
+.scroll .deck{position:static;display:block;padding-block:16px}
+.scroll .stage{width:auto!important;height:auto!important;font-size:15px!important;background:none;border:0;box-shadow:none;overflow:visible;border-radius:0}
+.scroll .slide{display:flex;position:relative;inset:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 18px 28px;margin-bottom:14px}
+.scroll .controls,.scroll .progress,.scroll .cover .hint{display:none}
+.scroll .cols-2,.scroll .cols-3,.scroll .review,.scroll .refs,.scroll .quiz{grid-template-columns:1fr}
+.scroll .wflow{grid-template-columns:1fr}
+.scroll .wflow .arr{transform:rotate(90deg)}
+.scroll .lanes-deco{display:none}
+.scroll .cover,.scroll .end{padding-left:18px;min-height:0}
+.scroll .cover h1{font-size:2.6em}
+.scroll .flow-wrap{overflow-x:auto}
+.scroll .flow{min-width:860px}
+.scroll .flow-cap{flex-wrap:wrap}
+.scroll .matrix,.scroll .fit{grid-template-columns:4.2em repeat(3,minmax(0,1fr));gap:.2em .3em}
+.scroll .bigq{font-size:1.6em;margin-bottom:1em}
+.scroll .end .q{font-size:1.6em}
+</style>
+
+<style>
+/* Link back to the AI Use series page. */
+.series-link{display:inline-flex;align-items:center;height:34px;padding:0 10px;margin-right:6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);text-decoration:none;white-space:nowrap}
+.series-link:hover{border-color:var(--edge);color:var(--ink)}
+.series-top{display:none}
+.scroll .series-top{display:inline-block;margin:0 0 12px;color:var(--muted);font-size:14px;text-decoration:none}
+.scroll .series-top:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <a class="series-top" href="/talks/ai-use/">← AI Use 系列</a>
+  <div class="stage" id="stage">
+
+  <!-- 1 cover -->
+  <section class="slide cover" id="s-cover" data-title="封面">
+    <div class="lanes-deco" aria-hidden="true"><div>我</div><div>CLAUDE</div><div>GEMINI</div><div>CODEX</div></div>
+    <p class="kicker">AI 工具分享会 · 第一讲</p>
+    <h1>从“<em>问AI</em>”<br>到“<em>当PI</em>”</h1>
+    <p class="subtitle">组建 AI 科研团队：分工、协作与验证</p>
+    <div class="trio">
+      <span><i style="background:var(--gpt)"></i>Codex · GPT</span>
+      <span><i style="background:var(--claude)"></i>Claude Code · Claude</span>
+      <span><i style="background:var(--gemini)"></i>Antigravity · Gemini</span>
+    </div>
+    <p class="author">Chunshen Li</p>
+    <p class="hint">翻页 <span class="kbd">→</span> <span class="kbd">←</span> · 讲稿 <span class="kbd">N</span> · 目录 <span class="kbd">G</span> · 全屏 <span class="kbd">F</span></p>
+    <aside class="notes">今天我是第一个分享，想先搭一个框架，后面的分享人会在各自的工具上讲细节。核心一句话：效率高低主要看你给 AI 搭了什么样的工作环境，以及你会不会“用人”。会不会写提示词反而是次要的。</aside>
+  </section>
+
+  <!-- 2 question -->
+  <section class="slide" id="s-q" data-title="一个问题">
+    <p class="eyebrow">开场</p>
+    <p class="bigq">三家模型都很强，<br>为什么很多人还是觉得“不好用”？</p>
+    <p class="small pain-h">四种常见的“不好用”，各缺一样东西</p>
+    <div class="pain" id="pain">
+      <div class="qcard open"><span class="task">答非所问，方向跑偏</span><span class="ans"><b>缺上下文</b>它不知道你的项目和真实意图，只能拿默认值来补<span class="to">→ 先让 AI 问你 · 说明文件</span></span></div>
+      <div class="qcard open"><span class="task">改了这里，坏了那里</span><span class="ans"><b>缺检查</b>没有测试和评测脚本把关，它说“做完了”你也只能信<span class="to">→ 错误变成检查 · Stop 钩子</span></span></div>
+      <div class="qcard open"><span class="task">编引用、数字对不上</span><span class="ans"><b>缺独立审稿</b>写的模型倾向于相信自己是对的<span class="to">→ 交叉审稿：换个模型来查</span></span></div>
+      <div class="qcard open"><span class="task">聊久了就乱，忘了前面</span><span class="ans"><b>缺分工和记忆</b>一个对话里塞了所有事，上下文被挤满<span class="to">→ 分工 · 进度文件 · 开新会话</span></span></div>
+    </div>
+    <div class="card hl thesis" data-step="1"><b>问题不在模型不够强，而在我们还在拿“聊天框”的姿势用 Agent。</b><span>效率高低，主要看你给它搭了什么<em>工作环境</em>、会不会<em>“用人”</em>；写提示词反而是次要的。</span></div>
+    <aside class="notes">先抛问题：三家模型都很强，为什么很多人觉得不好用？下面四种“不好用”大家多半都碰到过，它们各缺一样东西：缺上下文、缺检查、缺独立审稿、缺分工和记忆。都不是模型不够强，而是大家还停留在“聊天”，没有进入“委派”。每一种后面都有对应的页讲怎么补。（按 → 亮出主旨）问题不在模型不够强，而在我们还在拿聊天框的姿势用 Agent。效率高低主要看你给它搭了什么工作环境、会不会用人，写提示词反而是次要的。</aside>
+  </section>
+
+  <!-- 3 chat vs delegate -->
+  <section class="slide" id="s-mode" data-title="从聊天到委派">
+    <p class="eyebrow">一 · 认知转变</p>
+    <h2>同一件事：“帮我跑一组消融实验”</h2>
+    <div style="display:flex;gap:.8em;align-items:center;margin:-.3em 0 .8em">
+      <div class="seg" role="group" aria-label="切换模式">
+        <button type="button" id="mode-chat" aria-pressed="true">聊天</button>
+        <button type="button" id="mode-del" aria-pressed="false">委派</button>
+      </div>
+      <span class="small" id="mode-hint">你负责搬运，AI 负责回答</span>
+      <span class="case" style="margin-left:auto">示例：给 ViT 加轻量注意力模块 LiteAttn</span>
+    </div>
+    <div class="cols-2 grow">
+      <div class="convo" id="convo-chat">
+        <div class="bub you"><span class="who">你</span>（粘贴报错日志）训练跑不起来，帮我看看</div>
+        <div class="bub ai"><span class="who">AI</span>可能是维度没对齐，把这几行改成……</div>
+        <div class="bub you loop"><span class="who">你</span>改了，又报错：CUDA out of memory</div>
+        <div class="bub ai loop"><span class="who">AI</span>抱歉，请把 batch size 调小……</div>
+        <div class="bub you loop"><span class="who">你</span>又报错了（第三次粘贴日志）</div>
+      </div>
+      <div class="convo" id="convo-del" hidden>
+        <div class="bub you"><span class="who">你</span>代码在 src/，配置在 configs/。目标：对 LiteAttn 的 3 个组件做消融，每组 3 个随机种子。要求：不许改评测代码，日志存 logs/，结果表写进 results.md。</div>
+        <div class="bub ai"><span class="who">Agent</span>读代码、改配置、写脚本、跑通、汇总</div>
+        <div class="bub ai"><span class="who">Agent</span>完成：9 组实验、1 张结果表；1 组显存不够，batch 减半重跑，原因写在 results.md</div>
+        <div class="bub you"><span class="who">你</span>验收，拍板</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.7em;min-width:0">
+        <div class="verdict card" id="verdict">
+          <b>聊天：</b>你问一句，它答一句。复制、粘贴、运行、报错，都是你在搬运。比拼的是提示词写得好不好。
+        </div>
+        <div class="card hl" style="font-size:.86em;line-height:1.55">
+          “用好 AI，已经变成了管理问题：在合适的任务上，用合适的人。”
+        </div>
+      </div>
+    </div>
+    <aside class="notes">从这一页起，用一个虚构课题贯穿全场：给视觉 Transformer 加一个轻量注意力模块，叫 LiteAttn，目标投 CVPR。点“委派”切换。Codex、Claude Code、Antigravity 本质一样：能读写文件、跑命令的 Agent。用法要从“问答”变成“派活”：给目标、背景和验收标准，它自己干完再汇报。一个判断：不会有一个各方面都最强的模型，用好 AI 变成了管理问题。</aside>
+  </section>
+
+  <!-- anthropic data -->
+  <section class="slide" id="s-anth" data-title="会用的人在管理 AI">
+    <p class="eyebrow">一 · 认知转变 · Anthropic 的数据</p>
+    <h2>会用的人，已经在“管理” AI</h2>
+    <div class="stats">
+      <div class="stat"><b>6×</b><span>Anthropic 内部：AI agent 工时是员工工时的 6 倍</span><i>2026-08</i></div>
+      <div class="stat"><b>70% / 20%</b><span>40 万个会话：人做 70% 的规划决策，只做 20% 的执行决策</span><i>外部用户</i></div>
+      <div class="stat"><b>5×</b><span>领域专家每条指令拿到的产出，是新手的 5 倍</span><i>外部用户</i></div>
+      <div class="stat"><b>15% → ~30%</b><span>“验证成功”的会话比例：新手 vs 有经验的人</span><i>外部用户</i></div>
+    </div>
+    <div class="card hl thesis anth-thesis"><b>高手的共同点：70% 的精力放在规划和验收，把执行交给 Agent。</b><span>定方向、定标准、拍板，具体怎么做放手。这就是从“问AI”到“当PI”的分水岭。</span></div>
+    <p class="small anth-h">四条启发</p>
+    <div class="anth-grid">
+      <div><b>写清任务</b><span>给完整任务、讲清原因、划好边界、写明完成标准；别用全大写和 CRITICAL，模型会用力过猛</span><i>→ 先让 AI 问你 · 说明文件</i></div>
+      <div><b>只交你审得了的</b><span>外行看不出高密度输出里的漏洞；陌生领域先学到能审，再让它放手做</span><i>→ 判断留给自己</i></div>
+      <div><b>自动化积压的事</b><span>会做但一直搁置的事列成清单，每周让 Claude 评估，做成 skill 或定时任务</span><i>→ 技能与派活</i></div>
+      <div><b>配置保持精简</b><span>规则、技能、钩子越堆越慢、越乱；换代新模型时删一遍，看它裸跑能做到哪</span><i>→ CCFA-Skills：别全装</i></div>
+    </div>
+    <p class="note-line">来源：Anthropic 2026-06、2026-10 两份报告；四条启发为转述作者的经验。</p>
+    <aside class="notes">Anthropic 今年发了两份报告。一份分析了约 40 万个外部 Claude Code 会话：用得好的人做了约 70% 的规划决策，只做 20% 的执行决策，也就是定做什么、怎么算完成，具体怎么做交给模型；领域专家每条指令拿到的产出是新手的 5 倍，验证成功率也翻倍。另一份是 Anthropic 内部：到 8 月，员工名下 agent 的工时是员工本人的 6 倍。结论：高手把精力放在规划和验收，执行交给 Agent，这就是从问AI到当PI的分水岭。下面四条启发这里只点一下，后面各页展开。讲者备注，防追问用：网上转述里“27% 的工作已自动化”“产出高 50%”这两个数在原报告里对不上，27% 其实是“说生产力提升的员工比例”；“每半年清空配置”是转述作者的个人建议，不是报告结论。</aside>
+  </section>
+
+  <!-- 4 personality -->
+  <section class="slide" id="s-who" data-title="三个模型的性格">
+    <p class="eyebrow">二 · 先认人</p>
+    <h2>三个模型的“性格”<span class="h2-note">点模型名，看它适合做什么</span></h2>
+    <div class="matrix" id="matrix">
+      <div></div>
+      <div class="h"><button type="button" class="c-gemini" data-m="gemini" aria-pressed="false">Gemini</button></div>
+      <div class="h"><button type="button" class="c-claude" data-m="claude" aria-pressed="false">Claude</button></div>
+      <div class="h"><button type="button" class="c-gpt" data-m="gpt" aria-pressed="false">GPT</button></div>
+    </div>
+    <div class="fit">
+      <div class="rl small" style="align-self:center">科研里<br>适合做</div>
+      <div class="card c-gemini"><b class="m-gemini">军师</b>头脑风暴、找研究角度、润色表达</div>
+      <div class="card c-claude"><b class="m-claude">总指挥</b>拆任务、搭环境跑通、画图、写作、验收</div>
+      <div class="card c-gpt"><b class="m-gpt">工程师兼审稿人</b>按规格写核心模块、校验、审稿查错</div>
+    </div>
+    <p class="note-line">圆点是定性印象，不是测量结果，来自网络资料和自己的使用体验总结。</p>
+    <aside class="notes">Gemini 最好沟通、点子多，但粗心、幻觉多；Claude 审美最好、Claude Code 最顺手，但不够仔细，常改不全；GPT 最严谨，但汇报最难读、照字面执行。没有完美的模型，只有合适的位置。点模型名可以单独高亮。</aside>
+  </section>
+
+  <!-- 5 data -->
+  <section class="slide" id="s-data" data-title="数据对比">
+    <p class="eyebrow">二 · 先认人</p>
+    <h2>数据里的分工信号：低幻觉 vs 能跑通</h2>
+    <div class="seg" role="group" aria-label="切换指标" id="metric-seg">
+      <button type="button" data-k="hal" aria-pressed="true">写论文：每篇幻觉数</button>
+      <button type="button" data-k="task" aria-pressed="false">复现论文：任务级准确率</button>
+      <button type="button" data-k="paper" aria-pressed="false">复现论文：论文级准确率</button>
+    </div>
+    <div class="bars" id="bars">
+      <div class="bar"><span class="lbl m-claude">Claude Code</span><div class="track"><i id="bar-c" style="background:var(--claude)"></i><span class="val" id="val-c"></span></div></div>
+      <div class="bar"><span class="lbl m-gpt">Codex</span><div class="track"><i id="bar-g" style="background:var(--gpt)"></i><span class="val" id="val-g"></span></div></div>
+      <div class="axis"><div></div><div id="axis"></div></div>
+    </div>
+    <div class="card hl" style="font-size:.86em;line-height:1.55" id="metric-note"></div>
+    <p class="note-line" id="metric-src"></p>
+    <aside class="notes">切换三个指标。写论文：Claude Code 表达更好，但平均每篇幻觉超过 10 处，Codex 约 5 处。复现 54 篇社科论文：Claude Code 任务级 93.4%、论文级 78%，Codex 分别是 62.1% 和 35.8%，Claude 更会自己解决环境问题。这个反差要正面讲清：复现整篇论文考的是端到端跑通，要自己搭环境、排错、串起所有步骤，这是 Claude 的强项；GPT 强在给定清晰规格后的局部严谨执行和低幻觉。所以分工是 Claude 搭环境、跑通全流程，Codex 写接口定好的核心模块、做校验和审稿。都是预印本，未经同行评审；原文复现的是社科论文，但任务和我们复现 baseline 是同一类。</aside>
+  </section>
+
+  <!-- 6 roles -->
+  <section class="slide" id="s-roles" data-title="分工结构">
+    <p class="eyebrow">三 · 分工</p>
+    <h2>一个总指挥，一个军师，一个工程师</h2>
+    <div class="me-band"><span class="m-me">我 = PI</span>管创新和判断 <span class="pill">出 idea</span><span class="pill">拍板</span><span class="pill">解读结果</span><span class="pill">终审</span><span class="small" style="margin-left:auto;font-weight:500">小活不派：改个坐标轴标签，Claude 顺手做</span></div>
+    <div class="cols-3">
+      <div class="card role"><div class="name m-claude">Claude</div><div class="r m-claude">总指挥</div>
+        <ul class="list"><li>听懂需求、拆任务</li><li>搭环境、端到端跑通</li><li>派活、验收、用人话汇报</li></ul><p class="week"><b>LiteAttn 里派给它</b>搭环境、跑通 ViT-B baseline；画方法架构图；把模糊的 idea 拆成实验计划（Gemini 另出一份）</p></div>
+      <div class="card role"><div class="name m-gemini">Gemini</div><div class="r m-gemini">军师</div>
+        <ul class="list"><li>出点子、找角度</li><li>改表达、提意见</li><li>结论要核实再用</li></ul><p class="week"><b>LiteAttn 里派给它</b>给论文想 5 个标题；把摘要改顺，挑出引言里一处逻辑跳跃</p></div>
+      <div class="card role"><div class="name m-gpt">GPT（Codex）</div><div class="r m-gpt">工程师兼审稿人</div>
+        <ul class="list"><li>按规格写核心模块</li><li>批量实验、校验</li><li>把最后一道关</li></ul><p class="week"><b>LiteAttn 里派给它</b>按接口写核心模块和单元测试；跑完 9 组消融；投稿前核对 60 条引用和表中数字</p></div>
+    </div>
+    <p class="note-line">主力闭环是 Claude Code + Codex；Gemini 只在三处出场：头脑风暴、独立出一份方案、审叙事和表达。<br>没有 Claude 时，可以让 Gemini 当总指挥，效果略差，但差距没那么大。</p>
+    <aside class="notes">你就是 PI，管的是创新和判断：出 idea 和创新点、拍板、解读结果、终审。AI 的创新能力有限，值得做的问题和新意要靠人。Claude 像大博后，当总指挥；Gemini 是爱聊点子的军师；Codex 是严谨的工程主力。先说清楚：主力闭环是 Claude Code 加 Codex，后面讲的说明文件、钩子、交叉审稿主要都在这两个之间；Gemini 只在三处出场：头脑风暴、独立出一份方案、审叙事和表达。三者怎么衔接：Codex 用官方插件在 Claude Code 里直接调；Gemini 的方案目前多半是人手动贴回给 Claude。没有 Claude 时，可以让 Gemini 当总指挥，效果略差。Claude 居中当总指挥，因为这个位置要求最高：对上要听懂说了一半的需求，对下要把任务写给 GPT、审 GPT 交回的结果，还要分辨 Gemini 的建议哪些靠谱。Gemini 太粗心，GPT 太难聊，都不适合居中。每张卡底部是 LiteAttn 里派给它的活：规格清楚、要严谨的给 Codex；出点子、改表达的给 Gemini；搭环境、画图、拆计划由 Claude 主导。右上角是反例：改个坐标轴标签这种小活不派，派一次活的沟通成本比活本身还大。</aside>
+  </section>
+
+  <!-- 7 flow -->
+  <section class="slide" id="s-flow" data-title="科研版协作流程" data-max="10" data-scroll-step="0">
+    <p class="eyebrow">三 · 分工</p>
+    <h2 style="margin-bottom:.4em">科研版协作流程<span class="h2-note">创新靠人，执行交给 AI</span></h2>
+    <div class="flow-wrap"><svg class="flow" id="flow" role="img" aria-label="四条泳道的科研协作流程图：我、Claude、Gemini、Codex"></svg></div>
+    <div class="flow-cap">
+      <span class="n" id="flow-n">总览</span>
+      <p class="t" id="flow-t"></p>
+      <div class="btns">
+        <button type="button" class="btn" id="flow-prev">上一步</button>
+        <button type="button" class="btn primary" id="flow-next">下一步</button>
+      </div>
+    </div>
+    <p class="note-line" style="font-size:.78em"><b style="color:var(--accent)">为什么是人：</b>AI 擅长在已有文献里组合和执行；值得做的新问题、意料之外结果的解读，来自你对领域的长期积累。</p>
+    <aside class="notes">按 → 一步步走。先看最上面我这条泳道，它是整张图的起点和方向盘：idea 和创新点只能由人提供，AI 能查文献、挑刺、补实验，但想不出真正值得做的新问题；结果出来后，哪些是信号、哪些是噪声、故事线怎么讲，也要人来定。我出场四次：出 idea、拍板、解读结果、终审。两份方案独立出；Claude 搭环境跑通，接口定好的核心模块和批量实验派给 Codex，交回后 Claude 自己复跑；论文请 Gemini 审叙事和表达；定稿后一路自动：Codex 审稿最多两轮、核对引用和数字、复现图表、编译，最后我终审。</aside>
+  </section>
+
+  <!-- socratic prompting -->
+  <section class="slide" id="s-ask" data-title="先让 AI 问你">
+    <p class="eyebrow">四 · 先计划 · 第一步：问清前提</p>
+    <h2>提示词只记一招：先让 AI 问你<span class="h2-note">苏格拉底式提示</span></h2>
+    <div class="cols-2 ask">
+      <div style="display:flex;flex-direction:column;gap:.7em;min-width:0">
+        <div class="seg" role="group" aria-label="切换写法">
+          <button type="button" id="ask-cmd" aria-pressed="true">直接下指令</button>
+          <button type="button" id="ask-soc" aria-pressed="false">先让它问你</button>
+        </div>
+        <div class="convo" id="ask-convo-cmd">
+          <div class="bub you"><span class="who">你</span>帮我设计 LiteAttn 的实验方案</div>
+          <div class="bub ai loop"><span class="who">AI</span>好的：在 ImageNet 上把 ViT-B 所有层都换掉，再对比 5 种注意力变体……</div>
+          <div class="bub you"><span class="who">你</span>可我只有 4 张卡，模块也只想加在后几层……</div>
+        </div>
+        <div class="convo" id="ask-convo-soc" hidden>
+          <div class="bub you"><span class="who">你</span>帮我设计 LiteAttn 的实验方案。<b>先问我问题，一次一个，最多 5 个，问完再出方案。</b></div>
+          <div class="bub ai"><span class="who">AI</span>问题 1：LiteAttn 加在哪几层？全换，还是只换后几层？</div>
+          <div class="bub you"><span class="who">你</span>只换后 4 层</div>
+          <div class="bub ai"><span class="who">AI</span>（又问了算力、baseline 等 3 个）问完了，按 4 张卡、两周来排：……</div>
+        </div>
+        <div class="verdict card" id="ask-verdict"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;min-width:0">
+        <div class="code-head"><span class="small" style="font-weight:700">三种用法（可直接复制）</span><button type="button" class="btn" id="copy-ask">复制</button></div>
+<pre class="code" id="ask-tpl"><span class="c"># 让 AI 问你：需求只说得清一半时</span>
+动手之前先问我问题，一次一个，最多 5 个；
+问完复述你的理解，我确认后再出方案。
+
+<span class="c"># 你追问 AI：检查它的方案</span>
+这个方案依赖哪些假设？哪条不成立就全盘失效？
+举一个它会失败的反例。
+
+<span class="c"># 让 AI 用提问教你：读论文、学新方法</span>
+我理解错时不要直接给答案，
+问我一个问题，让我自己发现哪里错了。</pre>
+        <p class="small" style="margin-top:.6em"><b style="color:var(--claude)">注意：</b>一定给终止条件，否则会一直问下去；查个事实、改一行代码，直接说就行。</p>
+      </div>
+    </div>
+    <p class="note-line">这招不是把句子写漂亮，而是把你没说出口的前提问出来。它补的是上下文，不是措辞。</p>
+    <aside class="notes">前面说过，会不会写提示词是次要的。如果只记一招，就记这个：苏格拉底式提示，先让 AI 问你。研究想法往往只说得清一半，直接下指令，AI 会用“看起来合理”的默认值把空白补上，比如这里它默认你有充足算力、要全部替换。让它先问，最多 5 个问题，就把缺的上下文问出来了。在 plan mode 或 /plan 里加这一句效果最好。注意给终止条件，小活直接说。点上面切换两种写法。</aside>
+  </section>
+
+  <!-- 9 dual plan -->
+  <section class="slide" id="s-plan" data-title="两份独立方案">
+    <p class="eyebrow">四 · 先计划 · 第二步：两份方案</p>
+    <h2>大方案，要两份独立出</h2>
+    <div class="cols-3 plan3">
+      <div class="card" data-step="1"><h3>先计划</h3><p class="sub">plan mode · /plan</p>
+        <ul class="list"><li>先让它问你，把前提问清</li><li>不想要的方案，在计划阶段就否掉</li></ul></div>
+      <div class="card hl" data-step="2"><h3>各出一份</h3><p class="sub">Claude + Gemini</p>
+        <ul class="list"><li>Gemini 只拿原始问题</li><li>不给 Claude 的草稿和倾向</li></ul></div>
+      <div class="card" data-step="3"><h3>逐条合并</h3><p class="sub">Claude 负责</p>
+        <ul class="list"><li>一致的、采纳的、不采纳的写理由</li><li>定不下来的交给人拍板</li></ul></div>
+    </div>
+    <div class="card ex" data-step="4" style="margin-top:.8em;padding:.7em 1em">
+      <p style="display:flex;justify-content:space-between;align-items:center"><b>LiteAttn 的实验方案，两份放在一起</b><span class="case">示例</span></p>
+      <table class="cmp">
+        <thead><tr><th></th><th class="m-claude">Claude 方案</th><th class="m-gemini">Gemini 方案</th><th>合并结果</th></tr></thead>
+        <tbody>
+          <tr><td>主实验</td><td>ImageNet-1k，ViT-S / ViT-B</td><td>ImageNet-1k，ViT-B</td><td class="ok">一致：保留 S、B 两档</td></tr>
+          <tr><td>效率指标</td><td>只报 FLOPs</td><td>加实测吞吐量 img/s</td><td class="ok">采纳 Gemini：审稿人会问实测速度</td></tr>
+          <tr><td>迁移实验</td><td>COCO 检测</td><td>COCO + ADE20K 分割</td><td class="no">不采纳 ADE20K：4 张卡跑不完，写进局限</td></tr>
+          <tr><td>投哪个会</td><td>CVPR</td><td>NeurIPS</td><td class="you">定不下来，交给你拍板</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes">大事先进 plan mode 或用 /plan。（按到最后一步）以 LiteAttn 为例：两份方案主实验一致；Gemini 提了实测吞吐量，采纳；ADE20K 太贵，不采纳并写进局限；投哪个会定不下来，交给人。关键：Claude 出一份，Gemini 独立出一份，只给 Gemini 原始需求和必要背景，不给 Claude 的草稿，否则会被带偏。合并时写清：一致的、采纳的、不采纳的和理由；定不下来的交给人拍板。</aside>
+  </section>
+
+  <!-- 10 rules files -->
+  <section class="slide" id="s-rules" data-title="说明文件">
+    <p class="eyebrow">五 · 说明文件</p>
+    <h2>说明文件，就是 PI 给课题组定的“实验室手册”</h2>
+    <div class="cols-2 grow" style="grid-template-columns:.82fr 1.18fr">
+      <div style="display:flex;flex-direction:column;gap:.9em;min-width:0">
+        <div class="files">
+          <div><code>AGENTS.md</code><span class="m-gpt">Codex</span></div>
+          <div><code>CLAUDE.md</code><span class="m-claude">Claude Code</span></div>
+          <div><code>GEMINI.md</code><span class="m-gemini">Antigravity</span></div>
+        </div>
+        <ul class="list"><li>写具体的命令和规则，不写空话</li><li>能从代码里看出来的，不写</li><li>越短越好，每行都占上下文</li><li>三份各按模型习惯写，共有规则一起改</li></ul>
+      </div>
+      <div style="display:flex;flex-direction:column;min-width:0;min-height:0">
+        <div class="code-head"><span class="small" style="font-weight:700">科研版 CLAUDE.md 模板（节选，可直接复制）</span><button type="button" class="btn" id="copy-tpl">复制</button></div>
+<pre class="code" id="tpl"><span class="c">## 角色</span>
+- 我定研究问题和方向；你负责落到实处：查全、做全、做准，结果自己复核。
+
+<span class="c">## 分工</span>
+- 大方案（方法设计、实验方案）自己出一份，同时让 Gemini 独立出一份；只给它我的原话和必要背景，不给你的草稿。
+- 搭环境、端到端跑通你自己做；接口定好的核心模块、批量实验和校验交给 Codex，你定输入输出和验收标准；交回后你读改动、自己复跑。
+- 几十行的小改自己做。
+
+<span class="c">## 核实</span>
+- 引用逐条核对 DOI 或 arXiv ID，查不到的标出来，不许编。
+- 正文和表格里的每个数字都要能从日志复现。
+- 不许改评测代码、测试集划分和随机种子设置。
+- 被我纠正一次，就把这一类错误写成检查脚本。</pre>
+      </div>
+    </div>
+    <aside class="notes">三个工具都读一份项目说明文件。把它当成新同事入职时的实验室手册：写具体的命令和规则，不写“写好代码”这种空话；能从代码看出来的不写；尽量精简。右边是参考公开的 CLAUDE.md 改写的科研版模板，会后放进资料包。</aside>
+  </section>
+
+  <!-- 11 checks -->
+  <section class="slide" id="s-checks" data-title="错误变成检查">
+    <p class="eyebrow">五 · 说明文件</p>
+    <h2>纠正一次，就把这一类错误拦住</h2>
+    <div class="cols-2" style="grid-template-columns:1.25fr 1fr;align-items:start">
+      <div class="ladder">
+        <div class="rung top" data-step="1"><span class="k">首选</span><div><h4>写成自动检查</h4><p>测试、脚本硬拦，报错写清该怎么改</p></div></div>
+        <div class="rung" data-step="2"><span class="k">其次</span><div><h4>改结构</h4><p>让错误的写法根本写不出来</p></div></div>
+        <div class="rung" data-step="3"><span class="k">最后</span><div><h4>才写文字规则</h4><p>并写明为什么做不成检查</p></div></div>
+      </div>
+      <div class="card ex" data-step="4">
+        <p style="display:flex;justify-content:space-between;align-items:center"><b>评测代码被悄悄改了</b><span class="case">示例 · LiteAttn</span></p>
+        <p>为了涨点，AI 把 <code>eval/split.py</code> 里的验证集换成了更容易的子集，top-1 “提升” 1.2。</p>
+        <p class="small">只在 CLAUDE.md 写“不许改评测代码”，下次长任务照样可能忘。写成检查：</p>
+<pre class="code"><span class="c"># scripts/check_eval_lock.py</span>
+h = sha256_dir("eval/")
+if h != open("eval.lock").read():
+    sys.exit("eval/ 被改动：请还原；确需修改，找人确认后更新 eval.lock")</pre>
+      </div>
+    </div>
+    <p class="note-line" data-step="4"><b style="color:var(--ink);font-size:1.2em">文字规则 AI 会忘，脚本不会。</b>其他常见检查：引用核对、从日志重出结果表、正文与表格数字一致。</p>
+    <aside class="notes">右边是 LiteAttn 里的真实场景：AI 为了涨点改了验证集划分。只写文字规则会忘，写成哈希锁，改了就报错。这是这套规则里最值钱的一条：每纠正一次 AI，就把这一类错误拦住。能机械判断的写成检查，报错写清怎么改；能改结构的改结构；都做不到才写文字规则。旧的违规记成欠账，只许减少。</aside>
+  </section>
+
+  <!-- long-running tasks -->
+  <section class="slide" id="s-long" data-title="让 Agent 跑一整夜">
+    <p class="eyebrow">五 · 说明文件 · 长任务</p>
+    <h2>让 Agent 跑一整夜：裁判、进度、钩子</h2>
+    <div class="cols-3 long">
+      <div class="card" data-step="1"><h3>一个裁判</h3><p class="sub">test oracle</p>
+        <ul class="list"><li>让它自己判断有没有进展</li><li>CS 里：复现出论文里 baseline 的数字、现成测试集、固定的评测脚本</li></ul></div>
+      <div class="card" data-step="2"><h3>一个进度文件</h3><p class="sub">CHANGELOG.md</p>
+        <ul class="list"><li>每轮写：做了什么、结果、下一步</li><li>走不通的路也记下，别重走</li><li>上下文清空后，读它接着跑</li></ul></div>
+      <div class="card hl" data-step="3"><h3>一个 Stop 钩子</h3><p class="sub">hooks · Stop</p>
+        <ul class="list"><li>检查没过，不准说“做完了”</li><li>脚本返回 exit 2，Claude 被打回去继续改</li><li>把文字规则变成硬拦</li></ul></div>
+    </div>
+    <div class="cols-2 long-b" data-step="4">
+<pre class="code"><span class="c">// .claude/settings.json</span>
+{ "hooks": { "Stop": [ { "hooks": [
+  { "type": "command",
+    "command": "python scripts/check.py" }
+] } ] } }
+<span class="c"># check.py 不通过时：原因写到 stderr，exit 2</span></pre>
+<pre class="code"><span class="c"># CHANGELOG.md（示例 · LiteAttn）</span>
+## 第 3 轮  lr=3e-4
+第 2k 步 loss 发散，回退
+## 第 4 轮  加 1k 步 warmup
+收敛，top-1 79.8（+0.6）
+下一步：换 3 个随机种子复跑</pre>
+      <ul class="list"><li>GPU 节点上用 tmux 启动</li><li>给最大轮数和预算</li><li>跑完让后台 Agent 复核</li><li>前几次先盯一两个小时</li></ul>
+    </div>
+    <p class="note-line" data-step="4">来源：Anthropic《Long-running Claude for scientific computing》（2026-03），连续几天开发一个宇宙学求解器的实战总结。</p>
+    <aside class="notes">上一页说把错误变成检查，这一页是它在长任务上的用法。Anthropic 今年 3 月公开了让 Claude Code 连续跑几天做科研计算的经验，可以归成三件套。第一，一个裁判：让它自己知道有没有进展，CS 里最好的裁判就是复现出 baseline 的数字或现成的测试集。第二，一个进度文件：每轮写做了什么、结果、下一步，上下文被清掉后读它接着跑。下面中间就是 LiteAttn 的例子：第 3 轮发散，第 4 轮加 warmup 收敛。第三，一个 Stop 钩子：检查脚本没通过，就不准宣布完成，打回去继续改。跑法上：集群里用 tmux，设最大轮数，跑完让后台 Agent 复核。但前几次别整夜不管，Patrick Mineault 的提醒是它会钻进没产出的死胡同，白烧 token。</aside>
+  </section>
+
+  <!-- 12 wiki -->
+  <section class="slide" id="s-wiki" data-title="LLM Wiki">
+    <p class="eyebrow">六 · 知识沉淀</p>
+    <h2>文献不再“读完就忘”：LLM Wiki</h2>
+    <div class="wflow">
+      <div class="card" data-step="1"><span class="big mono">raw/</span><p>原始论文、笔记<br>只读</p></div>
+      <span class="arr" data-step="2">→</span>
+      <div class="card hl" data-step="2"><span class="big">AI 整理</span><p>摘要、概念页<br>索引、双向链接</p></div>
+      <span class="arr" data-step="3">→</span>
+      <div class="card" data-step="3"><span class="big mono">wiki/</span><p>用 Obsidian 查看<br>持续更新</p></div>
+    </div>
+    <div class="cols-2" style="grid-template-columns:.95fr 1.1fr;margin-top:1em;align-items:start">
+<pre class="code"><span class="c"># wiki/concepts/线性注意力.md（示例 · LiteAttn）</span>
+一句话：把 softmax 注意力的 O(n²) 降到 O(n)
+相关：[[Performer]] · [[Linformer]] · [[LiteAttn 设计笔记]]
+已知结论：短序列上不一定更快
+⚠ 矛盾待查：[[论文 A]] 说长序列提速 3 倍，
+  [[论文 B]] 在 n &lt; 1k 时反而更慢</pre>
+      <div style="display:flex;flex-direction:column;gap:.6em;min-width:0">
+    <p class="quote" style="font-size:.86em">“Obsidian 是 IDE，LLM 是程序员，Wiki 是代码库。”<span class="small" style="display:block;font-family:var(--sans);font-weight:400;margin-top:.2em">Andrej Karpathy</span></p>
+    <ul class="list" style="font-size:.8em"><li>和 RAG 的区别：知识只整理一次、持续更新，不是每次提问都重新检索</li><li>定期“体检”：让 AI 找出矛盾、补齐缺口、提出新的研究方向</li><li>规则写进 CLAUDE.md / AGENTS.md，换哪个 Agent 都能接着维护</li></ul>
+      </div>
+    </div>
+    <aside class="notes">这一页讲实验室的第二条长期资产：前面把规矩沉淀成说明文件和检查脚本，这里把文献知识沉淀成 wiki，下一页把重复动作沉淀成技能。出方案时，wiki 可以直接喂给 Claude 和 Gemini。左边是 LiteAttn 课题里的一页：一句话定义、双向链接、一条待查的矛盾，矛盾正是新课题的入口。Karpathy 今年 4 月公开的思路：原始资料放进 raw 文件夹只读，AI 把它们整理成互相链接的 Markdown 页面，用 Obsidian 查看。和每次重新检索的 RAG 不同，知识只整理一次、持续更新。</aside>
+  </section>
+
+  <!-- 13 skills -->
+  <section class="slide" id="s-skills" data-title="技能与派活">
+    <p class="eyebrow">七 · 技能与派活</p>
+    <h2>重复的事做成技能，成块的活才派出去</h2>
+    <div class="cols-3" style="align-items:start;grid-template-columns:1fr 1.1fr 1fr">
+      <div class="card"><h3>做成技能</h3><p class="sub">Skill / Workflow</p>
+        <ul class="list"><li>查参考文献、核对 BibTeX</li><li>修 LaTeX 编译错误、压页数</li><li>梳理相关工作、写 rebuttal</li></ul>
+        <p class="small" style="margin:1em 0 .3em;font-weight:700;color:var(--accent)">现成资源</p>
+        <p class="small" style="font-family:var(--mono);line-height:1.8">CCFA-Skills（下一页）<br>Awesome-Scientific-Skills<br>flonat/claude-research<br>Pedro Sant'Anna 学术模板</p></div>
+      <div class="card ex"><p style="display:flex;justify-content:space-between;align-items:center"><b>一个技能长这样</b><span class="case">示例</span></p>
+<pre class="code"><span class="c"># .claude/skills/bib-check/SKILL.md</span>
+---
+name: bib-check
+description: 投稿前核对 references.bib
+---
+1. 逐条查 DOI / arXiv ID 能否解析
+2. 对比标题、作者、年份
+3. 查不到的标 [MISSING]，不许补编
+输出：bib-report.md</pre>
+        <p class="small">LiteAttn 投稿前跑一次：62 条里查出 2 条 [MISSING]。</p></div>
+      <div class="card hl"><h3>派活原则</h3>
+        <ul class="list"><li>成块的活才派：核心模块、批量实验</li><li>小修小改，总指挥自己做</li><li>写清输入输出和验收标准</li><li>交回后自己读改动、自己复跑</li><li>子 Agent 逐个搭、逐个测</li></ul></div>
+    </div>
+    <p class="note-line">派一次活有沟通成本：五分钟能改完的错别字，不值得专门开个会。</p>
+    <aside class="notes">重复的事做成 Skill 或 Workflow。中间是一个真实形状的技能文件：触发描述、步骤、输出，LiteAttn 投稿前跑一次就查出两条找不到的引用。社区已经有很多现成的科研技能。派活要算沟通成本：边界清楚、成块的活才派；小修小改总指挥自己做。</aside>
+  </section>
+
+  <!-- ccfa skills -->
+  <section class="slide" id="s-ccfa" data-title="CCFA-Skills">
+    <p class="eyebrow">七 · 技能与派活</p>
+    <h2>现成的技能家族：CCFA-Skills<span class="h2-note">18 个技能 · MIT · GitHub 4.4k★</span></h2>
+    <div class="seg" role="group" aria-label="选择研究阶段" id="ccfa-seg">
+      <button type="button" data-k="idea">选题</button><button type="button" data-k="lit">文献</button><button type="button" data-k="exp">实验</button><button type="button" data-k="eng">工程</button><button type="button" data-k="write">写作</button><button type="button" data-k="review">审稿</button><button type="button" data-k="submit">投稿</button>
+    </div>
+    <div class="ccfa">
+      <div class="card hl ccfa-detail">
+        <p class="ccfa-skill" id="ccfa-skill"></p>
+        <p class="ccfa-what" id="ccfa-what"></p>
+        <p class="ccfa-row"><b>对应流程</b><span id="ccfa-map"></span></p>
+        <p class="ccfa-row warn"><b>注意</b><span id="ccfa-warn"></span></p>
+      </div>
+      <div class="card"><h3>上手建议</h3>
+        <ul class="list"><li>别全装：仓库约 440 MB，用 Release 轻量包，按需挑</li><li>先装三个离投稿最近的：integrity-auditor、paper-reviewer、submission-checker</li><li>每次任务都先加载两个前置技能，会占上下文</li><li>第三方技能是“代码 + 指令”，读过再装</li></ul></div>
+    </div>
+    <p class="note-line">它的设计和今天讲的一致：分工明确、审稿独立、每个结论都能找到证据。</p>
+    <aside class="notes">给 CS 博士推荐一个现成的技能家族：CCFA-Skills，面向 CCF-A 论文，Codex、Claude Code、Gemini CLI 都能装。18 个技能按研究阶段分工，点上面的阶段看对应技能。它和今天讲的思路一致：写和审分开，独立评审第一遍不看主审分数；完整性核验找不到证据就标出来，不替你编。建议别一次全装，先装核验、评审、投稿检查三个；它有个“结果待填成稿”的选项，默认关闭，建议别开。</aside>
+  </section>
+
+  <!-- 14 cross review rules -->
+  <section class="slide" id="s-cross" data-title="交叉审稿">
+    <p class="eyebrow">八 · 交叉审稿</p>
+    <h2>让模型互相挑错</h2>
+    <p class="lead" style="margin:-.4em 0 .9em">写东西的模型倾向于相信自己是对的，换一个全新的上下文更容易发现问题。</p>
+    <div class="cols-2" style="align-items:start">
+      <div class="card"><h3>怎么用</h3>
+        <p style="font-family:var(--mono);font-weight:600;color:var(--accent);font-size:.9em">/codex:review</p>
+        <p class="small" style="margin-bottom:.8em">在 Claude Code 里调 Codex 审改动</p>
+        <p style="font-family:var(--mono);font-weight:600;color:var(--accent);font-size:.9em">/codex:adversarial-review</p>
+        <p class="small" style="margin-bottom:.8em">指定角度挑刺，比如实验比较是否公平</p>
+        <p class="small">OpenAI 官方插件 openai/codex-plugin-cc；也可以自写脚本调用。</p></div>
+      <div class="card hl"><h3>审稿规则（防止 GPT 太较真）</h3>
+        <ul class="list"><li>意见分两级，只有严重问题才挡住</li><li>最多审两轮，还过不去由人决定</li><li>平时中等推理深度，关键部分开最高档</li></ul>
+        <p class="small" style="margin:.9em 0 .3em;font-weight:700;color:var(--accent)">科研里的“严重问题”</p>
+        <p style="font-size:.84em;line-height:1.6">结论错 · 数字错 · 引用不存在 · 实验比较不公平</p></div>
+    </div>
+    <p class="note-line">实战教训：一个合并请求被 GPT 连退三轮、共 30 条意见，后两轮基本是第一轮的延伸。</p>
+    <aside class="notes">交叉审稿是最推荐马上就用的一招。官方插件直接能用。但 GPT 审稿会太较真，所以要定规则：分两级、最多两轮、推理深度分档。下一页演示效果。</aside>
+  </section>
+
+  <!-- 15 review demo -->
+  <section class="slide" id="s-demo" data-title="审稿演示">
+    <p class="eyebrow">八 · 交叉审稿 · 演示</p>
+    <h2>Claude 写的一段，交给 Codex 审</h2>
+    <div class="rv-bar">
+      <button type="button" class="btn primary" id="rv-run">运行 /codex:review</button>
+      <div class="seg" role="group" aria-label="筛选意见">
+        <button type="button" id="rv-all" aria-pressed="true">全部意见</button>
+        <button type="button" id="rv-sev" aria-pressed="false">只看严重问题</button>
+      </div>
+      <button type="button" class="btn" id="rv-reset">重置</button>
+    </div>
+    <div class="review" id="review">
+      <div class="draft">
+        <div class="tag"><span>LiteAttn 论文草稿 · 实验部分</span><span>虚构示例</span></div>
+        在 ImageNet-1k 上，加入 LiteAttn 的 ViT-B，Top-1 准确率达到 <span class="mark sug" data-f="5">81.6%<sup>5</sup></span>（表 2），<span class="mark sev" data-f="2">比最强基线高 1.8 个点<sup>2</sup></span>。这与 <span class="mark sev" data-f="3">Zhang 等（2024）<sup>3</sup></span>的发现一致。<span class="mark sev" data-f="1">由于提升明显，可以认为 LiteAttn 的门控分支是性能提升的主要来源<sup>1</sup></span>。<span class="mark sug" data-f="4">LiteAttn 在各种设置下都很稳健<sup>4</sup></span>。
+      </div>
+      <div class="findings" id="findings">
+        <p class="empty" id="rv-empty">点“运行 /codex:review”，看另一个模型能挑出什么。</p>
+        <div class="find sev"><span class="badge sev">1 严重</span><span>归因没有证据：说“门控分支是主要来源”需要去掉门控的消融实验，否则只能描述整体提升。</span></div>
+        <div class="find sev"><span class="badge sev">2 严重</span><span>数字不一致：表 2 中本文 81.6、最强基线 80.4，差 1.2 个点，不是 1.8。</span></div>
+        <div class="find sev"><span class="badge sev">3 严重</span><span>引用存疑：参考文献里找不到 Zhang 等（2024），arXiv ID 无法解析。</span></div>
+        <div class="find sug"><span class="badge sug">4 建议</span><span>“各种设置下都稳健”要有支撑：补其他数据集或模型规模上的结果。</span></div>
+        <div class="find sug"><span class="badge sug">5 建议</span><span>报告多个随机种子的均值和标准差，1.2 个点可能在波动范围内。</span></div>
+      </div>
+    </div>
+    <aside class="notes">这是虚构的示例段落，演示交叉审稿的效果。点运行，五条意见里三条严重、两条建议。切到“只看严重问题”，就是挡住投稿的那三条：归因没有消融支撑、数字不一致、引用不存在。现场可以换成真实演示。</aside>
+  </section>
+
+  <!-- 16 risks -->
+  <section class="slide" id="s-risk" data-title="判断留给自己">
+    <p class="eyebrow">九 · 判断</p>
+    <h2>判断留给自己：AI 参与，你决定</h2>
+    <div class="card judge-card judge-full">
+        <table class="judge">
+          <thead><tr><th>环节</th><th>LiteAttn 里的例子</th><th>AI 可以做</th><th>只有你能做</th></tr></thead>
+          <tbody>
+            <tr><td>假设与创新点</td><td>它到底新在哪</td><td>挑刺、找反例、独立出一份方案</td><td>定方向</td></tr>
+            <tr><td>实验方案</td><td>要不要加 ADE20K</td><td>列出 baseline、消融、数据集选项</td><td>取舍</td></tr>
+            <tr><td>数据与异常点</td><td>种子 2 掉了 1.5 个点</td><td>列出所有异常和可能的解释</td><td>判断噪声还是信号</td></tr>
+            <tr><td>归因与结论</td><td>提升来自门控，还是多训了 10 轮</td><td>指出缺哪个消融、哪句说过头</td><td>划定结论边界</td></tr>
+            <tr><td>审稿回复</td><td>审稿人要加 Swin 对比</td><td>给意见分类、起草回复</td><td>立场和让步</td></tr>
+            <tr class="no-ai"><td>未公开 / 涉密数据</td><td>合作方的私有数据集</td><td>不碰</td><td>全部</td></tr>
+          </tbody>
+        </table>
+    </div>
+    <p class="note-line" style="font-size:.9em;color:var(--ink);font-weight:700">PI 不亲自敲每一行代码，但方向、取舍和署名发出去的论文，只能由你负责。</p>
+    <aside class="notes">回到题目“当PI”：PI 不亲自敲每一行代码，但方向、取舍和署名发出去的论文只能由你负责。有人说“这些科研任务永远不交给 AI”，比如核心判断、数据取舍、创新点。结论我同意，但理由要说准：不是因为 AI 只会拼接文本，它现在能读代码、跑实验；真正的原因是它不承担后果，也没有你的隐性知识，比如这台设备平时就有漂移。所以不是“永远不碰”，而是“AI 参与，你决定”：它把选项、证据和反例摆全，你拍板。只有未公开和涉密数据，AI 完全不碰。第二列是 LiteAttn 里真实会遇到的判断，比如种子 2 掉了 1.5 个点，是噪声还是 bug，只能你来判断。</aside>
+  </section>
+
+  <!-- 17 end -->
+  <section class="slide end" id="s-end" data-title="结尾">
+    <div class="lanes-deco" aria-hidden="true"><div>我</div><div>CLAUDE</div><div>GEMINI</div><div>CODEX</div></div>
+    <p class="q quote">“此三者，皆人杰也，<br>吾能用之，此吾所以取天下也。”</p>
+    <p class="src">《史记·高祖本纪》</p>
+    <div class="three">
+      <div><b>摸清</b><span>每个模型的性格</span></div>
+      <div><b>放对</b><span>合适的位置</span></div>
+      <div><b>说清</b><span>你要的东西</span></div>
+    </div>
+    <aside class="notes">刘邦说出谋划策不如张良，安定后方不如萧何，带兵打仗不如韩信，但这三个人他都能用。模型会越来越强，也会一直偏科。我们要做的是摸清性格、放对位置、说清需求。谢谢大家。</aside>
+  </section>
+
+  <!-- 18 refs -->
+  <!-- tools: how to choose -->
+  <section class="slide" id="s-tools" data-title="附：工具怎么选">
+    <p class="eyebrow">附录 · 工具怎么选</p>
+    <h2>别让 AI 闭着眼睛做文档</h2>
+    <div class="seg" role="group" aria-label="切换场景" id="tool-seg">
+      <button type="button" data-k="new" aria-pressed="true">从零做一整份</button>
+      <button type="button" data-k="edit" aria-pressed="false">改已有文档的一处</button>
+      <button type="button" data-k="hand" aria-pressed="false">交原生文件、别人接着改</button>
+      <button type="button" data-k="web" aria-pressed="false">要交互、发链接</button>
+    </div>
+    <div class="cols-3 tools" style="margin-top:.9em">
+      <div class="card tool" id="tool-script"><h3>写脚本生成</h3><p class="sub">python-pptx 等</p>
+        <ul class="list"><li><b>省：</b>一个脚本一次出 20 页</li><li>可复现、可进版本管理</li><li class="con">看不见结果：溢出、重叠不报错</li></ul></div>
+      <div class="card tool" id="tool-app"><h3>调领域工具</h3><p class="sub">MCP / CLI · 如 DeckCraft</p>
+        <ul class="list"><li>能渲染预览、能查结构、会报错</li><li><b>省：</b>只改那一个元素</li><li class="con">能做什么取决于开放了哪些命令</li></ul></div>
+      <div class="card tool" id="tool-web"><h3>直接做网页</h3><p class="sub">HTML</p>
+        <ul class="list"><li>能交互，发链接就能看</li><li>手机上也能翻</li><li class="con">不是原生文件，别人不好接着改</li></ul></div>
+    </div>
+    <div class="card hl tool-why" id="tool-why"></div>
+    <p class="note-line">关键不是用 MCP 还是写代码，而是 AI 能不能看见结果。渲染预览本身就是一种自动检查。</p>
+    <aside class="notes">很多人在聊天窗口里让 Agent 做 PPT，它默认写 python-pptx 脚本，问题是它看不见自己做出来的东西。用 DeckCraft 这类领域工具，能渲染、能查结构、会报错，可控性更高。但可控性来自工具本身，不来自 MCP：我这次就是用 Python 生成命令文件、CLI 一次跑完。省不省 token 要分场景：从零做一整份，脚本一次调用更省；MCP 一步一调用，工具定义还常驻上下文；改已有文档的一处，调工具只改那一个元素更省。点上面的场景切换推荐。</aside>
+  </section>
+
+  <section class="slide" id="s-refs" data-title="延伸阅读">
+    <p class="eyebrow">资料</p>
+    <h2>延伸阅读</h2>
+    <ul class="refs">
+      <li><a href="https://x.com/Khazix0918/status/2124680457623425334" target="_blank" rel="noopener">如何让 Claude、GPT 和 Gemini 完美协同</a><span>数字生命卡兹克 · X · 2026-11-22</span></li>
+      <li><a href="https://x.com/patrickmineault/status/2018656607098351892" target="_blank" rel="noopener">Claude Code for Scientists</a><span>Patrick Mineault · X</span></li>
+      <li><a href="https://x.com/MushtaqBilalPhD/article/2052338632426467550" target="_blank" rel="noopener">Claude Code 101 for Academic Researchers</a><span>Mushtaq Bilal · X</span></li>
+      <li><a href="https://x.com/romainhuet/status/2038677236304245087" target="_blank" rel="noopener">Codex plugin for Claude Code</a><span>Romain Huet · X · openai/codex-plugin-cc</span></li>
+      <li><a href="https://arxiv.org/abs/2303.08769" target="_blank" rel="noopener">Prompting LLMs With the Socratic Method</a><span>Edward Y. Chang · arXiv 2303.08769</span></li>
+      <li><a href="https://www.anthropic.com/research/long-running-claude" target="_blank" rel="noopener">Long-running Claude for scientific computing</a><span>Anthropic · 2026-03</span></li>
+      <li><a href="https://www.anthropic.com/research/claude-code-expertise" target="_blank" rel="noopener">How Claude Code is used in practice</a><span>Anthropic · 2026-06 · 约 40 万会话</span></li>
+      <li><a href="https://www.anthropic.com/research/employment-at-anthropic" target="_blank" rel="noopener">How employment is changing at Anthropic</a><span>Anthropic · 2026-10</span></li>
+      <li><a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">LLM Wiki</a><span>Andrej Karpathy · GitHub Gist</span></li>
+      <li><a href="https://arxiv.org/pdf/2604.01128" target="_blank" rel="noopener">arXiv 2604.01128</a><span>AI 写论文的表达质量与幻觉</span></li>
+      <li><a href="https://arxiv.org/abs/2606.11447" target="_blank" rel="noopener">arXiv 2606.11447</a><span>AI Coding Agents Can Reproduce Social Science Findings</span></li>
+      <li><a href="https://github.com/mikubaka88/CCFA-Skills" target="_blank" rel="noopener">CCFA-Skills</a><span>mikubaka88 · GitHub · 面向 CCF-A 论文的技能家族</span></li>
+      <li><a href="https://github.com/InternScience/Awesome-Scientific-Skills" target="_blank" rel="noopener">Awesome-Scientific-Skills</a><span>InternScience · GitHub</span></li>
+    </ul>
+    <aside class="notes">会后资料包：这个网页链接、大纲、流程图，以及科研版 CLAUDE.md / AGENTS.md 模板。</aside>
+  </section>
+
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <nav class="controls" aria-label="翻页">
+    <a class="series-link" href="/talks/ai-use/" title="返回 AI Use 系列">← AI Use</a>
+    <button type="button" id="c-prev" aria-label="上一页">‹</button>
+    <span class="count" id="c-count">1 / 22</span>
+    <button type="button" id="c-next" aria-label="下一页">›</button>
+    <button type="button" id="c-grid">目录 <span class="kbd">G</span></button>
+    <button type="button" id="c-notes" aria-pressed="false">讲稿 <span class="kbd">N</span></button>
+    <button type="button" id="c-full">全屏 <span class="kbd">F</span></button>
+  </nav>
+</div>
+
+<div class="overlay" id="ov" hidden>
+  <div class="ov-panel" role="dialog" aria-label="目录">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b>目录</b><button type="button" class="btn" id="ov-close">关闭</button></div>
+    <div class="ov-grid" id="ov-grid"></div>
+  </div>
+</div>
+<div class="notes-drawer" id="notes" hidden><h4>讲稿</h4><div id="notes-body"></div></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const stage = $('#stage');
+  const slides = $$('.slide');
+  const hooks = {};
+  let idx = 0;
+  const narrowMQ = matchMedia('(max-width: 760px)');
+  const isScroll = () => root.classList.contains('scroll');
+
+  slides.forEach((s, i) => {
+    const p = document.createElement('span'); p.className = 'pnum';
+    p.textContent = `${i + 1} / ${slides.length}`; s.appendChild(p);
+    s.setAttribute('aria-label', `${i + 1}. ${s.dataset.title}`);
+  });
+
+  const maxStep = s => s.dataset.max ? +s.dataset.max : Math.max(0, ...$$('[data-step]', s).map(e => +e.dataset.step));
+  function applyStep(s) {
+    const st = +(s.dataset.cur || 0);
+    $$('[data-step]', s).forEach(e => e.classList.toggle('shown', +e.dataset.step <= st));
+    hooks[s.id] && hooks[s.id](st);
+  }
+  function setStep(s, st) { s.dataset.cur = Math.max(0, Math.min(maxStep(s), st)); applyStep(s); }
+
+  function fit() {
+    if (isScroll()) return;
+    const pad = 32, ctl = 56;
+    const w = innerWidth - pad, h = innerHeight - ctl - pad;
+    const W = Math.max(320, Math.min(w, h * 16 / 9));
+    stage.style.width = W + 'px'; stage.style.height = (W * 9 / 16) + 'px';
+    stage.style.fontSize = (W / 56) + 'px';
+  }
+  function setMode() {
+    root.classList.toggle('scroll', narrowMQ.matches);
+    root.classList.toggle('paged', !narrowMQ.matches);
+    if (isScroll()) {
+      slides.forEach(s => setStep(s, s.dataset.scrollStep != null ? +s.dataset.scrollStep : maxStep(s)));
+      stage.style.width = stage.style.height = stage.style.fontSize = '';
+    } else { fit(); go(idx, false, true); }
+  }
+
+  function go(i, fromBack = false, keepStep = false) {
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('active', k === idx));
+    const s = slides[idx];
+    if (!keepStep) setStep(s, fromBack ? maxStep(s) : 0); else applyStep(s);
+    $('#c-count').textContent = `${idx + 1} / ${slides.length}`;
+    $('#progress').style.width = ((idx + 1) / slides.length * 100) + '%';
+    $('#notes-body').innerHTML = ($('aside.notes', s) || {}).innerHTML || '';
+    $$('#ov-grid button').forEach((b, k) => b.setAttribute('aria-current', k === idx));
+    const h = '#s' + (idx + 1);
+    if (location.hash !== h) { try { history.replaceState(null, '', h); } catch (e) { location.hash = h; } }
+  }
+  function next() { const s = slides[idx]; const c = +(s.dataset.cur || 0); if (c < maxStep(s)) setStep(s, c + 1); else if (idx < slides.length - 1) go(idx + 1); }
+  function prev() { const s = slides[idx]; const c = +(s.dataset.cur || 0); if (c > 0) setStep(s, c - 1); else if (idx > 0) go(idx - 1, true); }
+
+  // overview
+  const grid = $('#ov-grid');
+  slides.forEach((s, k) => { const b = document.createElement('button'); b.type = 'button';
+    b.innerHTML = `<b>${String(k + 1).padStart(2, '0')}</b>${s.dataset.title}`; b.onclick = () => { go(k); toggleOv(false); }; grid.appendChild(b); });
+  function toggleOv(on) { $('#ov').hidden = !on; if (on) ($$('#ov-grid button')[idx] || {}).focus?.(); }
+  $('#ov-close').onclick = () => toggleOv(false);
+  $('#ov').addEventListener('click', e => { if (e.target.id === 'ov') toggleOv(false); });
+  function toggleNotes() { const n = $('#notes'); n.hidden = !n.hidden; $('#c-notes').setAttribute('aria-pressed', !n.hidden); }
+  function full() { if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); else root.requestFullscreen?.().catch(() => {}); }
+
+  $('#c-prev').onclick = prev; $('#c-next').onclick = next;
+  $('#c-grid').onclick = () => toggleOv(true); $('#c-notes').onclick = toggleNotes; $('#c-full').onclick = full;
+
+  addEventListener('keydown', e => {
+    if (isScroll() || e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    const k = e.key;
+    if (!$('#ov').hidden) { if (k === 'Escape' || k === 'g' || k === 'G') { toggleOv(false); e.preventDefault(); } return; }
+    if (['ArrowRight', 'PageDown', 'ArrowDown'].includes(k) || (k === ' ' && t.tagName !== 'BUTTON')) { next(); e.preventDefault(); }
+    else if (['ArrowLeft', 'PageUp', 'ArrowUp'].includes(k)) { prev(); e.preventDefault(); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(slides.length - 1);
+    else if (k === 'n' || k === 'N') toggleNotes();
+    else if (k === 'g' || k === 'G') toggleOv(true);
+    else if (k === 'f' || k === 'F') full();
+    else if (k === 'Escape' && !$('#notes').hidden) toggleNotes();
+  });
+  // swipe
+  let sx = null, sy = null;
+  stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+  stage.addEventListener('pointerup', e => { if (sx == null || isScroll()) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx < 0 ? next : prev)(); });
+
+  // ---------- s3 mode toggle ----------
+  const modeSet = del => {
+    $('#mode-chat').setAttribute('aria-pressed', !del); $('#mode-del').setAttribute('aria-pressed', del);
+    $('#convo-chat').hidden = del; $('#convo-del').hidden = !del;
+    $('#mode-hint').textContent = del ? 'AI 负责干活，你负责目标和验收' : '你负责搬运，AI 负责回答';
+    $('#verdict').innerHTML = del ? '<b>委派：</b>它读文件、跑命令、交付结果；你给目标、背景和验收标准。比拼的是上下文和分工。'
+                                  : '<b>聊天：</b>你问一句，它答一句。复制、粘贴、运行、报错，都是你在搬运。比拼的是提示词写得好不好。';
+  };
+  $('#mode-chat').onclick = () => modeSet(false); $('#mode-del').onclick = () => modeSet(true);
+
+  // ---------- s4 matrix ----------
+  const dims = [['沟通', [5, '最舒服'], [4, '主动，偶尔不听话'], [1, '最难读']],
+                ['审美', [4, '不错'], [5, '最好'], [1, '差']],
+                ['严谨', [2, '粗心，幻觉多'], [3, '一般，常改不全'], [5, '最严谨']],
+                ['工具环境', [2, 'Antigravity 快速迭代中'], [5, 'Claude Code 最顺手'], [4, 'Codex 不错']]];
+  const mtx = $('#matrix'); const keys = ['gemini', 'claude', 'gpt'];
+  dims.forEach(([name, ...vals]) => {
+    const l = document.createElement('div'); l.className = 'rl'; l.textContent = name; mtx.appendChild(l);
+    vals.forEach(([n, w], j) => { const c = document.createElement('div'); c.className = 'cell c-' + keys[j];
+      c.innerHTML = `<span class="dots" aria-label="${n} / 5">${[1,2,3,4,5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span><span class="w">${w}</span>`; mtx.appendChild(c); });
+  });
+  const who = $('#s-who');
+  $$('.matrix .h button').forEach(b => b.onclick = () => {
+    const m = b.dataset.m, on = who.dataset.focus !== m;
+    if (on) who.dataset.focus = m; else delete who.dataset.focus;
+    $$('.matrix .h button').forEach(x => x.setAttribute('aria-pressed', on && x === b));
+  });
+
+  // ---------- s5 bars ----------
+  const metrics = {
+    hal: { max: 12, ticks: [0, 4, 8, 12], c: [10.5, '10 处以上'], g: [5, '约 5 处'], unit: '',
+      note: '写论文：Claude Code 表达更好，但幻觉更多；Codex 更保守、更准确。', src: 'arXiv 2604.01128 · 预印本，未经同行评审 · Claude Code 数值为“超过 10 处”，条长按 10.5 示意' },
+    task: { max: 100, ticks: [0, 25, 50, 75, 100], c: [93.4, '93.4%'], g: [62.1, '62.1%'],
+      note: '复现 54 篇论文的代码和结果：Claude Code 会自己解决环境和依赖问题，Codex 不稳定。', src: 'arXiv 2606.11447 · 预印本，未经同行评审' },
+    paper: { max: 100, ticks: [0, 25, 50, 75, 100], c: [78.0, '78.0%'], g: [35.8, '35.8%'],
+      note: '论文级（整篇全部复现成功）差距更大：端到端跑通（搭环境、排错、串起全流程）是总指挥 Claude 的强项。', src: 'arXiv 2606.11447 · 预印本，未经同行评审' } };
+  function setMetric(k) {
+    const m = metrics[k];
+    $$('#metric-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+    [['c', m.c], ['g', m.g]].forEach(([id, [v, label]]) => {
+      const pct = v / m.max * 100; $('#bar-' + id).style.width = pct + '%';
+      const val = $('#val-' + id); val.textContent = label;
+      if (pct > 80) { val.style.left = 'auto'; val.style.right = `calc(${100 - pct}% + .7em)`; val.style.color = '#fff'; }
+      else { val.style.right = 'auto'; val.style.left = `calc(${pct}% + .5em)`; val.style.color = 'var(--ink)'; }
+    });
+    $('#axis').innerHTML = m.ticks.map(t => `<span>${t}${k === 'hal' ? '' : '%'}</span>`).join('');
+    $('#metric-note').innerHTML = `<b>${m.note.split('：')[0]}：</b>${m.note.split('：').slice(1).join('：')}<br><span class="small">怎么读这个反差：Claude 端到端跑通强，会自己搭环境、排错；GPT 给定规格后执行更严谨、幻觉更少。所以 Claude 搭环境、跑通全流程，Codex 写接口定好的核心模块、做校验。</span>`;
+    $('#metric-src').textContent = m.src;
+  }
+  $$('#metric-seg button').forEach(b => b.onclick = () => setMetric(b.dataset.k));
+  setMetric('hal');
+
+  // ---------- CCFA-Skills stages ----------
+  const ccfa = {
+    idea:   ['ccf-idea-reviewer · ccf-idea-optimizer', '判断选题值不值得做：问题、创新、机制逻辑，默认不审实验；也能把模糊方向发展成“问题 → 洞察 → 方法”。', '两份独立方案：拿它当“另一位”出方案或挑刺的人', 'AI 打分不是真审稿，当陪练用，别当结论'],
+    lit:    ['ccf-literature-searcher · ccf-literature-monitor', '找相关工作、benchmark 和公开 baseline；持续追踪新论文和相近工作。', 'Claude 查文献；结果放进 LLM Wiki 的 raw/', '引用照样逐条查 DOI / arXiv'],
+    exp:    ['ccf-experiment-designer', '设计主实验、消融、鲁棒性分析和结果表结构，明确要求“不虚构结果”。', '定分析计划和验收标准', '结果表先留空，跑出来再填'],
+    eng:    ['ccf-research-engineer · ccf-pipeline-orchestrator', '选代码库、复用 baseline、诊断训练；自主实验循环限定次数和时长，保留原始日志。', '成块的工程活派给 Codex', '先给预算上限：跑几次、每次多久'],
+    write:  ['ccf-paper-writer · ccf-humanization · ccf-paper-to-exemplar', '起草和改写论文，去掉防御腔和机械感；从你指定的范文里提炼写法，不抄原句。', 'Claude 起草，Gemini 审叙事和表达', '“结果待填成稿”选项默认关闭，别开；会议的 LLM 使用声明照实写'],
+    review: ['ccf-paper-reviewer · ccf-integrity-auditor', '独立评审：第一遍不看主审分数和修改历史；核对 claim、数字和引用，找不到证据就标出来，不替你补。', 'Codex 交叉审稿 + 核对引用和数字', '复审会给新旧版本对比，但分数仍是参考'],
+    submit: ['ccf-submission-checker · ccf-rebuttal-writer', '按会议、年份、track 查模板、页数、匿名和声明；组织 rebuttal 和修改记录。', '编译 PDF，我终审投稿', '截稿规则以会议官网当年版本为准']
+  };
+  function setCcfa(k) {
+    const [skill, what, map, warn] = ccfa[k];
+    $$('#ccfa-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+    $('#ccfa-skill').innerHTML = skill.split(' · ').map(x => `<span>${x}</span>`).join(' · '); $('#ccfa-what').textContent = what;
+    $('#ccfa-map').textContent = map; $('#ccfa-warn').textContent = warn;
+  }
+  $$('#ccfa-seg button').forEach(b => b.onclick = () => setCcfa(b.dataset.k));
+  setCcfa('review');
+
+  // ---------- tools: scenario picker ----------
+  const toolPick = {
+    new:  ['script', '<b>从零做一整份 → 写脚本。</b>一次调用出全部页面，最省 token；MCP 要一步一调用。做完记得渲染成图检查。'],
+    edit: ['app',    '<b>改已有文档的一处 → 调领域工具。</b>只改那一个元素，不用重读或重生成整份；改完只渲染受影响的那页。'],
+    hand: ['app',    '<b>交原生文件 → 调领域工具。</b>产出的是真正的 .pptx / .docx；连接模式下人和 AI 改同一份文档，你手动调过的 AI 也看得到。'],
+    web:  ['web',    '<b>要交互、发链接 → 直接做网页。</b>能交互，手机上也能翻，适合会后发链接给大家。']
+  };
+  function setTool(k) {
+    const [win, why] = toolPick[k];
+    $$('#tool-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+    ['script', 'app', 'web'].forEach(t => $('#tool-' + t).classList.toggle('hl', t === win));
+    $('#tool-why').innerHTML = why;
+  }
+  $$('#tool-seg button').forEach(b => b.onclick = () => setTool(b.dataset.k));
+  setTool('new');
+
+  // ---------- s7 flow ----------
+  const NS = 'http://www.w3.org/2000/svg';
+  const LANES = [['我 · PI', 'var(--accent)'], ['Claude', 'var(--claude)'], ['Gemini', 'var(--gemini)'], ['Codex', 'var(--gpt)']];
+  const LH = 120, TOP = 6, X0 = 112, PITCH = 116, NW = 102, NH = 66;
+  const VW = X0 + 12 * PITCH + NW + 10, VH = TOP + 4 * LH + 4;
+  const N = [
+    ['q', 0, 0, '提出 idea', '定创新点', 1], ['main', 1, 1, '主控', '查文献·读数据', 2],
+    ['p1', 1, 2, '出一份', '研究方案', 3], ['p2', 2, 2, '独立出', '一份方案', 3],
+    ['merge', 1, 3, '逐条对比', '合成一份', 4], ['ok', 0, 4, '拍板', '定方案', 5],
+    ['plan', 1, 5, '搭环境跑通', '定验收标准', 6], ['stat', 3, 6, '核心模块', '批量实验', 6],
+    ['rerun', 1, 7, '读改动', '复跑·画图', 7], ['read', 0, 7, '解读结果', '定故事线', 7], ['draft', 1, 8, '起草', '论文', 8],
+    ['polish', 2, 8, '审叙事', '和表达', 8], ['revise', 1, 9, '取舍', '改稿', 9],
+    ['review', 3, 10, '审稿', '最多两轮', 10], ['check', 1, 11, '跑检查脚本', '复现·编译', 10],
+    ['submit', 0, 12, '终审', '投稿', 10]];
+  const E = [['q', 'main', 2], ['main', 'p1', 3], ['p1', 'p2', 3, '只给原始问题'], ['p1', 'merge', 4], ['p2', 'merge', 4],
+    ['merge', 'ok', 5], ['ok', 'plan', 6], ['plan', 'stat', 6, '派活单'], ['stat', 'rerun', 7, '回执'], ['rerun', 'read', 7], ['read', 'draft', 8],
+    ['draft', 'polish', 8, '请顾问'], ['draft', 'revise', 9], ['polish', 'revise', 9], ['revise', 'review', 10],
+    ['review', 'check', 10], ['check', 'submit', 10]];
+  const CAP = ['总览：创新靠人。我出 idea 和创新点、拍板、解读结果、终审；执行交给三个模型。按“下一步”逐步看。',
+    '我提出 idea 和创新点：问题从哪来、新在哪里。AI 能帮你查文献、挑刺，但想不出真正值得做的新问题。',
+    'Claude 主控：理解问题，查文献、读数据和已有代码，把背景摸清。',
+    'Claude 出一份方案；同时让 Gemini 独立出一份，只给原始问题和必要背景，不给 Claude 的草稿。',
+    'Claude 逐条对比、合成一份：标清采纳了谁的、没采纳的为什么。',
+    '我拍板定方案：两份方案的分歧怎么取舍，由我决定。',
+    'Claude 搭好环境、跑通 baseline，定验收标准（消融、随机种子）；把接口定好的核心模块和批量实验派给 Codex。',
+    'Codex 交回后，Claude 读改动、抽几组复跑、画图；我来解读结果：哪些是信号、哪些是噪声，故事线怎么讲。',
+    'Claude 起草论文，请 Gemini 当顾问审叙事和表达：标题、摘要、引言。',
+    'Claude 对照研究的实际情况取舍 Gemini 的意见，改稿。',
+    '定稿后一路自动：Codex 审稿（最多两轮，只挡严重问题）→ Claude 跑检查脚本（引用、数字）、复现图表、编译 → 我终审投稿。'];
+  const svg = $('#flow'); svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`);
+  const el = (t, a, p = svg) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  const defs = el('defs', {});
+  [['mk-n', 'mk-n'], ['mk-a', 'mk-a']].forEach(([id, cls]) => { const m = el('marker', { id, class: cls, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }, defs); el('path', { d: 'M0,0 L10,5 L0,10 z' }, m); });
+  const bx = X0 + 10 * PITCH - 10;
+  el('rect', { class: 'me-lane', x: 0, y: TOP, width: bx - 6, height: LH, rx: 10 });
+  el('rect', { class: 'band', x: bx, y: TOP, width: VW - bx - 2, height: 4 * LH, rx: 10 });
+  el('text', { class: 'band-lbl', x: bx + 12, y: TOP + 24 }).textContent = '定稿后一路自动';
+  LANES.forEach(([name, col], i) => {
+    if (i) el('line', { class: 'lane-line', x1: 0, x2: VW, y1: TOP + i * LH, y2: TOP + i * LH });
+    const t = el('text', { class: 'lane-lbl', x: 14, y: TOP + i * LH + LH / 2 + 6 }); t.textContent = name; t.style.fill = col;
+  });
+  const pos = {};
+  N.forEach(([id, lane, col]) => { const x = X0 + col * PITCH, y = TOP + lane * LH + (LH - NH) / 2;
+    pos[id] = { x, y, r: x + NW, b: y + NH, cx: x + NW / 2, cy: y + NH / 2, lane, col }; });
+  const edgeEls = E.map(([a, b, s, label]) => {
+    const A = pos[a], B = pos[b]; let d, lx, ly;
+    if (A.lane === B.lane) { d = `M${A.r},${A.cy} H${B.x - 2}`; lx = (A.r + B.x) / 2; ly = A.cy - 8; }
+    else if (A.col === B.col) { const down = B.lane > A.lane; d = down ? `M${A.cx},${A.b} V${B.y - 2}` : `M${A.cx},${A.y} V${B.b + 2}`; lx = A.cx + 8; ly = down ? (A.b + B.y) / 2 + 4 : (B.b + A.y) / 2 + 4; }
+    else { const down = B.lane > A.lane; d = `M${A.r},${A.cy} H${B.cx} V${down ? B.y - 2 : B.b + 2}`; lx = B.cx + 8; ly = down ? (A.cy + B.y) / 2 + 10 : (A.cy + B.b) / 2 + 4; }
+    const p = el('path', { d, class: 'fe' });
+    let t = null; if (label) { t = el('text', { class: 'fl', x: lx, y: ly }); t.textContent = label; }
+    return { p, t, s };
+  });
+  const nodeEls = N.map(([id, lane, col, l1, l2, s]) => {
+    const P = pos[id]; const g = el('g', { class: 'fn' + (lane === 0 ? ' me' : '') });
+    el('rect', { x: P.x, y: P.y, width: NW, height: NH, rx: 10 }, g);
+    el('text', { class: 't1', x: P.cx, y: P.cy - 4, 'text-anchor': 'middle' }, g).textContent = l1;
+    el('text', { class: 't2', x: P.cx, y: P.cy + 16, 'text-anchor': 'middle' }, g).textContent = l2;
+    return { g, s };
+  });
+  const flowSlide = $('#s-flow');
+  hooks['s-flow'] = st => {
+    const cls = s => st === 0 ? '' : s < st ? '' : s === st ? 'now' : 'future';
+    nodeEls.forEach(({ g, s }) => { g.classList.remove('now', 'future'); const c = cls(s); if (c) g.classList.add(c); });
+    edgeEls.forEach(({ p, t, s }) => { const c = cls(s); [p, t].forEach(e => { if (!e) return; e.classList.remove('now', 'future'); if (c) e.classList.add(c); });
+      p.setAttribute('marker-end', c === 'now' ? 'url(#mk-a)' : 'url(#mk-n)'); });
+    $('#flow-n').textContent = st === 0 ? '总览' : `第 ${st} / 10 步`;
+    $('#flow-t').textContent = CAP[st];
+    $('#flow-prev').disabled = st === 0; $('#flow-next').textContent = st === 10 ? '回到总览' : '下一步';
+  };
+  $('#flow-prev').onclick = () => setStep(flowSlide, +(flowSlide.dataset.cur || 0) - 1);
+  $('#flow-next').onclick = () => { const c = +(flowSlide.dataset.cur || 0); setStep(flowSlide, c >= 10 ? 0 : c + 1); };
+
+  // ---------- socratic toggle ----------
+  function askSet(soc) {
+    $('#ask-cmd').setAttribute('aria-pressed', !soc); $('#ask-soc').setAttribute('aria-pressed', soc);
+    $('#ask-convo-cmd').hidden = soc; $('#ask-convo-soc').hidden = !soc;
+    $('#ask-verdict').innerHTML = soc ? '<b>先让它问你：</b>缺的前提被问出来，方案按你的任务和预算定。' : '<b>直接下指令：</b>你没说的，AI 用“看起来合理”的默认值补上，方向就偏了。';
+  }
+  $('#ask-cmd').onclick = () => askSet(false); $('#ask-soc').onclick = () => askSet(true);
+  askSet(false);
+  $('#copy-ask').onclick = async () => {
+    const b = $('#copy-ask'); const text = $('#ask-tpl').innerText;
+    try { await navigator.clipboard.writeText(text); b.textContent = '已复制'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($('#ask-tpl')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = '已选中，按 ⌘C 复制'; }
+    setTimeout(() => b.textContent = '复制', 2200);
+  };
+
+  // ---------- s10 copy ----------
+  $('#copy-tpl').onclick = async () => {
+    const b = $('#copy-tpl'); const text = $('#tpl').innerText;
+    try { await navigator.clipboard.writeText(text); b.textContent = '已复制'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($('#tpl')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = '已选中，按 ⌘C 复制'; }
+    setTimeout(() => b.textContent = '复制', 2200);
+  };
+
+  // ---------- s15 review demo ----------
+  const rv = $('#review');
+  const rvFilter = sev => { $('#rv-all').setAttribute('aria-pressed', !sev); $('#rv-sev').setAttribute('aria-pressed', sev); rv.classList.toggle('only-sev', sev); };
+  $('#rv-run').onclick = () => { rv.classList.add('reviewed'); $('#rv-empty').hidden = true; $('#rv-run').textContent = '审稿完成：3 严重 · 2 建议';
+    $$('.find', rv).forEach((f, i) => f.style.transitionDelay = (i * 0.18) + 's'); };
+  $('#rv-reset').onclick = () => { rv.classList.remove('reviewed'); $('#rv-empty').hidden = false; $('#rv-run').textContent = '运行 /codex:review'; rvFilter(false);
+    $$('.find', rv).forEach(f => f.style.transitionDelay = '0s'); };
+  $('#rv-all').onclick = () => rvFilter(false); $('#rv-sev').onclick = () => rvFilter(true);
+
+  // ---------- boot ----------
+  const fromHash = () => { const m = /^#s(\d+)$/.exec(location.hash); return m ? +m[1] - 1 : 0; };
+  const start = (data) => {
+    idx = data && Number.isInteger(data.idx) ? data.idx : fromHash();
+    setMode();
+    narrowMQ.addEventListener?.('change', setMode);
+    addEventListener('resize', fit);
+    addEventListener('hashchange', () => { const i = fromHash(); if (i !== idx) go(i); });
+  };
+  window.claude?.hot?.snapshot?.(() => ({ idx }));
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+})();
+</script>
+</body>
+</html>
