@@ -1,6 +1,6 @@
 # leeechsh home page
 
-Personal academic homepage of Chunshen Li, served at https://i.cslee.cc/ (English) and https://i.cslee.cc/cn/ (Chinese).
+Personal academic homepage of Chunshen Li, served at https://cslee.cc/ (English) and https://cslee.cc/cn/ (Chinese).
 
 It is a static site: `index.html`, `cn/index.html`, and the files under `assets/` and `images/`. Preview it locally with:
 
