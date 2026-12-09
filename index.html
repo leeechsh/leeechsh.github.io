@@ -1,15 +1,438 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset='utf-8'>
-    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
-    <title>Page Title</title>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="author" content="Chunshen Li">
+  <meta name="description" content="Chunshen Li, Ph.D. candidate at HUST, on radar perception, radar–inertial calibration, point cloud registration, LiDAR-to-radar simulation, and V2X cooperative perception.">
+  <meta property="og:title" content="Chunshen Li · Radar perception and cooperative sensing">
+  <meta property="og:description" content="Research, project demos, and publications of Chunshen Li.">
+  <meta property="og:image" content="https://i.cslee.cc/images/avatar.jpg">
+  <title>Chunshen Li · Research</title>
+  <link rel="canonical" href="https://i.cslee.cc/">
+  <link rel="alternate" hreflang="en" href="https://i.cslee.cc/">
+  <link rel="alternate" hreflang="zh-CN" href="https://i.cslee.cc/cn/">
+  <link rel="alternate" hreflang="x-default" href="https://i.cslee.cc/">
+  <link rel="icon" href="/images/avatar-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/images/avatar-icon.png">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/research.css?v=20261210">
+  <script src="/assets/js/research.js?v=20261210" defer></script>
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-scholar" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5m4-2v7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.69-.22.69-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.84.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.5 9.5 0 0 1 12 6.83c.85 0 1.71.11 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13m7-13v13" stroke-width="3.2"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.8" r="1.25" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15a8.5 8.5 0 0 1-11-11 8.8 8.8 0 1 0 11 11z"/></symbol>
+  </svg>
+  <div class="page-layout">
+  <header class="profile" aria-label="Researcher profile">
+    <h1><a href="#top">Chunshen Li</a></h1>
+    <a class="portrait" href="/images/avatar.jpg" data-zoom data-title="Chunshen Li" aria-label="View portrait of Chunshen Li">
+      <img src="/images/avatar.jpg" width="160" height="160" fetchpriority="high" alt="Chunshen Li">
+    </a>
+    <a class="email" href="mailto:leeechsh@hust.edu.cn">leeechsh@hust.edu.cn</a>
+    <div class="socials">
+      <a target="_blank" rel="noopener" href="https://github.com/leeechsh" title="GitHub" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+    </div>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#about-me" aria-current="location">About Me</a>
+      <a href="#projects">Projects</a>
+      <a href="#-news">News</a>
+      <a href="#-publications">Publications</a>
+    </nav>
+    <div class="profile-foot"><small>© 2026 Chunshen Li</small>
+      <a href="/cn/" lang="zh-CN" hreflang="zh-CN">中文</a>
+      <button class="theme-toggle js-only" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><svg><use href="#i-sun"/></svg></button>
+    </div>
+  </header>
+  <main id="content" tabindex="-1">
+    <section id="about-me" aria-labelledby="intro-title">
+      <div class="section-head"><h2 id="intro-title">About Me</h2></div>
+      <p>I’m a Ph.D. candidate (doctoral researcher) in the School of Electronic Information and Communications at <a target="_blank" rel="noopener" href="https://english.hust.edu.cn/">Huazhong University of Science and Technology</a> (HUST), China. I work with <a target="_blank" rel="noopener" href="https://metaiot.group/weiwang.html">Prof. Wei Wang</a> in the <a target="_blank" rel="noopener" href="https://metaiot.group/team/">MetaIoT group</a>.</p>
+      <p>My research focuses on <strong>millimeter-wave radar perception</strong> and <strong>cooperative sensing</strong>. I work on target-free radar–inertial calibration, uncertainty-aware radar point cloud registration, LiDAR-to-radar simulation, and V2X cooperative perception for connected vehicles. Before joining HUST, I earned my B.E. in Computer Science and Technology from the School of Computer Science at Wuhan University.</p>
+    </section>
+    <section id="projects" class="projects" aria-labelledby="project-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="project-title">Projects</h2>
+          <div class="reel-controls js-only" aria-label="Project reel controls">
+            <button type="button" class="reel-toggle" aria-pressed="false"><svg><use href="#i-pause"/></svg><span>Pause reel</span></button>
+            <button type="button" data-step="-1" aria-label="Previous project"><svg><use href="#i-prev"/></svg></button>
+            <button type="button" data-step="1" aria-label="Next project"><svg><use href="#i-next"/></svg></button>
+          </div>
+        </div>
+        <div class="film-shell"><div class="film-window" role="region" aria-label="Looping research project reel"><div class="film-track">
+          <div class="film-sequence">
+            <a class="film-card film-full-frame" href="/assets/research/projects/raforge-driving-full-frame.mp4" data-demo data-title="RaForge" data-description="RaForge combines a physics-based prior with diffusion to generate radar range–azimuth spectra from LiDAR geometry. All four panels of the CARLA driving sequence are shown together." data-project="https://shengpeng.wang/raforge/" aria-label="Watch demo for RaForge">
+              <span class="media-frame">
+                <img src="/assets/research/projects/raforge-driving-full-frame.webp" width="1280" height="720" alt="Four synchronized LiDAR, camera, and simulated radar panels from the CARLA driving sequence" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/projects/raforge-driving-full-frame.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RaForge</strong><small>LiDAR-to-radar generation</small></span>
+            </a>
+            <a class="film-card film-full-frame" href="/assets/research/papers/calibration-demo.mp4" data-demo data-title="RadarCalib · Calibration demo" data-description="Three synchronized views compare mapping after iKalibr calibration, after RadarCalib calibration, and the LiDAR ground truth." data-project="https://doi.org/10.1007/978-3-032-36984-0_32" aria-label="Watch RadarCalib calibration demo">
+              <span class="media-frame">
+                <img src="/assets/research/papers/calibration-demo.webp" width="1536" height="568" alt="Mapping after iKalibr and RadarCalib calibration beside the LiDAR ground truth" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/papers/calibration-demo.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RadarCalib</strong><small>Target-free radar–IMU calibration</small></span>
+            </a>
+            <a class="film-card film-photo" href="/assets/research/projects/radarcalib-hardware.webp" data-zoom data-title="Radar–IMU calibration rig" data-description="A front-facing radar and a top-mounted IMU share a rigid housing in RadarCalib’s calibration experiments." data-project="https://doi.org/10.1007/978-3-032-36984-0_32" aria-label="View photograph of the radar–IMU calibration rig">
+              <span class="media-frame">
+                <img src="/assets/research/projects/radarcalib-hardware.webp" width="566" height="670" alt="The front-facing radar board and top-mounted IMU on the calibration rig" loading="lazy" decoding="async">
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>Radar–IMU calibration rig</strong><small>RadarCalib hardware</small></span>
+            </a>
+            <a class="film-card" href="/assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP" data-description="RNP-ICP system diagram from radar-native point beliefs and spatial–Doppler likelihoods to responsibility-weighted registration." aria-label="Enlarge system diagram for RNP-ICP">
+              <span class="media-frame">
+                <img src="/assets/research/projects/rnp-icp.webp" width="2579" height="764" alt="RNP-ICP system diagram" loading="lazy" decoding="async">
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RNP-ICP</strong><small>Probabilistic radar registration</small></span>
+            </a>
+            <a class="film-card" href="/assets/research/papers/v2x-figure-tour.mp4" data-demo data-title="V2X survey · Figure walkthrough" data-description="A guided look at the traffic scenarios and the collaboration workflow from the V2X cooperative perception survey." aria-label="Watch figure walkthrough for the V2X survey">
+              <span class="media-frame">
+                <img src="/assets/research/papers/v2x-figure-tour.webp" width="1280" height="720" alt="Illustrations of V2X traffic scenarios and the collaboration workflow" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/papers/v2x-figure-tour.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>V2X survey</strong><small>Cooperative perception workflow</small></span>
+            </a>
+            <a class="film-card" href="/assets/research/papers/ravf.mp4" data-demo data-title="RaVF" data-description="Folded ego Doppler, predicted occupancy, and moving regions recovered by RaVF from successive radar frames." data-project="https://shengpeng.wang/RaVF/" aria-label="Watch demo for RaVF">
+              <span class="media-frame">
+                <img src="/assets/research/papers/ravf.webp" width="896" height="504" alt="RaVF’s folded ego-Doppler curve and predicted moving regions" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/papers/ravf-preview.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RaVF</strong><small>Radar velocity fields</small></span>
+            </a>
+          </div>
+        </div></div></div>
+      </div>
+    </section>
+    <section id="-news" class="news" aria-labelledby="news-title">
+      <div class="section-head"><h2 id="news-title">News</h2></div>
+      <ul class="news-list">
+        <li><time datetime="2026">2026</time><span>Our papers <a href="#paper-raforge">RaForge</a> and <a href="#paper-rnp-icp">RNP-ICP</a> were both accepted to <strong>AAAI 2027</strong>.</span></li>
+        <li><time datetime="2026-11">Nov 2026</time><span><a href="#paper-ravf">RaVF</a> was accepted to <strong>NeurIPS 2026</strong> as a poster.</span></li>
+        <li><time datetime="2026-06">Jun 2026</time><span>Our radar–inertial calibration paper <a href="#paper-calibration">RadarCalib</a> was accepted to <strong>ECCV 2026</strong>.</span></li>
+        <li><time datetime="2026">2026</time><span>Our <a href="#paper-v2x-survey">V2X cooperative perception survey</a> was accepted to <strong>IEEE T-ITS</strong>.</span></li>
+        <li><time datetime="2025-09">Sep 2025</time><span>Our radar interference mitigation paper <a href="#paper-mmmic">mmMic</a> was published in <strong>IEEE TMC</strong>.</span></li>
+      </ul>
+    </section>
+    <section id="-publications" class="publications" aria-labelledby="publications-title">
+      <div class="section-head"><div><h2 id="publications-title">Publications</h2></div></div>
+      <div class="pub-list">
+        <article class="paper" id="paper-raforge">
+          <div class="paper-gallery" role="group" aria-label="RaForge media">
+            <div class="gallery-track" id="gallery-raforge">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/raforge-manipulation-full-frame.mp4" data-demo data-title="RaForge: Physics-Structured Prior-Modulated Diffusion for LiDAR-to-Radar Simulation" data-description="The full LIBERO recording compares four radar configurations. Each group includes camera, LiDAR, Doppler–azimuth and range–azimuth views." data-project="https://shengpeng.wang/raforge/" aria-label="Play demo for RaForge">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/raforge-manipulation-full-frame.webp" width="2560" height="1440" alt="Four radar configurations with their camera, LiDAR, and radar spectra for the same tabletop task" loading="lazy" decoding="async">
+                    <video muted playsinline loop preload="none" data-src="/assets/research/papers/raforge-manipulation-full-frame.mp4" aria-hidden="true"></video>
+                  </span>
+                </a>
+                <figcaption>Manipulation demo</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/raforge-system.webp" data-zoom data-title="RaForge · System diagram" data-description="Figure 2 of RaForge shows how the physics-structured prior guides LiDAR-to-radar generation." data-project="https://shengpeng.wang/raforge/" aria-label="Enlarge system diagram for RaForge">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/raforge-system.webp" width="2472" height="960" alt="LiDAR points are projected into radar coordinates, lifted into an echo prior, and passed through a diffusion model to generate a range–azimuth spectrum." loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>System diagram</figcaption>
+              </figure>
+              <figure class="gallery-slide" id="raforge-driving-full-frame">
+                <a class="paper-media media-frame" href="/assets/research/projects/raforge-driving-full-frame.mp4" data-demo data-title="RaForge · Driving demo" data-description="Four synchronized CARLA panels show bird’s-eye LiDAR, the camera view, the simulated radar spectrum, and LiDAR from the driver’s viewpoint." data-project="https://shengpeng.wang/raforge/" aria-label="Play driving demo for RaForge">
+                  <span class="paper-visual">
+                    <img src="/assets/research/projects/raforge-driving-full-frame.webp" width="1280" height="720" alt="Four synchronized CARLA panels show bird’s-eye LiDAR, the camera view, the simulated radar spectrum, and LiDAR from the driver’s viewpoint." loading="lazy" decoding="async">
+                    <video muted playsinline loop preload="none" data-src="/assets/research/projects/raforge-driving-full-frame.mp4" aria-hidden="true"></video>
+                  </span>
+                </a>
+                <figcaption>Driving demo</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="paper-copy">
+            <h3><a target="_blank" rel="noopener" href="https://shengpeng.wang/raforge/">RaForge: Physics-Structured Prior-Modulated Diffusion for LiDAR-to-Radar Simulation</a></h3>
+            <div class="paper-links"><a target="_blank" rel="noopener" href="https://shengpeng.wang/raforge/">Project</a><a href="/assets/research/papers/raforge-manipulation-full-frame.mp4" data-demo data-title="RaForge: Physics-Structured Prior-Modulated Diffusion for LiDAR-to-Radar Simulation" data-description="Four radar configurations with their camera, LiDAR, and radar spectra for the same tabletop task." data-project="https://shengpeng.wang/raforge/">Demo</a></div>
+            <p class="paper-summary">RaForge combines a physics-based prior with diffusion to generate radar range–azimuth spectra from LiDAR geometry.</p>
+            <p class="paper-authors">Shengpeng Wang<sup title="Equal contribution">*</sup>, <strong>Chunshen Li</strong><sup title="Equal contribution">*</sup>, Zitao Ye, Fei Xiao, Wei Wang</p>
+            <p class="paper-venue">AAAI · 2027 <span>Accepted</span><span>CCF A</span></p>
+          </div>
+        </article>
 
-    <img src="img/whu20180101.jpg" alt="leeechsh" style="width: 100%; height: 100%;">
-    
+        <article class="paper" id="paper-rnp-icp">
+          <div class="paper-gallery" role="group" aria-label="RNP-ICP media">
+            <div class="gallery-track" id="gallery-rnp-icp">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP: Probabilistic Doppler-Aware Point Cloud Registration under Anisotropic Radar Uncertainty" data-description="RNP-ICP registers sparse radar scans by modeling range–angle uncertainty and incorporating Doppler velocity into the alignment." aria-label="Enlarge system diagram for RNP-ICP">
+                  <span class="paper-visual">
+                    <img src="/assets/research/projects/rnp-icp.webp" width="2579" height="764" alt="RNP-ICP system diagram from radar-native point beliefs and spatial–Doppler likelihoods to responsibility-weighted registration" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>System diagram</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/rnp-results.webp" data-zoom data-title="RNP-ICP · Registration detail" data-description="Detail from Figure 3 comparing VGICP and RNP-ICP on the Campus1 sequence. The dashed line shows the ground truth." aria-label="Enlarge registration detail for RNP-ICP">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/rnp-results.webp" width="1280" height="720" alt="VGICP and RNP-ICP maps side by side with the ground-truth trajectory." loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Registration detail</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/rnp-mapping.webp" data-zoom data-title="RNP-ICP · Accumulated maps" data-description="Accumulated radar point-cloud maps from the 4D Radar Campus1 registration experiments in Figure 3 of RNP-ICP." aria-label="Enlarge accumulated maps for RNP-ICP">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/rnp-mapping.webp" width="2274" height="427" alt="Accumulated radar point-cloud maps from the 4D Radar Campus1 registration experiments in Figure 3 of RNP-ICP." loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Accumulated maps</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/rnp-trajectories.webp" data-zoom data-title="RNP-ICP · Trajectory comparison" data-description="Estimated trajectories on View of Delft and Campus sequences from Figure 5 of the RNP-ICP paper." aria-label="Enlarge trajectory comparison for RNP-ICP">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/rnp-trajectories.webp" width="2277" height="454" alt="Estimated trajectories on View of Delft and Campus sequences from Figure 5 of the RNP-ICP paper." loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Trajectory comparison</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="paper-copy">
+            <h3>RNP-ICP: Probabilistic Doppler-Aware Point Cloud Registration under Anisotropic Radar Uncertainty</h3>
+            <div class="paper-links"><a href="/assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP: Probabilistic Doppler-Aware Point Cloud Registration under Anisotropic Radar Uncertainty" data-description="RNP-ICP system diagram from radar-native point beliefs and spatial–Doppler likelihoods to responsibility-weighted registration.">System diagram</a></div>
+            <p class="paper-summary">RNP-ICP registers sparse radar scans by modeling range–angle uncertainty and incorporating Doppler velocity into the alignment.</p>
+            <p class="paper-authors"><strong>Chunshen Li</strong><sup title="Equal contribution">*</sup>, Shengpeng Wang<sup title="Equal contribution">*</sup>, Fei Xiao, Wei Wang</p>
+            <p class="paper-venue">AAAI · 2027 <span>Accepted</span><span>CCF A</span></p>
+          </div>
+        </article>
+
+        <article class="paper" id="paper-ravf">
+          <div class="paper-gallery" role="group" aria-label="RaVF media">
+            <div class="gallery-track" id="gallery-ravf">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/ravf.mp4" data-demo data-title="RaVF: Learning Radar Velocity Fields via Spatial-Doppler Guidance" data-description="The red overlays show folded ego Doppler on the left and predicted occupancy in the center. Moving regions appear in green on the right. Each frame includes the predicted velocity." data-project="https://shengpeng.wang/RaVF/" aria-label="Play the full radar sequence for RaVF: Learning Radar Velocity Fields via Spatial-Doppler Guidance">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/ravf.webp" width="896" height="504" alt="RaVF’s folded ego-Doppler curve over the measured spectrum (left) and predicted moving regions in green (right)" loading="lazy" decoding="async">
+                    <video muted loop playsinline preload="none" data-src="/assets/research/papers/ravf-preview.mp4" aria-hidden="true"></video>
+                  </span>
+                </a>
+                <figcaption>Velocity-field demo</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/ravf-system.webp" data-zoom data-title="RaVF · System diagram" data-description="Figure 2 of RaVF follows the estimation of ego motion and the velocity field from successive radar observations." data-project="https://shengpeng.wang/RaVF/" aria-label="Enlarge system diagram for RaVF">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/ravf-system.webp" width="2472" height="1233" alt="Two radar frames feed spatial–Doppler factorization, forward and backward flow estimation, and occupancy refinement." loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>System diagram</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="paper-copy">
+            <h3><a target="_blank" rel="noopener" href="https://neurips.cc/virtual/2026/poster/152403">RaVF: Learning Radar Velocity Fields via Spatial-Doppler Guidance</a></h3>
+            <div class="paper-links">
+              <a target="_blank" rel="noopener" href="https://neurips.cc/virtual/2026/poster/152403">Conference</a>
+              <a target="_blank" rel="noopener" href="https://openreview.net/pdf?id=TMUEPGI01F">Paper</a>
+              <a target="_blank" rel="noopener" href="https://shengpeng.wang/RaVF/">Project</a>
+              <a href="/assets/research/papers/ravf.mp4" data-demo data-title="RaVF · Radar velocity fields" data-description="The red overlays show folded ego Doppler on the left and predicted occupancy in the center. Moving regions appear in green on the right. Each frame includes the predicted velocity." data-project="https://shengpeng.wang/RaVF/">Full demo</a>
+              <a href="/images/RAVF_Poster_5120.png" target="_blank" rel="noopener">Poster</a>
+            </div>
+            <p class="paper-summary">RaVF separates the radar’s own motion from moving objects to recover occupancy and a velocity field for the whole scene.</p>
+            <p class="paper-authors">Shengpeng Wang<sup title="Equal contribution">*</sup>, Lingzhen Li<sup title="Equal contribution">*</sup>, <strong>Chunshen Li</strong>, Fei Xiao, Wei Wang</p>
+            <p class="paper-venue">NeurIPS · 2026 <span>Poster</span><span>CCF A</span></p>
+          </div>
+        </article>
+
+        <article class="paper" id="paper-calibration">
+          <div class="paper-gallery" role="group" aria-label="RadarCalib media">
+            <div class="gallery-track" id="gallery-calibration">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/calibration.webp" data-zoom data-title="Mitigating Radar-Inertial Calibration Ambiguities via SO(3) Manifold Steering" data-description="RadarCalib system diagram showing radar and IMU inputs and joint optimization of rotation, velocity, and state constraints." aria-label="Enlarge figure for Mitigating Radar-Inertial Calibration Ambiguities via SO(3) Manifold Steering">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/calibration.webp" width="2163" height="1004" alt="RadarCalib system diagram showing radar and IMU inputs and joint optimization of rotation, velocity, and state constraints" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>System diagram</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/calibration-spectral-cues.webp" data-zoom data-title="RadarCalib · Spectral angular cues" data-description="Figure 1 contrasts the ambiguous solutions of sparse point-based calibration with RadarCalib’s spectral angular cues and stable SO(3) optimization." aria-label="Enlarge Figure 1 comparing point-based and spectral calibration">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/calibration-spectral-cues.webp" width="2364" height="869" alt="Point-based calibration and its unstable solution domain above the spectral map, angular derivative, and stable solution domain of RadarCalib." loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Spectral angular cues · Fig. 1</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/calibration-demo.mp4" data-demo data-title="RadarCalib · Calibration demo" data-description="An excerpt from 0:39–0:49 of the ECCV supplementary video. The three synchronized views compare iKalibr, RadarCalib, and LiDAR ground truth." aria-label="Play calibration demo for RadarCalib">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/calibration-demo.webp" width="1536" height="568" alt="Mapping after iKalibr calibration (left) and RadarCalib calibration (center), beside the LiDAR ground truth (right)." loading="lazy" decoding="async">
+                    <video muted playsinline loop preload="none" data-src="/assets/research/papers/calibration-demo.mp4" aria-hidden="true"></video>
+                  </span>
+                </a>
+                <figcaption>Calibration demo</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/calibration-spectrum.webp" data-zoom data-title="RadarCalib · Radar spectra" data-description="Figure 6 of the ECCV paper compares the point cloud and the two radar spectra." aria-label="Enlarge radar spectra for RadarCalib">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/calibration-spectrum.webp" width="1206" height="404" alt="A radar point cloud alongside the original and enhanced azimuth spectra." loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Radar spectra</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/calibration-rig.webp" data-zoom data-title="RadarCalib · Experimental setup" data-description="Figure 3 of the ECCV paper shows the radar–IMU hardware and the environments used for the experiments." aria-label="Enlarge experimental setup for RadarCalib">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/calibration-rig.webp" width="2072" height="501" alt="The labeled radar–IMU rig alongside photographs of a corridor, hall, laboratory, and outdoor scene." loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Experimental setup</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="paper-copy">
+            <h3><a target="_blank" rel="noopener" href="https://doi.org/10.1007/978-3-032-36984-0_32">Mitigating Radar-Inertial Calibration Ambiguities via SO(3) Manifold Steering</a></h3>
+            <div class="paper-links">
+              <a target="_blank" rel="noopener" href="https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/5786.pdf">Paper</a>
+              <a target="_blank" rel="noopener" href="https://doi.org/10.1007/978-3-032-36984-0_32">DOI</a>
+              <a target="_blank" rel="noopener" href="https://static-content.springer.com/esm/chp%3A10.1007%2F978-3-032-36984-0_32/MediaObjects/691072_1_En_32_MOESM1_ESM.zip" title="Springer supplementary materials with the full video (ZIP)">Supplement (ZIP)</a>
+              <a target="_blank" rel="noopener" href="https://eccv.ecva.net/media/PosterPDFs/ECCV%202026/4409.png">Poster</a>
+            </div>
+            <p class="paper-summary">As the sensor rig rotates, echoes shift across the radar spectrum. RadarCalib uses those shifts to align the radar and IMU without a calibration target.</p>
+            <p class="paper-authors"><strong>Chunshen Li</strong><sup title="Equal contribution">*</sup>, Shengpeng Wang<sup title="Equal contribution">*</sup>, Zitao Ye, Wei Wang</p>
+            <p class="paper-venue">ECCV · 2026 <span>Poster</span><span>CCF B</span></p>
+          </div>
+        </article>
+
+        <article class="paper" id="paper-mmmic">
+          <div class="paper-gallery" role="group" aria-label="mmMic media">
+            <div class="gallery-track" id="gallery-mmmic">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/mmmic-overview.jpg" data-zoom data-title="Mitigating Interference for Automotive Millimeter-Wave Radar Perception in Dense Traffic Scenarios" data-description="Figure 7 of the paper: mmMic localizes interference in the time–frequency domain, separates it, and repairs the target signal before 2D FFT and CFAR detection." data-project="https://ieeexplore.ieee.org/document/11168247" aria-label="Enlarge system overview for mmMic">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/mmmic-overview.jpg" width="2400" height="560" alt="The mmMic pipeline from raw IF signals through interference localization, separation, and target signal repair to interference-free output" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>System overview</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/mmmic-scenarios.jpg" data-zoom data-title="mmMic · Test scenarios" data-description="Figure 14: victim and aggressor radars in a two-lane highway, a parking lot, and an intersection." data-project="https://ieeexplore.ieee.org/document/11168247" aria-label="Enlarge test scenarios for mmMic">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/mmmic-scenarios.jpg" width="2262" height="535" alt="Aerial views of the highway, parking lot, and intersection test scenarios with victim and aggressor radars marked" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Test scenarios</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/mmmic-testbed.jpg" data-zoom data-title="mmMic · Testbed" data-description="Figure 13: the FMCW testbed (TI IWR1443BOOST and Intel NUC) and the vehicle-mounted front and corner radars." data-project="https://ieeexplore.ieee.org/document/11168247" aria-label="Enlarge testbed photographs for mmMic">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/mmmic-testbed.jpg" width="1474" height="626" alt="A TI radar board with an Intel NUC, and a car with front and corner radars mounted on the hood" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Testbed</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="paper-copy">
+            <h3><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/11168247">Mitigating Interference for Automotive Millimeter-Wave Radar Perception in Dense Traffic Scenarios</a></h3>
+            <div class="paper-links"><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/11168247">Paper</a><a target="_blank" rel="noopener" href="https://doi.org/10.1109/TMC.2025.3610963">DOI</a></div>
+            <p class="paper-summary">When many cars carry radars, their chirps interfere. mmMic finds each interferer from its linear frequency-modulation trace in the time–frequency domain, removes it, and rebuilds the damaged echo from the undisturbed signal around it.</p>
+            <p class="paper-authors">Wei Wang, <strong>Chunshen Li</strong><sup title="Corresponding author">†</sup>, Bixin Zeng, Lieke Chen, Liang Sun, Kai Luo, Da Chen</p>
+            <p class="paper-venue">IEEE Transactions on Mobile Computing · 2026 · 25(2), 2076–2090 <span>CCF A</span><span>First student author</span><span>Corresponding author</span></p>
+          </div>
+        </article>
+
+        <article class="paper" id="paper-v2x-survey">
+          <div class="paper-gallery" role="group" aria-label="V2X survey media">
+            <div class="gallery-track" id="gallery-v2x-survey">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/v2x-framework.webp" data-zoom data-title="V2X survey · Collaboration workflow" data-description="Figure 3 follows the flow from local sensing and information prioritization through spatiotemporal alignment to collaborative fusion." aria-label="Enlarge collaboration workflow for V2X survey">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/v2x-framework.webp" width="2582" height="1070" alt="Figure 3 follows the flow from local sensing and information prioritization through spatiotemporal alignment to collaborative fusion." loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Collaboration workflow</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/v2x-figure-tour.mp4" data-demo data-title="V2X survey · Figure walkthrough" data-description="A guided look at the two traffic scenarios in Figure 1 and the collaboration workflow in Figure 3, using the original illustrations from the survey." aria-label="Play figure walkthrough for V2X survey">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/v2x-figure-tour.webp" width="1280" height="720" alt="A guided look at the two traffic scenarios in Figure 1 and the collaboration workflow in Figure 3, using the original illustrations from the survey." loading="lazy" decoding="async">
+                    <video muted playsinline loop preload="none" data-src="/assets/research/papers/v2x-figure-tour.mp4" aria-hidden="true"></video>
+                  </span>
+                </a>
+                <figcaption>Figure walkthrough</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/v2x-scenarios.webp" data-zoom data-title="V2X survey · Intersection and occlusion" data-description="Figure 1 shows vehicles extending perception at an intersection and sharing the observation of an occluded pedestrian." aria-label="Enlarge intersection and occlusion for V2X survey">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/v2x-scenarios.webp" width="2561" height="804" alt="Figure 1 shows vehicles extending perception at an intersection and sharing the observation of an occluded pedestrian." loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Intersection and occlusion</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/v2x-timeline.webp" data-zoom data-title="V2X survey · Research timeline" data-description="Figure 2 traces representative V2X cooperative perception methods, security work, and resources from 2019 to 2026." aria-label="Enlarge research timeline for V2X survey">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/v2x-timeline.webp" width="2558" height="732" alt="Figure 2 traces representative V2X cooperative perception methods, security work, and resources from 2019 to 2026." loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Research timeline</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/v2x-questions.webp" data-zoom data-title="V2X survey · Core design questions" data-description="Figure 4 connects information prioritization, V2X topology, spatiotemporal alignment, and adaptive fusion to the design questions covered by the survey." aria-label="Enlarge core design questions for V2X survey">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/v2x-questions.webp" width="1278" height="659" alt="Figure 4 connects information prioritization, V2X topology, spatiotemporal alignment, and adaptive fusion to the design questions covered by the survey." loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Core design questions</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="paper-copy">
+            <h3>A Workflow-Oriented Survey of V2X Cooperative Perception: From Information Prioritization to Perception Fusion</h3>
+            <div class="paper-links"><a target="_blank" rel="noopener" href="https://ieee-itss.org/pub/t-its/">Journal</a></div>
+            <p class="paper-summary">A survey of how connected vehicles decide which information to share and how they fuse it for cooperative perception.</p>
+            <p class="paper-authors"><strong>Chunshen Li</strong>, Shengpeng Wang, Jianhua He, Wei Wang</p>
+            <p class="paper-venue">IEEE Transactions on Intelligent Transportation Systems · 2026 <span>Accepted</span><span>CCF B</span></p>
+          </div>
+        </article>
+
+        <p class="paper-note">* Equal contribution. † Corresponding author.</p>
+      </div>
+    </section>
+  </main>
+  </div>
+  <template id="media-pagination">
+    <div class="media-pagination">
+      <button type="button" data-media-step="-1" aria-label="Previous media item"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <span class="media-counter" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" data-media-step="1" aria-label="Next media item"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+  </template>
+  <dialog class="demo-dialog" id="research-viewer" aria-labelledby="dialog-title">
+    <div class="dialog-bar"><h2 id="dialog-title"></h2>
+      <div class="mode-switch" role="group" aria-label="Mapping view" hidden>
+        <button type="button" data-mode="radar" aria-pressed="true">Radar</button>
+        <button type="button" data-mode="lidar" aria-pressed="false">LiDAR</button>
+      </div>
+      <button type="button" aria-label="Close demo"><svg><use href="#i-close"/></svg></button></div>
+    <video controls playsinline loop preload="none"></video>
+    <div class="dialog-details"><p></p><div class="dialog-links"><button type="button" class="full-figure" aria-controls="figure-pane" aria-pressed="false" hidden>Full-size image</button><a class="project-page" target="_blank" rel="noopener" hidden>Project page</a></div></div>
+  </dialog>
 </body>
 </html>

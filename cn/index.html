@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="author" content="Chunshen Li">
+  <meta name="description" content="华中科技大学博士研究生 Chunshen Li 的学术主页，介绍毫米波雷达感知、雷达–惯性标定、点云配准、激光雷达到雷达仿真与 V2X 协同感知等研究。">
+  <meta property="og:title" content="Chunshen Li · 雷达感知与协同感知">
+  <meta property="og:description" content="Chunshen Li 的研究项目、演示视频与发表论文。">
+  <meta property="og:image" content="https://i.cslee.cc/images/avatar.jpg">
+  <title>Chunshen Li · 学术主页</title>
+  <link rel="canonical" href="https://i.cslee.cc/cn/">
+  <link rel="alternate" hreflang="en" href="https://i.cslee.cc/">
+  <link rel="alternate" hreflang="zh-CN" href="https://i.cslee.cc/cn/">
+  <link rel="alternate" hreflang="x-default" href="https://i.cslee.cc/">
+  <link rel="icon" href="/images/avatar-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/images/avatar-icon.png">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/research.cn.css?v=20261210">
+  <script src="/assets/js/research.cn.js?v=20261210" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">跳至正文</a>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-scholar" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5m4-2v7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.69-.22.69-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.84.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.5 9.5 0 0 1 12 6.83c.85 0 1.71.11 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13m7-13v13" stroke-width="3.2"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.8" r="1.25" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15a8.5 8.5 0 0 1-11-11 8.8 8.8 0 1 0 11 11z"/></symbol>
+  </svg>
+  <div class="page-layout">
+  <header class="profile" aria-label="个人资料">
+    <h1><a href="#top">Chunshen Li</a></h1>
+    <a class="portrait" href="/images/avatar.jpg" data-zoom data-title="Chunshen Li" aria-label="查看 Chunshen Li 的头像">
+      <img src="/images/avatar.jpg" width="160" height="160" fetchpriority="high" alt="Chunshen Li">
+    </a>
+    <a class="email" href="mailto:leeechsh@hust.edu.cn">leeechsh@hust.edu.cn</a>
+    <div class="socials">
+      <a target="_blank" rel="noopener" href="https://github.com/leeechsh" title="GitHub" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+    </div>
+    <nav id="navigation" aria-label="主导航">
+      <a href="#about-me" aria-current="location">个人简介</a>
+      <a href="#projects">研究项目</a>
+      <a href="#-news">最新动态</a>
+      <a href="#-publications">发表论文</a>
+    </nav>
+    <div class="profile-foot"><small>© 2026 Chunshen Li</small>
+      <a href="/" lang="en" hreflang="en">English</a>
+      <button class="theme-toggle js-only" type="button" aria-label="切换至深色模式" title="切换至深色模式"><svg><use href="#i-sun"/></svg></button>
+    </div>
+  </header>
+  <main id="content" tabindex="-1">
+    <section id="about-me" aria-labelledby="intro-title">
+      <div class="section-head"><h2 id="intro-title">个人简介</h2></div>
+      <p>我是<a target="_blank" rel="noopener" href="https://www.hust.edu.cn/">华中科技大学</a>电子信息与通信学院的博士研究生，师从<a target="_blank" rel="noopener" href="https://metaiot.group/weiwang.html">王巍教授</a>，是 <a target="_blank" rel="noopener" href="https://metaiot.group/team/">MetaIoT 课题组</a>成员。</p>
+      <p>我的研究方向是<strong>毫米波雷达感知</strong>与<strong>协同感知</strong>，包括无标靶雷达–惯性标定、考虑不确定性的雷达点云配准、激光雷达到雷达的仿真生成，以及面向网联车辆的 V2X 协同感知。本科毕业于武汉大学计算机学院计算机科学与技术专业。</p>
+    </section>
+    <section id="projects" class="projects" aria-labelledby="project-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="project-title">研究项目</h2>
+          <div class="reel-controls js-only" aria-label="项目滚动控制">
+            <button type="button" class="reel-toggle" aria-pressed="false"><svg><use href="#i-pause"/></svg><span>暂停滚动</span></button>
+            <button type="button" data-step="-1" aria-label="上一个项目"><svg><use href="#i-prev"/></svg></button>
+            <button type="button" data-step="1" aria-label="下一个项目"><svg><use href="#i-next"/></svg></button>
+          </div>
+        </div>
+        <div class="film-shell"><div class="film-window" role="region" aria-label="循环滚动的研究项目"><div class="film-track">
+          <div class="film-sequence">
+            <a class="film-card film-full-frame" href="/assets/research/projects/raforge-driving-full-frame.mp4" data-demo data-title="RaForge" data-description="RaForge 结合物理先验与扩散模型，由激光雷达几何生成雷达距离–方位谱。四个画面同步展示 CARLA 驾驶序列。" data-project="https://shengpeng.wang/raforge/" aria-label="观看 RaForge 演示">
+              <span class="media-frame">
+                <img src="/assets/research/projects/raforge-driving-full-frame.webp" width="1280" height="720" alt="CARLA 驾驶序列中同步的激光雷达、相机与仿真雷达画面" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/projects/raforge-driving-full-frame.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RaForge</strong><small>激光雷达到雷达的生成</small></span>
+            </a>
+            <a class="film-card film-full-frame" href="/assets/research/papers/calibration-demo.mp4" data-demo data-title="RadarCalib · 标定演示" data-description="三个同步画面分别为 iKalibr 标定后建图、RadarCalib 标定后建图与激光雷达真值。" data-project="https://doi.org/10.1007/978-3-032-36984-0_32" aria-label="观看 RadarCalib 标定演示">
+              <span class="media-frame">
+                <img src="/assets/research/papers/calibration-demo.webp" width="1536" height="568" alt="iKalibr 与 RadarCalib 标定后的建图结果及激光雷达真值" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/papers/calibration-demo.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RadarCalib</strong><small>无标靶雷达–IMU 标定</small></span>
+            </a>
+            <a class="film-card film-photo" href="/assets/research/projects/radarcalib-hardware.webp" data-zoom data-title="雷达–IMU 标定装置" data-description="RadarCalib 标定实验中，前向雷达与顶部 IMU 固定在同一刚性外壳内。" data-project="https://doi.org/10.1007/978-3-032-36984-0_32" aria-label="查看雷达–IMU 标定装置照片">
+              <span class="media-frame">
+                <img src="/assets/research/projects/radarcalib-hardware.webp" width="566" height="670" alt="标定装置上的前向雷达板与顶部 IMU" loading="lazy" decoding="async">
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>雷达–IMU 标定装置</strong><small>RadarCalib 硬件</small></span>
+            </a>
+            <a class="film-card" href="/assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP" data-description="RNP-ICP 系统框图：从雷达原生点置信与空间–多普勒似然到责任加权配准。" aria-label="放大 RNP-ICP 系统框图">
+              <span class="media-frame">
+                <img src="/assets/research/projects/rnp-icp.webp" width="2579" height="764" alt="RNP-ICP 系统框图" loading="lazy" decoding="async">
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RNP-ICP</strong><small>概率化雷达点云配准</small></span>
+            </a>
+            <a class="film-card" href="/assets/research/papers/v2x-figure-tour.mp4" data-demo data-title="V2X 综述 · 图示导览" data-description="导览 V2X 协同感知综述中的交通场景与协同工作流程插图。" aria-label="观看 V2X 综述图示导览">
+              <span class="media-frame">
+                <img src="/assets/research/papers/v2x-figure-tour.webp" width="1280" height="720" alt="V2X 交通场景与协同工作流程插图" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/papers/v2x-figure-tour.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>V2X 综述</strong><small>协同感知工作流程</small></span>
+            </a>
+            <a class="film-card" href="/assets/research/papers/ravf.mp4" data-demo data-title="RaVF" data-description="RaVF 从连续雷达帧中恢复折叠自身多普勒、占据预测与运动区域。" data-project="https://shengpeng.wang/RaVF/" aria-label="观看 RaVF 演示">
+              <span class="media-frame">
+                <img src="/assets/research/papers/ravf.webp" width="896" height="504" alt="RaVF 的折叠自身多普勒曲线与预测的运动区域" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/papers/ravf-preview.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RaVF</strong><small>雷达速度场</small></span>
+            </a>
+          </div>
+        </div></div></div>
+      </div>
+    </section>
+    <section id="-news" class="news" aria-labelledby="news-title">
+      <div class="section-head"><h2 id="news-title">最新动态</h2></div>
+      <ul class="news-list">
+        <li><time datetime="2026">2026 年</time><span>我们的两篇论文 <a href="#paper-raforge">RaForge</a> 和 <a href="#paper-rnp-icp">RNP-ICP</a> 均获 <strong>AAAI 2027</strong> 录用。</span></li>
+        <li><time datetime="2026-11">2026 年 11 月</time><span><a href="#paper-ravf">RaVF</a> 被 <strong>NeurIPS 2026</strong> 录用，以海报形式展示。</span></li>
+        <li><time datetime="2026-06">2026 年 6 月</time><span>我们的雷达–惯性标定论文 <a href="#paper-calibration">RadarCalib</a> 被 <strong>ECCV 2026</strong> 录用。</span></li>
+        <li><time datetime="2026">2026 年</time><span>我们的 <a href="#paper-v2x-survey">V2X 协同感知综述</a>被 <strong>IEEE T-ITS</strong> 录用。</span></li>
+        <li><time datetime="2025-09">2025 年 9 月</time><span>我们的雷达干扰抑制论文 <a href="#paper-mmmic">mmMic</a> 在 <strong>IEEE TMC</strong> 发表。</span></li>
+      </ul>
+    </section>
+    <section id="-publications" class="publications" aria-labelledby="publications-title">
+      <div class="section-head"><div><h2 id="publications-title">发表论文</h2></div></div>
+      <div class="pub-list">
+        <article class="paper" id="paper-raforge">
+          <div class="paper-gallery" role="group" aria-label="RaForge图集">
+            <div class="gallery-track" id="gallery-raforge">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/raforge-manipulation-full-frame.mp4" data-demo data-title="RaForge: Physics-Structured Prior-Modulated Diffusion for LiDAR-to-Radar Simulation" data-description="LIBERO 桌面操作完整画面对比四种雷达配置。每组均包含相机画面、激光雷达点云、多普勒–方位谱和距离–方位谱。" data-project="https://shengpeng.wang/raforge/" aria-label="播放 RaForge 演示">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/raforge-manipulation-full-frame.webp" width="2560" height="1440" alt="同一桌面操作任务中四种雷达配置的相机画面、激光雷达点云与雷达谱" loading="lazy" decoding="async">
+                    <video muted playsinline loop preload="none" data-src="/assets/research/papers/raforge-manipulation-full-frame.mp4" aria-hidden="true"></video>
+                  </span>
+                </a>
+                <figcaption>桌面操作演示</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/raforge-system.webp" data-zoom data-title="RaForge · 系统图" data-description="论文图 2 展示物理结构先验如何引导模型从激光雷达观测生成雷达谱。" data-project="https://shengpeng.wang/raforge/" aria-label="放大 RaForge 系统图">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/raforge-system.webp" width="2472" height="960" alt="将激光雷达点投影至雷达坐标系，构建回波先验，再通过扩散模型生成距离–方位谱。" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>系统图</figcaption>
+              </figure>
+              <figure class="gallery-slide" id="raforge-driving-full-frame">
+                <a class="paper-media media-frame" href="/assets/research/projects/raforge-driving-full-frame.mp4" data-demo data-title="RaForge · 驾驶演示" data-description="CARLA 驾驶序列的四个同步视图依次展示激光雷达俯视图、相机画面、仿真雷达谱和驾驶视角点云。" data-project="https://shengpeng.wang/raforge/" aria-label="播放 RaForge 驾驶演示">
+                  <span class="paper-visual">
+                    <img src="/assets/research/projects/raforge-driving-full-frame.webp" width="1280" height="720" alt="CARLA 驾驶序列的四个同步视图依次展示激光雷达俯视图、相机画面、仿真雷达谱和驾驶视角点云。" loading="lazy" decoding="async">
+                    <video muted playsinline loop preload="none" data-src="/assets/research/projects/raforge-driving-full-frame.mp4" aria-hidden="true"></video>
+                  </span>
+                </a>
+                <figcaption>驾驶演示</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="paper-copy">
+            <h3 lang="en"><a target="_blank" rel="noopener" href="https://shengpeng.wang/raforge/">RaForge: Physics-Structured Prior-Modulated Diffusion for LiDAR-to-Radar Simulation</a></h3>
+            <div class="paper-links"><a target="_blank" rel="noopener" href="https://shengpeng.wang/raforge/">项目主页</a><a href="/assets/research/papers/raforge-manipulation-full-frame.mp4" data-demo data-title="RaForge: Physics-Structured Prior-Modulated Diffusion for LiDAR-to-Radar Simulation" data-description="同一桌面任务中四种雷达配置的相机画面、激光雷达点云与雷达谱。" data-project="https://shengpeng.wang/raforge/">视频演示</a></div>
+            <p class="paper-summary">RaForge 结合物理先验与扩散模型，从激光雷达点云的几何结构生成雷达距离–方位谱。</p>
+            <p class="paper-authors">Shengpeng Wang<sup title="共同第一作者">*</sup>, <strong>Chunshen Li</strong><sup title="共同第一作者">*</sup>, Zitao Ye, Fei Xiao, Wei Wang</p>
+            <p class="paper-venue">AAAI · 2027 <span>已录用</span><span>CCF A 类</span></p>
+          </div>
+        </article>
+
+        <article class="paper" id="paper-rnp-icp">
+          <div class="paper-gallery" role="group" aria-label="RNP-ICP图集">
+            <div class="gallery-track" id="gallery-rnp-icp">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP: Probabilistic Doppler-Aware Point Cloud Registration under Anisotropic Radar Uncertainty" data-description="RNP-ICP 对距离与角度的不确定性进行建模，并将多普勒速度融入对齐过程，实现稀疏雷达点云配准。" aria-label="放大 RNP-ICP 系统图">
+                  <span class="paper-visual">
+                    <img src="/assets/research/projects/rnp-icp.webp" width="2579" height="764" alt="RNP-ICP 从雷达点概率建模到空间–多普勒似然估计与加权配准的流程" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>系统图</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/rnp-results.webp" data-zoom data-title="RNP-ICP · 配准细节" data-description="论文图 3 局部展示 VGICP 和 RNP-ICP 在 Campus1 序列上的建图结果，虚线为真实轨迹。" aria-label="放大 RNP-ICP 配准细节">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/rnp-results.webp" width="1280" height="720" alt="VGICP 和 RNP-ICP 的地图与真实轨迹对照" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>配准细节</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/rnp-mapping.webp" data-zoom data-title="RNP-ICP · 累积地图" data-description="论文图 3 展示不同方法在 4D Radar Campus1 序列上逐帧配准、累积得到的雷达点云地图。" aria-label="放大 RNP-ICP 累积地图">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/rnp-mapping.webp" width="2274" height="427" alt="论文图 3 展示不同方法在 4D Radar Campus1 序列上逐帧配准、累积得到的雷达点云地图。" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>累积地图</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/rnp-trajectories.webp" data-zoom data-title="RNP-ICP · 轨迹对照" data-description="论文图 5 对比不同方法在 View of Delft 与 Campus 序列上估计的轨迹。" aria-label="放大 RNP-ICP 轨迹对照图">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/rnp-trajectories.webp" width="2277" height="454" alt="论文图 5 对比不同方法在 View of Delft 与 Campus 序列上估计的轨迹。" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>轨迹对照</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="paper-copy">
+            <h3 lang="en">RNP-ICP: Probabilistic Doppler-Aware Point Cloud Registration under Anisotropic Radar Uncertainty</h3>
+            <div class="paper-links"><a href="/assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP: Probabilistic Doppler-Aware Point Cloud Registration under Anisotropic Radar Uncertainty" data-description="RNP-ICP 从雷达点的概率分布与空间–多普勒似然出发，按对应关系的后验概率加权完成配准。">系统图</a></div>
+            <p class="paper-summary">RNP-ICP 对距离与角度的不确定性进行建模，并将多普勒速度融入对齐过程，实现稀疏雷达点云配准。</p>
+            <p class="paper-authors"><strong>Chunshen Li</strong><sup title="共同第一作者">*</sup>, Shengpeng Wang<sup title="共同第一作者">*</sup>, Fei Xiao, Wei Wang</p>
+            <p class="paper-venue">AAAI · 2027 <span>已录用</span><span>CCF A 类</span></p>
+          </div>
+        </article>
+
+        <article class="paper" id="paper-ravf">
+          <div class="paper-gallery" role="group" aria-label="RaVF图集">
+            <div class="gallery-track" id="gallery-ravf">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/ravf.mp4" data-demo data-title="RaVF: Learning Radar Velocity Fields via Spatial-Doppler Guidance" data-description="左侧红线为折叠后的自运动多普勒曲线，中间红色区域为预测占据，右侧绿色区域为运动目标。每帧均标有预测速度。" data-project="https://shengpeng.wang/RaVF/" aria-label="播放 RaVF 完整雷达序列">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/ravf.webp" width="896" height="504" alt="实测谱上的自运动多普勒曲线（左）与绿色标注的预测运动区域（右）" loading="lazy" decoding="async">
+                    <video muted loop playsinline preload="none" data-src="/assets/research/papers/ravf-preview.mp4" aria-hidden="true"></video>
+                  </span>
+                </a>
+                <figcaption>速度场演示</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/ravf-system.webp" data-zoom data-title="RaVF · 系统图" data-description="论文图 2 展示 RaVF 如何从连续雷达观测估计传感器自运动和场景速度场。" data-project="https://shengpeng.wang/RaVF/" aria-label="放大 RaVF 系统图">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/ravf-system.webp" width="2472" height="1233" alt="两帧雷达数据依次用于空间–多普勒分解、双向流估计和占据结果细化。" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>系统图</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="paper-copy">
+            <h3 lang="en"><a target="_blank" rel="noopener" href="https://neurips.cc/virtual/2026/poster/152403">RaVF: Learning Radar Velocity Fields via Spatial-Doppler Guidance</a></h3>
+            <div class="paper-links">
+              <a target="_blank" rel="noopener" href="https://neurips.cc/virtual/2026/poster/152403">会议页面</a>
+              <a target="_blank" rel="noopener" href="https://openreview.net/pdf?id=TMUEPGI01F">论文全文</a>
+              <a target="_blank" rel="noopener" href="https://shengpeng.wang/RaVF/">项目主页</a>
+              <a href="/assets/research/papers/ravf.mp4" data-demo data-title="RaVF · 雷达速度场" data-description="左侧红线为折叠后的自运动多普勒曲线，中间红色区域为预测占据，右侧绿色区域为运动目标。每帧均标有预测速度。" data-project="https://shengpeng.wang/RaVF/">完整演示</a>
+              <a href="/images/RAVF_Poster_5120.png" target="_blank" rel="noopener">海报</a>
+            </div>
+            <p class="paper-summary">RaVF 将雷达自身运动与场景中目标的运动分离，恢复场景占据分布及速度场。</p>
+            <p class="paper-authors">Shengpeng Wang<sup title="共同第一作者">*</sup>, Lingzhen Li<sup title="共同第一作者">*</sup>, <strong>Chunshen Li</strong>, Fei Xiao, Wei Wang</p>
+            <p class="paper-venue">NeurIPS · 2026 <span>海报</span><span>CCF A 类</span></p>
+          </div>
+        </article>
+
+        <article class="paper" id="paper-calibration">
+          <div class="paper-gallery" role="group" aria-label="RadarCalib图集">
+            <div class="gallery-track" id="gallery-calibration">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/calibration.webp" data-zoom data-title="Mitigating Radar-Inertial Calibration Ambiguities via SO(3) Manifold Steering" data-description="RadarCalib 系统图展示雷达和 IMU 输入，以及旋转、速度和状态约束的联合优化。" aria-label="放大 RadarCalib 系统图">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/calibration.webp" width="2163" height="1004" alt="RadarCalib 的雷达与 IMU 输入及旋转、速度和状态约束联合优化流程" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>系统图</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/calibration-spectral-cues.webp" data-zoom data-title="RadarCalib · 谱域角度信息" data-description="图 1 对比稀疏点标定中的多解现象，以及 RadarCalib 如何利用谱域角度信息稳定 SO(3) 上的优化。" aria-label="放大图 1，对比基于点和基于谱的标定方法">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/calibration-spectral-cues.webp" width="2364" height="869" alt="上排展示基于点的标定及其不稳定解域，下排展示 RadarCalib 的雷达谱图、角度导数和稳定解域。" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>谱域角度信息 · 图 1</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/calibration-demo.mp4" data-demo data-title="RadarCalib · 标定演示" data-description="选自 ECCV 补充视频的第 39 至 49 秒。三个同步画面对比 iKalibr、RadarCalib 与激光雷达真值。" aria-label="播放 RadarCalib 标定演示">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/calibration-demo.webp" width="1536" height="568" alt="iKalibr 标定后的建图结果（左）、RadarCalib 标定后的结果（中）与激光雷达真值（右）" loading="lazy" decoding="async">
+                    <video muted playsinline loop preload="none" data-src="/assets/research/papers/calibration-demo.mp4" aria-hidden="true"></video>
+                  </span>
+                </a>
+                <figcaption>标定演示</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/calibration-spectrum.webp" data-zoom data-title="RadarCalib · 雷达谱" data-description="论文图 6 对比点云、原始方位谱及增强后的方位谱。" aria-label="放大 RadarCalib 雷达谱">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/calibration-spectrum.webp" width="1206" height="404" alt="雷达点云与原始、增强方位谱对照" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>雷达谱</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/calibration-rig.webp" data-zoom data-title="RadarCalib · 实验装置与场景" data-description="论文图 3 展示雷达与 IMU 实验平台及采集环境。" aria-label="放大 RadarCalib 实验装置与场景">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/calibration-rig.webp" width="2072" height="501" alt="标注雷达和 IMU 位置的设备，以及走廊、大厅、实验室和室外场景实拍" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>实验装置与场景</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="paper-copy">
+            <h3 lang="en"><a target="_blank" rel="noopener" href="https://doi.org/10.1007/978-3-032-36984-0_32">Mitigating Radar-Inertial Calibration Ambiguities via SO(3) Manifold Steering</a></h3>
+            <div class="paper-links">
+              <a target="_blank" rel="noopener" href="https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/5786.pdf">论文全文</a>
+              <a target="_blank" rel="noopener" href="https://doi.org/10.1007/978-3-032-36984-0_32">DOI</a>
+              <a target="_blank" rel="noopener" href="https://static-content.springer.com/esm/chp%3A10.1007%2F978-3-032-36984-0_32/MediaObjects/691072_1_En_32_MOESM1_ESM.zip" title="Springer 官方补充材料，内含完整视频（ZIP 压缩包）">补充材料（ZIP）</a>
+              <a target="_blank" rel="noopener" href="https://eccv.ecva.net/media/PosterPDFs/ECCV%202026/4409.png">海报</a>
+            </div>
+            <p class="paper-summary">传感器旋转时，回波在雷达谱上的位置随之变化。RadarCalib 利用这一变化完成雷达与 IMU 的无标靶标定。</p>
+            <p class="paper-authors"><strong>Chunshen Li</strong><sup title="共同第一作者">*</sup>, Shengpeng Wang<sup title="共同第一作者">*</sup>, Zitao Ye, Wei Wang</p>
+            <p class="paper-venue">ECCV · 2026 <span>海报</span><span>CCF B 类</span></p>
+          </div>
+        </article>
+
+        <article class="paper" id="paper-mmmic">
+          <div class="paper-gallery" role="group" aria-label="mmMic 媒体">
+            <div class="gallery-track" id="gallery-mmmic">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/mmmic-overview.jpg" data-zoom data-title="Mitigating Interference for Automotive Millimeter-Wave Radar Perception in Dense Traffic Scenarios" data-description="论文图 7：mmMic 在时频域定位干扰并将其分离，修复目标信号后再进行二维 FFT 与 CFAR 检测。" data-project="https://ieeexplore.ieee.org/document/11168247" aria-label="放大 mmMic 系统框图">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/mmmic-overview.jpg" width="2400" height="560" alt="mmMic 从原始中频信号到干扰定位、干扰分离、目标信号修复与无干扰输出的流程" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>系统框图</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/mmmic-scenarios.jpg" data-zoom data-title="mmMic · 测试场景" data-description="论文图 14：双车道道路、停车场与路口三种场景中的受扰雷达与干扰雷达。" data-project="https://ieeexplore.ieee.org/document/11168247" aria-label="放大 mmMic 测试场景">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/mmmic-scenarios.jpg" width="2262" height="535" alt="道路、停车场和路口测试场景的航拍图，标出受扰雷达与干扰雷达" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>测试场景</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/mmmic-testbed.jpg" data-zoom data-title="mmMic · 实验平台" data-description="论文图 13：基于 TI IWR1443BOOST 与 Intel NUC 的 FMCW 实验平台，以及车载前向与角雷达。" data-project="https://ieeexplore.ieee.org/document/11168247" aria-label="放大 mmMic 实验平台照片">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/mmmic-testbed.jpg" width="1474" height="626" alt="TI 雷达板与 Intel NUC，以及引擎盖上安装前向雷达和角雷达的汽车" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>实验平台</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="paper-copy">
+            <h3><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/11168247">Mitigating Interference for Automotive Millimeter-Wave Radar Perception in Dense Traffic Scenarios</a></h3>
+            <div class="paper-links"><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/11168247">论文</a><a target="_blank" rel="noopener" href="https://doi.org/10.1109/TMC.2025.3610963">DOI</a></div>
+            <p class="paper-summary">车载雷达密集部署时，彼此的线性调频信号会相互干扰。mmMic 依据干扰在时频域中的线性调频轨迹定位并分离每个干扰源，再利用周围未受损的信号修复目标回波。</p>
+            <p class="paper-authors">Wei Wang, <strong>Chunshen Li</strong><sup title="通讯作者">†</sup>, Bixin Zeng, Lieke Chen, Liang Sun, Kai Luo, Da Chen</p>
+            <p class="paper-venue">IEEE Transactions on Mobile Computing · 2026 · 第 25 卷第 2 期，2076–2090 页 <span>CCF A 类</span><span>学生第一作者</span><span>通讯作者</span></p>
+          </div>
+        </article>
+
+        <article class="paper" id="paper-v2x-survey">
+          <div class="paper-gallery" role="group" aria-label="V2X 综述图集">
+            <div class="gallery-track" id="gallery-v2x-survey">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/v2x-framework.webp" data-zoom data-title="V2X 综述 · 协同感知流程" data-description="图 3 展示从本地感知、信息优先级排序，到时空对齐与协同融合的完整流程。" aria-label="放大 V2X 协同感知流程图">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/v2x-framework.webp" width="2582" height="1070" alt="图 3 展示从本地感知、信息优先级排序，到时空对齐与协同融合的完整流程。" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>协同感知流程</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/v2x-figure-tour.mp4" data-demo data-title="V2X 综述 · 原图导览" data-description="通过综述原图介绍图 1 的两个交通场景，以及图 3 的协同感知流程。" aria-label="播放 V2X 综述原图导览">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/v2x-figure-tour.webp" width="1280" height="720" alt="通过综述原图介绍图 1 的两个交通场景，以及图 3 的协同感知流程。" loading="lazy" decoding="async">
+                    <video muted playsinline loop preload="none" data-src="/assets/research/papers/v2x-figure-tour.mp4" aria-hidden="true"></video>
+                  </span>
+                </a>
+                <figcaption>原图导览</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/v2x-scenarios.webp" data-zoom data-title="V2X 综述 · 路口与遮挡场景" data-description="图 1 展示车辆如何在交叉路口扩展感知范围，以及如何共享被遮挡行人的观测信息。" aria-label="放大 V2X 路口与遮挡场景">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/v2x-scenarios.webp" width="2561" height="804" alt="图 1 展示车辆如何在交叉路口扩展感知范围，以及如何共享被遮挡行人的观测信息。" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>路口与遮挡场景</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/v2x-timeline.webp" data-zoom data-title="V2X 综述 · 研究时间线" data-description="图 2 梳理 2019 至 2026 年间有代表性的 V2X 协同感知方法、安全研究与相关资源。" aria-label="放大 V2X 协同感知研究时间线">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/v2x-timeline.webp" width="2558" height="732" alt="图 2 梳理 2019 至 2026 年间有代表性的 V2X 协同感知方法、安全研究与相关资源。" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>研究时间线</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/v2x-questions.webp" data-zoom data-title="V2X 综述 · 核心设计问题" data-description="图 4 从信息优先级、V2X 拓扑、时空对齐与自适应融合四方面梳理协同感知的设计问题。" aria-label="放大 V2X 协同感知核心设计问题图">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/v2x-questions.webp" width="1278" height="659" alt="图 4 从信息优先级、V2X 拓扑、时空对齐与自适应融合四方面梳理协同感知的设计问题。" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>核心设计问题</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="paper-copy">
+            <h3 lang="en">A Workflow-Oriented Survey of V2X Cooperative Perception: From Information Prioritization to Perception Fusion</h3>
+            <div class="paper-links"><a target="_blank" rel="noopener" href="https://ieee-itss.org/pub/t-its/">期刊主页</a></div>
+            <p class="paper-summary">本文综述网联车辆如何确定信息共享的优先级，以及如何对齐和融合来自多车的观测以实现协同感知。</p>
+            <p class="paper-authors"><strong>Chunshen Li</strong>, Shengpeng Wang, Jianhua He, Wei Wang</p>
+            <p class="paper-venue">IEEE 智能交通系统汇刊（T-ITS）· 2026 <span>已录用</span><span>CCF B 类</span></p>
+          </div>
+        </article>
+
+        <p class="paper-note">* 表示共同第一作者；† 表示通讯作者。</p>
+      </div>
+    </section>
+  </main>
+  </div>
+  <template id="media-pagination">
+    <div class="media-pagination">
+      <button type="button" data-media-step="-1" aria-label="上一项素材"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <span class="media-counter" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" data-media-step="1" aria-label="下一项素材"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+  </template>
+  <dialog class="demo-dialog" id="research-viewer" aria-labelledby="dialog-title">
+    <div class="dialog-bar"><h2 id="dialog-title"></h2>
+      <div class="mode-switch" role="group" aria-label="建图视图" hidden>
+        <button type="button" data-mode="radar" aria-pressed="true">雷达</button>
+        <button type="button" data-mode="lidar" aria-pressed="false">激光雷达</button>
+      </div>
+      <button type="button" aria-label="关闭预览"><svg><use href="#i-close"/></svg></button></div>
+    <video controls playsinline loop preload="none"></video>
+    <div class="dialog-details"><p></p><div class="dialog-links"><button type="button" class="full-figure" aria-controls="figure-pane" aria-pressed="false" hidden>查看原图</button><a class="project-page" target="_blank" rel="noopener" hidden>项目主页</a></div></div>
+  </dialog>
+</body>
+</html>
