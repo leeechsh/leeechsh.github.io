@@ -615,6 +615,61 @@
             </ul>
           </div>
         </article>
+        <article class="system-card">
+          <div class="paper-gallery" role="group" aria-label="远距离可见光–红外–激光主动感知系统媒体">
+            <div class="gallery-track" id="gallery-sys-perception">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/ms-field-test.mp4" data-demo data-title="远距离可见光–红外–激光主动感知系统 · 外场测试" data-description="外场实测：云台传感头架设于高处平台，通过移动工作站进行昼夜远距离测量。" aria-label="播放外场测试视频">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/ms-field-test.jpg" width="1280" height="720" alt="架设在高处平台上的云台传感头与移动工作站前的操作人员" loading="lazy" decoding="async">
+                    <video muted playsinline loop preload="none" data-src="/assets/research/systems/ms-field-test.mp4" aria-hidden="true"></video>
+                  </span>
+                </a>
+                <figcaption>外场测试 · 远距离部署</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/ms-turntable.jpg" data-zoom data-title="远距离可见光–红外–激光主动感知系统 · 重型云台" data-description="装配中的重型密封光电云台，可见自研控制板与线束。" aria-label="放大重型云台照片">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/ms-turntable.jpg" width="1200" height="1600" alt="装配中的白色大型光电云台，控制板外露" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>重型光电云台 · 装配</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/ms-payload.jpg" data-zoom data-title="远距离可见光–红外–激光主动感知系统 · 传感载荷" data-description="集成传感载荷：长焦变焦光学、相机模组、串口服务器与网络交换机。" aria-label="放大传感载荷照片">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/ms-payload.jpg" width="1200" height="1600" alt="打开的机箱内可见长焦变焦镜头、相机模组、串口服务器与交换机" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>传感载荷 · 变焦光学与串口转以太网</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/ms-zoom-lens.jpg" data-zoom data-title="远距离可见光–红外–激光主动感知系统 · 电动变焦镜头" data-description="带调焦与变焦驱动的电动长焦镜头及其控制板。" aria-label="放大电动变焦镜头照片">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/ms-zoom-lens.jpg" width="900" height="1600" alt="桌面上的电动长焦变焦镜头与控制板" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>电动变焦镜头与控制板</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/ms-control.jpg" data-zoom data-title="远距离可见光–红外–激光主动感知系统 · 控制电路" data-description="云台控制电路：电机驱动与电源板，配合串口服务器实现统一网络控制。" aria-label="放大控制电路照片">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/ms-control.jpg" width="1200" height="1600" alt="云台内部的控制板、电源电路与串口服务器" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>控制电路 · 串口转 TCP</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="system-body">
+            <h3>远距离全天候可见光–红外–激光主动感知系统</h3>
+            <p class="system-meta"><time>2020 – 2022</time> · 系统设计者 · 硕士学位课题</p>
+            <ul>
+              <li>设计并集成密封光电云台传感头（控制精度 0.01°），搭载 <strong>10–860 mm 变焦可见光相机、640×512 长波红外热像仪与 1535 nm 人眼安全激光测距</strong>，以 NVIDIA Jetson AGX Xavier 为计算单元；全部设备统一走以太网（RTSP 视频流、串口转 TCP 控制）。</li>
+              <li>开发 C++/Qt 多线程实时软件；提出生成对抗式可见光–红外融合与边缘先验分割（HED 边缘特征嵌入 DeepLabv3）；昼夜外场实测 72 个目标，<strong>5.6 km 内测高误差 ≤0.5 m</strong>，9.3 km 内 ≤1.5 m（发明专利）。</li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
     <section id="background" class="background" aria-labelledby="background-title">

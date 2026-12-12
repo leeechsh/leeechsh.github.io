@@ -614,6 +614,61 @@
             </ul>
           </div>
         </article>
+        <article class="system-card">
+          <div class="paper-gallery" role="group" aria-label="Long-range RGB–thermal–laser active perception system media">
+            <div class="gallery-track" id="gallery-sys-perception">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/ms-field-test.mp4" data-demo data-title="Long-Range RGB–Thermal–Laser Active Perception · Field test" data-description="Outdoor field test: the pan–tilt sensing head mounted on an elevated deck, operated from a mobile workstation for day/night long-range measurement." aria-label="Play field test video">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/ms-field-test.jpg" width="1280" height="720" alt="Pan–tilt sensing head on an elevated deck with an operator at a mobile workstation" loading="lazy" decoding="async">
+                    <video muted playsinline loop preload="none" data-src="/assets/research/systems/ms-field-test.mp4" aria-hidden="true"></video>
+                  </span>
+                </a>
+                <figcaption>Field test · Long-range deployment</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/ms-turntable.jpg" data-zoom data-title="Long-Range RGB–Thermal–Laser Active Perception · Pan–tilt turntable" data-description="Heavy-duty sealed pan–tilt turntable during assembly, with custom control boards and wiring exposed." aria-label="Enlarge pan–tilt turntable photo">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/ms-turntable.jpg" width="1200" height="1600" alt="Large white pan–tilt turntable under assembly with control boards exposed" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Heavy-duty pan–tilt turntable · assembly</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/ms-payload.jpg" data-zoom data-title="Long-Range RGB–Thermal–Laser Active Perception · Sensor payload" data-description="Integrated sensor payload: long-focus zoom optics, camera modules, serial–Ethernet device server, and network switch." aria-label="Enlarge sensor payload photo">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/ms-payload.jpg" width="1200" height="1600" alt="Open enclosure with long-focus zoom lens, camera module, serial device server, and network switch" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Sensor payload · zoom optics &amp; serial–Ethernet I/O</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/ms-zoom-lens.jpg" data-zoom data-title="Long-Range RGB–Thermal–Laser Active Perception · Motorized zoom lens" data-description="Motorized long-focus zoom lens with focus and zoom drives and its control board on the bench." aria-label="Enlarge motorized zoom lens photo">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/ms-zoom-lens.jpg" width="900" height="1600" alt="Motorized long-focus zoom lens with control board on a desk" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Motorized zoom lens &amp; control board</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/ms-control.jpg" data-zoom data-title="Long-Range RGB–Thermal–Laser Active Perception · Control electronics" data-description="Turntable control electronics: motor driver and power boards with a serial–Ethernet server for unified network control." aria-label="Enlarge control electronics photo">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/ms-control.jpg" width="1200" height="1600" alt="Control boards, power electronics, and serial device server inside the turntable" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Control electronics · serial-to-TCP</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="system-body">
+            <h3>Long-Range All-Weather RGB–Thermal–Laser Active Perception System</h3>
+            <p class="system-meta"><time>2020 – 2022</time> · System designer · M.Eng. thesis</p>
+            <ul>
+              <li>Designed and integrated a sealed pan–tilt sensing head (0.01° control) carrying a <strong>10–860 mm zoom RGB camera, 640×512 LWIR thermal camera, and 1535 nm eye-safe laser rangefinder</strong> with an NVIDIA Jetson AGX Xavier; all devices unified over Ethernet (RTSP video, serial-to-TCP control).</li>
+              <li>Built a multi-threaded C++/Qt real-time stack; proposed GAN-based RGB–thermal fusion and edge-prior segmentation (HED features injected into DeepLabv3); <strong>≤0.5 m height error within 5.6 km</strong> and ≤1.5 m within 9.3 km in day/night field tests on 72 targets (patent).</li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
     <section id="background" class="background" aria-labelledby="background-title">
