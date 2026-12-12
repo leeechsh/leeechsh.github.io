@@ -295,6 +295,34 @@ main > section { margin-bottom: 1.875rem }
   .education-row { grid-template-columns: 6.25rem 1fr; gap: 8px }
   .dialog-bar, .dialog-details { padding: 10px 12px }
 }
+/* Hardware & Systems, education, contact additions */
+.emails { display: grid; justify-items: center; gap: 1px }
+.emails .email { font-size: .95rem }
+.socials .cv-link { display: inline-flex; width: auto; gap: 4px; padding: 0 .7rem 0 .55rem; height: 2rem; border: 1.5px solid currentColor; border-radius: 20px; font-size: .9rem; font-weight: 650; letter-spacing: .03em }
+.socials .cv-link svg { width: 1.15rem; height: 1.15rem }
+.socials .cv-link:hover { text-decoration: none; background: var(--tint) }
+.systems-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
+.system-card { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 9px; background: var(--page); overflow: hidden }
+.system-card > .media-frame { aspect-ratio: 16/9; background: #fff; border-bottom: 1px solid var(--rule); cursor: zoom-in }
+.system-card > .media-frame { overflow: hidden }
+.system-card > .media-frame img { position: absolute; inset: 0; object-fit: contain }
+.system-body { padding: 13px 16px 15px }
+.system-body h3 { font-size: 1.05rem; letter-spacing: -.015em }
+.system-meta { color: var(--muted); font-size: .84rem; margin: 3px 0 8px }
+.system-meta time { color: var(--accent); font-weight: 600 }
+.system-body p:not(.system-meta), .system-body li { font-size: .93rem; line-height: 1.5 }
+.system-body ul { padding-left: 1.1rem }
+.system-body li + li { margin-top: 5px }
+.education-row strong { display: block; color: var(--heading); font-weight: 620; line-height: 1.4 }
+.education-row small { display: block; color: var(--muted); font-size: .88rem; line-height: 1.45 }
+.background-sub { font-size: 1.1rem; margin: 22px 0 12px }
+@media(max-width:600px) {
+  .systems-list { grid-template-columns: 1fr; gap: 12px }
+  .profile .emails { grid-area: email; justify-items: start }
+  .profile .emails .email { grid-area: auto; font-size: .86rem; line-height: 1.35 }
+  #navigation { grid-template-columns: repeat(3, auto) }
+  .socials .cv-link { height: 30px; padding: 0 .55rem 0 .45rem; font-size: .82rem }
+}
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior: auto }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important }
