@@ -306,6 +306,11 @@ main > section { margin-bottom: 1.875rem }
 .system-card > .media-frame { aspect-ratio: 16/9; background: #fff; border-bottom: 1px solid var(--rule); cursor: zoom-in }
 .system-card > .media-frame { overflow: hidden }
 .system-card > .media-frame img { position: absolute; inset: 0; object-fit: contain }
+.system-card .paper-gallery { border-bottom: 1px solid var(--rule); background: var(--page) }
+.system-card .paper-media { border-radius: 0 }
+.system-card .paper-visual { border: 0; border-bottom: 1px solid var(--rule) }
+.system-card .gallery-slide figcaption { padding-left: 14px }
+.system-card .paper-gallery > .media-pagination { right: 6px }
 .system-body { padding: 13px 16px 15px }
 .system-body h3 { font-size: 1.05rem; letter-spacing: -.015em }
 .system-meta { color: var(--muted); font-size: .84rem; margin: 3px 0 8px }

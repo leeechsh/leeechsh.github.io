@@ -17,7 +17,7 @@
   <link rel="icon" href="/images/avatar-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/images/avatar-icon.png">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/research.cn.css?v=20261212">
+  <link rel="stylesheet" href="/assets/css/research.cn.css?v=20261212b">
   <script src="/assets/js/research.cn.js?v=20261210" defer></script>
 </head>
 <body id="top">
@@ -43,7 +43,7 @@
     <a class="portrait" href="/images/avatar.jpg" data-zoom data-title="Chunshen Li" aria-label="查看 Chunshen Li 的头像">
       <img src="/images/avatar.jpg" width="160" height="160" fetchpriority="high" alt="Chunshen Li">
     </a>
-    <div class="emails"><a class="email" href="mailto:leeechsh@hust.edu.cn">leeechsh@hust.edu.cn</a><a class="email" href="mailto:leeechsh@foxmail.com">leeechsh@foxmail.com</a></div>
+    <div class="emails"><a class="email" href="mailto:leeechsh@foxmail.com">leeechsh@foxmail.com</a></div>
     <div class="socials">
       <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=iB-gkLUAAAAJ&amp;hl=zh-CN" title="谷歌学术" aria-label="谷歌学术"><svg><use href="#i-scholar"/></svg></a>
       <a target="_blank" rel="noopener" href="https://orcid.org/0000-0002-6350-9600" title="ORCID" aria-label="ORCID"><svg><use href="#i-orcid"/></svg></a>
@@ -67,7 +67,7 @@
     <section id="about-me" aria-labelledby="intro-title">
       <div class="section-head"><h2 id="intro-title">个人简介</h2></div>
       <p>我是<a target="_blank" rel="noopener" href="https://www.hust.edu.cn/">华中科技大学</a>电子信息与通信学院的博士研究生，师从<a target="_blank" rel="noopener" href="https://metaiot.group/weiwang.html">王巍教授</a>，是 <a target="_blank" rel="noopener" href="https://metaiot.group/team/">MetaIoT 课题组</a>成员，预计 2027 年 3 月毕业。</p>
-      <p>我的研究方向是<strong>面向机器人与智能感知的全栈毫米波雷达感知</strong>。我搭建了论文背后的雷达–激光雷达–IMU 硬件平台和原始 ADC 数据链路，并研究<strong>物理感知的算法</strong>，包括无标靶雷达–惯性标定、概率雷达配准与建图、面向具身智能的激光雷达到雷达仿真，以及车载雷达干扰抑制。我还负责了南方电网 52 个终端的低功耗射频物联网系统的硬件与现场部署。</p>
+      <p>我的研究方向是<strong>面向机器人与智能感知的全栈毫米波雷达感知</strong>，涵盖自研雷达–激光雷达–IMU 硬件平台与 ROS 2 原始 ADC 数据链路，以及<strong>物理感知的算法</strong>，包括无标靶雷达–惯性标定、概率雷达配准与建图、面向具身智能的激光雷达到雷达仿真与车载雷达干扰抑制。自研多传感器雷达平台与工业级射频系统详见下方<a href="#systems">硬件与系统</a>。</p>
       <p>此前，我在武汉理工大学获得交通运输工程硕士学位，在武汉大学计算机学院获得计算机科学与技术学士学位。</p>
     </section>
     <section id="projects" class="projects" aria-labelledby="project-title">
@@ -81,13 +81,21 @@
         </div>
         <div class="film-shell"><div class="film-window" role="region" aria-label="循环滚动的研究项目"><div class="film-track">
           <div class="film-sequence">
-            <a class="film-card film-full-frame" href="/assets/research/projects/raforge-driving-full-frame.mp4" data-demo data-title="RaForge" data-description="RaForge 结合物理先验与扩散模型，由激光雷达几何生成雷达距离–方位谱。四个画面同步展示 CARLA 驾驶序列。" data-project="https://shengpeng.wang/raforge/" aria-label="观看 RaForge 演示">
+            <a class="film-card film-full-frame" href="/assets/research/projects/raforge-driving-full-frame.mp4" data-demo data-title="RaForge · 驾驶仿真" data-description="RaForge 结合物理先验与扩散模型，由激光雷达几何生成雷达距离–方位谱。四个画面同步展示 CARLA 驾驶序列。" data-project="https://shengpeng.wang/raforge/" aria-label="观看 RaForge 驾驶仿真演示">
               <span class="media-frame">
                 <img src="/assets/research/projects/raforge-driving-full-frame.webp" width="1280" height="720" alt="CARLA 驾驶序列中同步的激光雷达、相机与仿真雷达画面" loading="lazy" decoding="async">
                 <video muted loop playsinline preload="none" data-src="/assets/research/projects/raforge-driving-full-frame.mp4" aria-hidden="true"></video>
                 <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
               </span>
-              <span class="film-copy"><strong>RaForge</strong><small>激光雷达到雷达的生成</small></span>
+              <span class="film-copy"><strong>RaForge · 驾驶</strong><small>CARLA 激光雷达到雷达仿真</small></span>
+            </a>
+            <a class="film-card film-full-frame" href="/assets/research/papers/raforge-manipulation-full-frame.mp4" data-demo data-title="RaForge · 机械臂操作仿真" data-description="LIBERO 机械臂桌面操作任务下对比四种雷达配置，同步展示相机、激光雷达、多普勒–方位谱与距离–方位谱。" data-project="https://shengpeng.wang/raforge/" aria-label="观看 RaForge 机械臂操作仿真演示">
+              <span class="media-frame">
+                <img src="/assets/research/papers/raforge-manipulation-full-frame.webp" width="2560" height="1440" alt="LIBERO 机械臂桌面操作任务下的四种雷达配置对比画面" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/papers/raforge-manipulation-full-frame.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RaForge · 具身操作</strong><small>LIBERO 具身智能雷达仿真</small></span>
             </a>
             <a class="film-card film-full-frame" href="/assets/research/papers/calibration-demo.mp4" data-demo data-title="RadarCalib · 标定演示" data-description="三个同步画面分别为 iKalibr 标定后建图、RadarCalib 标定后建图与激光雷达真值。" data-project="https://doi.org/10.1007/978-3-032-36984-0_32" aria-label="观看 RadarCalib 标定演示">
               <span class="media-frame">
@@ -97,12 +105,41 @@
               </span>
               <span class="film-copy"><strong>RadarCalib</strong><small>无标靶雷达–IMU 标定</small></span>
             </a>
-            <a class="film-card film-photo" href="/assets/research/projects/radarcalib-hardware.webp" data-zoom data-title="雷达–IMU 标定装置" data-description="RadarCalib 标定实验中，前向雷达与顶部 IMU 固定在同一刚性外壳内。" data-project="https://doi.org/10.1007/978-3-032-36984-0_32" aria-label="查看雷达–IMU 标定装置照片">
+            <a class="film-card" href="/assets/research/systems/multi-sensor-front.jpg" data-zoom data-title="多传感器级联与单芯片雷达平台" data-description="碳纤维多传感器机器人平台，集成 TI AWR2243 四芯片级联雷达、单芯片 TI 雷达、激光雷达、相机与 IMU。" aria-label="查看多传感器级联雷达平台照片">
+              <span class="media-frame">
+                <img src="/assets/research/systems/multi-sensor-front.jpg" width="1600" height="1572" alt="集成 TI AWR2243 级联雷达、单芯片雷达、激光雷达与相机的碳纤维平台正面照" loading="lazy" decoding="async">
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>多传感器雷达平台</strong><small>AWR2243 级联 + 激光雷达</small></span>
+            </a>
+            <a class="film-card" href="/assets/research/papers/ravf.mp4" data-demo data-title="RaVF" data-description="RaVF 从连续雷达帧中恢复折叠自身多普勒、占据预测与运动区域。" data-project="https://shengpeng.wang/RaVF/" aria-label="观看 RaVF 演示">
+              <span class="media-frame">
+                <img src="/assets/research/papers/ravf.webp" width="896" height="504" alt="RaVF 的折叠自身多普勒曲线与预测的运动区域" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/papers/ravf-preview.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RaVF</strong><small>雷达速度场</small></span>
+            </a>
+            <a class="film-card film-photo" href="/assets/research/projects/radarcalib-hardware.webp" data-zoom data-title="雷达–IMU 标定装置" data-description="RadarCalib 标定实验中，前向 TI AWR1843 雷达与顶部 MicroStrain IMU 固定在 3D 打印多槽位刚性外壳内。" data-project="https://doi.org/10.1007/978-3-032-36984-0_32" aria-label="查看雷达–IMU 标定装置照片">
               <span class="media-frame">
                 <img src="/assets/research/projects/radarcalib-hardware.webp" width="566" height="670" alt="标定装置上的前向雷达板与顶部 IMU" loading="lazy" decoding="async">
                 <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
               </span>
-              <span class="film-copy"><strong>雷达–IMU 标定装置</strong><small>RadarCalib 硬件</small></span>
+              <span class="film-copy"><strong>雷达–IMU 标定装置</strong><small>3D 打印精密夹具</small></span>
+            </a>
+            <a class="film-card" href="/assets/research/papers/mmmic-testbed.jpg" data-zoom data-title="mmMic · 车载多雷达测试台" data-description="车载 77 GHz TI IWR1443BOOST + DCA1000 EVM + Intel NUC 测试台，复现密集交通多雷达互干扰。" data-project="https://doi.org/10.1109/TMC.2025.3610963" aria-label="查看 mmMic 车载多雷达测试台照片">
+              <span class="media-frame">
+                <img src="/assets/research/papers/mmmic-testbed.jpg" width="1474" height="626" alt="TI 雷达板、Intel NUC 及实车前向与角雷达安装照" loading="lazy" decoding="async">
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>车载多雷达测试台</strong><small>mmMic 77 GHz 实测</small></span>
+            </a>
+            <a class="film-card" href="/assets/research/systems/grid-deployment.jpg" data-zoom data-title="南方电网低功耗射频物联网现场部署" data-description="山区分布式光伏电站现场部署的低功耗射频传感终端与多天线通信网关。" aria-label="查看南方电网射频物联网现场部署图">
+              <span class="media-frame">
+                <img src="/assets/research/systems/grid-deployment.jpg" width="1600" height="548" alt="山区光伏电站现场安装的低功耗射频终端与多天线网关照片" loading="lazy" decoding="async">
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>电网射频物联网</strong><small>52 终端 · 山区现场部署</small></span>
             </a>
             <a class="film-card" href="/assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP" data-description="RNP-ICP 系统框图：从雷达原生点置信与空间–多普勒似然到责任加权配准。" aria-label="放大 RNP-ICP 系统框图">
               <span class="media-frame">
@@ -118,14 +155,6 @@
                 <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
               </span>
               <span class="film-copy"><strong>V2X 综述</strong><small>协同感知工作流程</small></span>
-            </a>
-            <a class="film-card" href="/assets/research/papers/ravf.mp4" data-demo data-title="RaVF" data-description="RaVF 从连续雷达帧中恢复折叠自身多普勒、占据预测与运动区域。" data-project="https://shengpeng.wang/RaVF/" aria-label="观看 RaVF 演示">
-              <span class="media-frame">
-                <img src="/assets/research/papers/ravf.webp" width="896" height="504" alt="RaVF 的折叠自身多普勒曲线与预测的运动区域" loading="lazy" decoding="async">
-                <video muted loop playsinline preload="none" data-src="/assets/research/papers/ravf-preview.mp4" aria-hidden="true"></video>
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>RaVF</strong><small>雷达速度场</small></span>
             </a>
           </div>
         </div></div></div>
@@ -428,39 +457,153 @@
       <div class="section-head"><h2 id="systems-title">硬件与系统</h2></div>
       <div class="systems-list">
         <article class="system-card">
-          <a class="media-frame" href="/assets/research/projects/radarcalib-hardware.webp" data-zoom data-title="雷达–IMU–激光雷达机器人平台" data-description="RadarCalib 实验中，前向雷达与顶部 IMU 安装在同一个 3D 打印的刚性外壳中。" aria-label="放大雷达–IMU 平台照片">
-            <img src="/assets/research/projects/radarcalib-hardware.webp" width="566" height="670" alt="标定平台上的前向雷达板与顶部 IMU" loading="lazy" decoding="async">
-          </a>
+          <div class="paper-gallery" role="group" aria-label="多传感器级联雷达平台媒体">
+            <div class="gallery-track" id="gallery-sys-multisensor">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/multi-sensor-front.jpg" data-zoom data-title="多传感器级联与单芯片雷达平台 · 正面视图" data-description="碳纤维多传感器机器人平台，集成 TI AWR2243 四芯片级联雷达、单芯片 TI 雷达、激光雷达、相机与 IMU。" aria-label="放大多传感器平台正面照">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/multi-sensor-front.jpg" width="1600" height="1572" alt="集成 TI AWR2243 四芯片级联雷达、单芯片雷达、激光雷达与相机的碳纤维平台正面照" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>正面视图 · 级联雷达 + 单芯片 + 激光雷达</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/multi-sensor-side.jpg" data-zoom data-title="多传感器平台 · 侧面等轴视图" data-description="刚性碳纤维支架侧视图，集成电源分配、雷达原始采集板及顶部激光雷达/相机。" aria-label="放大多传感器平台侧面照">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/multi-sensor-side.jpg" width="1600" height="1563" alt="碳纤维多传感器机器人平台侧面等轴照" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>碳纤维支架 · 侧面等轴视图</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/awr2243-cascade.jpg" data-zoom data-title="TI AWR2243 四芯片级联雷达" data-description="TI AWR2243 四芯片 4D 成像级联雷达天线阵列特写，配套实时原始数据采集链路。" aria-label="放大 TI AWR2243 级联雷达特写">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/awr2243-cascade.jpg" width="1600" height="1381" alt="TI AWR2243 四芯片级联雷达射频天线板特写" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>TI AWR2243 四芯片级联阵列</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/multi-sensor-lab.jpg" data-zoom data-title="多传感器平台 · 实验室联调" data-description="实验室环境下完成多传感器同步与多波形原始 ADC 数据采集验证。" aria-label="放大实验室联调照片">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/multi-sensor-lab.jpg" width="1600" height="1066" alt="实验室桌面上的多传感器雷达平台实拍" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>实验室集成与验证</figcaption>
+              </figure>
+            </div>
+          </div>
           <div class="system-body">
-            <h3>雷达–IMU–激光雷达机器人平台</h3>
-            <p class="system-meta"><time>2022 – 至今</time> · 硬件负责人 · RadarCalib、OmniRadar、RadarSimRAD</p>
-            <p>CAD 设计、3D 打印的多传感器支架，集成 TI AWR1843BOOST 雷达、禾赛 JT128 激光雷达、MicroStrain 3DM-GX5-45 IMU 和 NVIDIA Jetson；基于 ROS 2 同步采集原始 ADC、点云与 IMU 数据，并脚本化遍历 100 组 chirp 配置。</p>
+            <h3>多传感器级联与单芯片雷达平台</h3>
+            <p class="system-meta"><time>2022 – 2026</time> · 硬件负责人 · 实时原始数据采集</p>
+            <p>碳纤维多传感器机器人平台，集成 <strong>TI AWR2243 四芯片级联雷达</strong>、单芯片 TI 雷达（DCA1000 原始 ADC 采集）、激光雷达、相机与 IMU；搭建实时原始数据采集与 ROS 2 同步链路，并脚本化遍历 100 组 FMCW chirp 波形用于跨配置雷达感知评测。</p>
           </div>
         </article>
         <article class="system-card">
-          <a class="media-frame" href="/assets/research/papers/mmmic-testbed.jpg" data-zoom data-title="车载多雷达测试平台" data-description="mmMic 使用的 FMCW 测试平台（TI IWR1443BOOST 与 Intel NUC），以及安装在车头和车角的雷达。" aria-label="放大车载多雷达测试平台照片">
-            <img src="/assets/research/papers/mmmic-testbed.jpg" width="1474" height="626" alt="TI 雷达板与 Intel NUC，以及车头和车角安装雷达的汽车" loading="lazy" decoding="async">
-          </a>
+          <div class="paper-gallery" role="group" aria-label="雷达-IMU-激光雷达标定平台媒体">
+            <div class="gallery-track" id="gallery-sys-calib">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/projects/radarcalib-hardware.webp" data-zoom data-title="雷达–IMU 标定平台" data-description="RadarCalib 实验中，前向 TI AWR1843BOOST 雷达与顶部 MicroStrain 3DM-GX5-45 IMU 安装在 3D 打印刚性外壳中。" aria-label="放大 RadarCalib 标定平台照片">
+                  <span class="paper-visual">
+                    <img src="/assets/research/projects/radarcalib-hardware.webp" width="566" height="670" alt="标定平台上的前向雷达板与顶部 IMU" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>3D 打印雷达–IMU 平台 · RadarCalib</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/radarcalib-slots.jpg" data-zoom data-title="多槽位精密 CAD 夹具" data-description="3D 打印多槽位夹具俯视图，支持 MicroStrain 3DM-GX5-45 IMU 多种已知 CAD 外参真值位姿切换。" aria-label="放大多槽位 CAD 夹具俯视图">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/radarcalib-slots.jpg" width="1600" height="1200" alt="顶部安装 MicroStrain IMU 的多槽位 3D 打印夹具俯视图" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>多槽位 CAD 夹具与 MicroStrain IMU</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/radarcalib-1843.jpg" data-zoom data-title="TI AWR1843BOOST + DCA1000 EVM" data-description="77 GHz TI AWR1843BOOST 搭配 DCA1000 EVM，通过 ROS 2 同步采集原始 ADC 中频数据。" aria-label="放大 TI AWR1843BOOST 与 DCA1000 实物照">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/radarcalib-1843.jpg" width="1600" height="1555" alt="TI AWR1843BOOST 雷达与 DCA1000 采集板组合照" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>TI AWR1843BOOST + DCA1000 EVM</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="system-body">
+            <h3>雷达–IMU–激光雷达标定与感知平台</h3>
+            <p class="system-meta"><time>2022 – 2026</time> · 硬件负责人 · RadarCalib</p>
+            <p>CAD 设计、3D 打印的多槽位刚性支架，集成 TI AWR1843BOOST 雷达、禾赛 JT128 激光雷达、MicroStrain 3DM-GX5-45 IMU 与 NVIDIA Jetson；基于 ROS 2 同步采集原始 ADC、点云与 IMU 数据，并提供 CAD 精密标定真值。</p>
+          </div>
+        </article>
+        <article class="system-card">
+          <div class="paper-gallery" role="group" aria-label="车载多雷达测试平台媒体">
+            <div class="gallery-track" id="gallery-sys-mmmic">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/mmmic-testbed.jpg" data-zoom data-title="车载多雷达测试平台 · 硬件" data-description="mmMic 使用的 FMCW 测试平台（TI IWR1443BOOST、DCA1000 EVM 与 Intel NUC），以及安装在车头和车角的雷达。" aria-label="放大车载多雷达测试平台照片">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/mmmic-testbed.jpg" width="1474" height="626" alt="TI 雷达板与 Intel NUC，以及车头和车角安装雷达的汽车" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>TI IWR1443 + Intel NUC 与实车安装</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/mmmic-scenarios.jpg" data-zoom data-title="车载多雷达测试平台 · 实测场景" data-description="双向高速路、停车场和路口三种典型密集交通场景下的多雷达互干扰实测。" aria-label="放大 mmMic 交通实测场景图">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/mmmic-scenarios.jpg" width="2262" height="535" alt="高速路、停车场和路口多雷达干扰测试场景" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>高速、停车场与路口实测场景</figcaption>
+              </figure>
+            </div>
+          </div>
           <div class="system-body">
             <h3>车载多雷达测试平台</h3>
             <p class="system-meta">mmMic · 车载 77 GHz 雷达</p>
-            <p>基于 TI IWR1443BOOST、DCA1000 EVM 和 Intel NUC 的车载 77 GHz 雷达平台，在高速路、停车场和路口复现雷达之间的相互干扰。</p>
+            <p>基于 TI IWR1443BOOST、DCA1000 EVM 和 Intel NUC 的车载 77 GHz 雷达平台，在高速路、停车场和路口复现密集交通多雷达相互干扰。</p>
           </div>
         </article>
         <article class="system-card">
-          <div class="system-body">
-            <h3>级联雷达实时采集</h3>
-            <p class="system-meta">TI 毫米波雷达 · 原始数据采集</p>
-            <p>为 TI AWR2243 四芯片级联雷达搭建实时原始数据采集链路；熟悉单芯片 TI 开发板配合 DCA1000 的原始 ADC 采集，以及 mmWave Studio/SDK 的 chirp 配置。</p>
+          <div class="paper-gallery" role="group" aria-label="南方电网射频物联网系统媒体">
+            <div class="gallery-track" id="gallery-sys-grid">
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/grid-deployment.jpg" data-zoom data-title="南方电网射频物联网 · 现场部署" data-description="贵州山区分布式光伏电站现场部署的低功耗射频传感终端与多天线通信网关。" aria-label="放大现场部署照片">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/grid-deployment.jpg" width="1600" height="548" alt="山区光伏电站杆塔与支架上安装的射频终端与多天线网关" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>山区分布式光伏现场部署</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/grid-hardware.jpg" data-zoom data-title="南方电网射频物联网 · 自研硬件" data-description="自研低功耗射频感知电路板、户外防雨终端外壳与多天线通信网关。" aria-label="放大自研终端与网关硬件照片">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/grid-hardware.jpg" width="1600" height="744" alt="自研射频 PCB、低功耗传感终端与多天线网关实物照" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>自研 PCB、传感终端与多天线网关</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/grid-power-test.jpg" data-zoom data-title="南方电网射频物联网 · 功耗实测" data-description="实验室 Keysight 高精度万用表低功耗发射电流验证（17 dBm 峰值发射功耗 237.24 mW）。" aria-label="放大低功耗台架测试照片">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/grid-power-test.jpg" width="1600" height="1078" alt="Keysight 台式万用表测量低功耗射频终端工作电流" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>低功耗台架电流验证</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/grid-dashboard.jpg" data-zoom data-title="南方电网射频物联网 · 监控平台" data-description="覆盖 52 个现场节点的分布式光伏运行监测与边缘系统可视化平台。" aria-label="放大监控平台界面截图">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/grid-dashboard.jpg" width="1600" height="784" alt="分布式光伏物联网监测与边缘平台大屏界面" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>光伏运行监测与边缘大屏</figcaption>
+              </figure>
+            </div>
           </div>
-        </article>
-        <article class="system-card">
           <div class="system-body">
-            <h3>南方电网低功耗射频物联网系统</h3>
+            <h3>南方电网低功耗射频物联网与边缘 AI 系统</h3>
             <p class="system-meta"><time>2024 – 2026</time> · 硬件与边缘 AI 负责人</p>
             <ul>
-              <li>为山区分布式光伏电站设计并现场部署“终端–网关–边缘”三级系统，交付 2 台多天线网关和 52 个低功耗传感终端。</li>
-              <li>在瑞芯微 RK3588 NPU 上（RKLLM）部署检索增强的 Qwen3-1.7B 智能体，离线提供端侧决策建议，并对输出做规则安全校验。</li>
+              <li>针对山区地形遮挡与逆变器强电磁干扰，设计并现场部署“终端–网关–边缘”三级系统，交付 <strong>2 台多天线网关和 52 个低功耗传感终端</strong>（第三方检测：1.7 kbps 下 −144.8 dBm 灵敏度、8 频点跳频、30 节点 3 秒内并发上行、通信距离较 LoRa 提升 85%）。</li>
+              <li>在瑞芯微 <strong>RK3588 NPU（RKLLM）</strong> 上部署检索增强的 <strong>Qwen3-1.7B 智能体</strong>，离线提供端侧决策建议并对输出做规则安全校验。</li>
             </ul>
           </div>
         </article>
