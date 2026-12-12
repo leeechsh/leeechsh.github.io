@@ -256,6 +256,30 @@
                 </a>
                 <figcaption>实验装置与场景</figcaption>
               </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/projects/radarcalib-hardware.webp" data-zoom data-title="雷达–IMU 标定平台" data-description="RadarCalib 实验中，前向 TI AWR1843BOOST 雷达与顶部 MicroStrain 3DM-GX5-45 IMU 安装在 3D 打印刚性外壳中。" aria-label="放大 RadarCalib 标定平台照片">
+                  <span class="paper-visual">
+                    <img src="/assets/research/projects/radarcalib-hardware.webp" width="566" height="670" alt="标定平台上的前向雷达板与顶部 IMU" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>3D 打印雷达–IMU 平台</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/radarcalib-slots.jpg" data-zoom data-title="多槽位精密 CAD 夹具" data-description="3D 打印多槽位夹具俯视图，支持 MicroStrain 3DM-GX5-45 IMU 多种已知 CAD 外参真值位姿切换。" aria-label="放大多槽位 CAD 夹具俯视图">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/radarcalib-slots.jpg" width="1600" height="1200" alt="顶部安装 MicroStrain IMU 的多槽位 3D 打印夹具俯视图" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>多槽位 CAD 夹具与 MicroStrain IMU</figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/systems/radarcalib-1843.jpg" data-zoom data-title="TI AWR1843BOOST + DCA1000 EVM" data-description="77 GHz TI AWR1843BOOST 搭配 DCA1000 EVM，通过 ROS 2 同步采集原始 ADC 中频数据。" aria-label="放大 TI AWR1843BOOST 与 DCA1000 实物照">
+                  <span class="paper-visual">
+                    <img src="/assets/research/systems/radarcalib-1843.jpg" width="1600" height="1555" alt="TI AWR1843BOOST 雷达与 DCA1000 采集板组合照" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>TI AWR1843BOOST + DCA1000 EVM</figcaption>
+              </figure>
             </div>
           </div>
           <div class="paper-copy">
@@ -276,6 +300,14 @@
           <div class="paper-gallery" role="group" aria-label="mmMic 媒体">
             <div class="gallery-track" id="gallery-mmmic">
               <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="/assets/research/papers/mmmic-testbed.jpg" data-zoom data-title="mmMic · 实验平台" data-description="论文图 13：基于 TI IWR1443BOOST 与 Intel NUC 的 FMCW 实验平台，以及车载前向与角雷达。" data-project="https://doi.org/10.1109/TMC.2025.3610963" aria-label="放大 mmMic 实验平台照片">
+                  <span class="paper-visual">
+                    <img src="/assets/research/papers/mmmic-testbed.jpg" width="1474" height="626" alt="TI 雷达板与 Intel NUC，以及引擎盖上安装前向雷达和角雷达的汽车" loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>车载雷达平台</figcaption>
+              </figure>
+              <figure class="gallery-slide">
                 <a class="paper-media media-frame" href="/assets/research/papers/mmmic-overview.jpg" data-zoom data-title="Mitigating Interference for Automotive Millimeter-Wave Radar Perception in Dense Traffic Scenarios" data-description="论文图 7：mmMic 在时频域定位干扰并将其分离，修复目标信号后再进行二维 FFT 与 CFAR 检测。" data-project="https://doi.org/10.1109/TMC.2025.3610963" aria-label="放大 mmMic 系统框图">
                   <span class="paper-visual">
                     <img src="/assets/research/papers/mmmic-overview.jpg" width="2400" height="560" alt="mmMic 从原始中频信号到干扰定位、干扰分离、目标信号修复与无干扰输出的流程" loading="lazy" decoding="async">
@@ -290,14 +322,6 @@
                   </span>
                 </a>
                 <figcaption>测试场景</figcaption>
-              </figure>
-              <figure class="gallery-slide">
-                <a class="paper-media media-frame" href="/assets/research/papers/mmmic-testbed.jpg" data-zoom data-title="mmMic · 实验平台" data-description="论文图 13：基于 TI IWR1443BOOST 与 Intel NUC 的 FMCW 实验平台，以及车载前向与角雷达。" data-project="https://doi.org/10.1109/TMC.2025.3610963" aria-label="放大 mmMic 实验平台照片">
-                  <span class="paper-visual">
-                    <img src="/assets/research/papers/mmmic-testbed.jpg" width="1474" height="626" alt="TI 雷达板与 Intel NUC，以及引擎盖上安装前向雷达和角雷达的汽车" loading="lazy" decoding="async">
-                  </span>
-                </a>
-                <figcaption>实验平台</figcaption>
               </figure>
             </div>
           </div>
@@ -421,68 +445,6 @@
             <h3>多传感器级联与单芯片雷达平台</h3>
             <p class="system-meta"><time>2022 – 2026</time> · 硬件负责人 · 实时原始数据采集</p>
             <p>碳纤维多传感器机器人平台，集成 <strong>TI AWR2243 四芯片级联雷达</strong>、单芯片 TI 雷达（DCA1000 原始 ADC 采集）、激光雷达、相机与 IMU；搭建实时原始数据采集与 ROS 2 同步链路，并脚本化遍历 100 组 FMCW chirp 波形用于跨配置雷达感知评测。</p>
-          </div>
-        </article>
-        <article class="system-card">
-          <div class="paper-gallery" role="group" aria-label="雷达-IMU-激光雷达标定平台媒体">
-            <div class="gallery-track" id="gallery-sys-calib">
-              <figure class="gallery-slide">
-                <a class="paper-media media-frame" href="/assets/research/projects/radarcalib-hardware.webp" data-zoom data-title="雷达–IMU 标定平台" data-description="RadarCalib 实验中，前向 TI AWR1843BOOST 雷达与顶部 MicroStrain 3DM-GX5-45 IMU 安装在 3D 打印刚性外壳中。" aria-label="放大 RadarCalib 标定平台照片">
-                  <span class="paper-visual">
-                    <img src="/assets/research/projects/radarcalib-hardware.webp" width="566" height="670" alt="标定平台上的前向雷达板与顶部 IMU" loading="lazy" decoding="async">
-                  </span>
-                </a>
-                <figcaption>3D 打印雷达–IMU 平台 · RadarCalib</figcaption>
-              </figure>
-              <figure class="gallery-slide">
-                <a class="paper-media media-frame" href="/assets/research/systems/radarcalib-slots.jpg" data-zoom data-title="多槽位精密 CAD 夹具" data-description="3D 打印多槽位夹具俯视图，支持 MicroStrain 3DM-GX5-45 IMU 多种已知 CAD 外参真值位姿切换。" aria-label="放大多槽位 CAD 夹具俯视图">
-                  <span class="paper-visual">
-                    <img src="/assets/research/systems/radarcalib-slots.jpg" width="1600" height="1200" alt="顶部安装 MicroStrain IMU 的多槽位 3D 打印夹具俯视图" loading="lazy" decoding="async">
-                  </span>
-                </a>
-                <figcaption>多槽位 CAD 夹具与 MicroStrain IMU</figcaption>
-              </figure>
-              <figure class="gallery-slide">
-                <a class="paper-media media-frame" href="/assets/research/systems/radarcalib-1843.jpg" data-zoom data-title="TI AWR1843BOOST + DCA1000 EVM" data-description="77 GHz TI AWR1843BOOST 搭配 DCA1000 EVM，通过 ROS 2 同步采集原始 ADC 中频数据。" aria-label="放大 TI AWR1843BOOST 与 DCA1000 实物照">
-                  <span class="paper-visual">
-                    <img src="/assets/research/systems/radarcalib-1843.jpg" width="1600" height="1555" alt="TI AWR1843BOOST 雷达与 DCA1000 采集板组合照" loading="lazy" decoding="async">
-                  </span>
-                </a>
-                <figcaption>TI AWR1843BOOST + DCA1000 EVM</figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="system-body">
-            <h3>雷达–IMU–激光雷达标定与感知平台</h3>
-            <p class="system-meta"><time>2022 – 2026</time> · 硬件负责人 · RadarCalib</p>
-            <p>CAD 设计、3D 打印的多槽位刚性支架，集成 TI AWR1843BOOST 雷达、禾赛 JT128 激光雷达、MicroStrain 3DM-GX5-45 IMU 与 NVIDIA Jetson；基于 ROS 2 同步采集原始 ADC、点云与 IMU 数据，并提供 CAD 精密标定真值。</p>
-          </div>
-        </article>
-        <article class="system-card">
-          <div class="paper-gallery" role="group" aria-label="车载多雷达测试平台媒体">
-            <div class="gallery-track" id="gallery-sys-mmmic">
-              <figure class="gallery-slide">
-                <a class="paper-media media-frame" href="/assets/research/papers/mmmic-testbed.jpg" data-zoom data-title="车载多雷达测试平台 · 硬件" data-description="mmMic 使用的 FMCW 测试平台（TI IWR1443BOOST、DCA1000 EVM 与 Intel NUC），以及安装在车头和车角的雷达。" aria-label="放大车载多雷达测试平台照片">
-                  <span class="paper-visual">
-                    <img src="/assets/research/papers/mmmic-testbed.jpg" width="1474" height="626" alt="TI 雷达板与 Intel NUC，以及车头和车角安装雷达的汽车" loading="lazy" decoding="async">
-                  </span>
-                </a>
-                <figcaption>TI IWR1443 + Intel NUC 与实车安装</figcaption>
-              </figure>
-              <figure class="gallery-slide">
-                <a class="paper-media media-frame" href="/assets/research/papers/mmmic-scenarios.jpg" data-zoom data-title="车载多雷达测试平台 · 实测场景" data-description="双向高速路、停车场和路口三种典型密集交通场景下的多雷达互干扰实测。" aria-label="放大 mmMic 交通实测场景图">
-                  <span class="paper-visual">
-                    <img src="/assets/research/papers/mmmic-scenarios.jpg" width="2262" height="535" alt="高速路、停车场和路口多雷达干扰测试场景" loading="lazy" decoding="async">
-                  </span>
-                </a>
-                <figcaption>高速、停车场与路口实测场景</figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="system-body">
-            <h3>车载多雷达测试平台</h3>
-            <p class="system-meta">mmMic · 车载 77 GHz 雷达</p>
-            <p>基于 TI IWR1443BOOST、DCA1000 EVM 和 Intel NUC 的车载 77 GHz 雷达平台，在高速路、停车场和路口复现密集交通多雷达相互干扰。</p>
           </div>
         </article>
         <article class="system-card">
