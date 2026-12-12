@@ -8,7 +8,7 @@
   const player = $('video', dialog);
   const compare = $('.mode-switch', dialog);
   const film = $('.film-window');
-  const strip = $('.film-sequence', film);
+  const strip = film && $('.film-sequence', film);
   const reelToggle = $('.reel-toggle');
   let observedFrame;
   let opener;
@@ -54,6 +54,7 @@
   }
 
   function setReelLabel() {
+    if (!reelToggle) return;
     $('span', reelToggle).textContent = reelPaused ? '继续滚动' : '暂停滚动';
     $('use', reelToggle).setAttribute('href', reelPaused ? '#i-play' : '#i-pause');
     reelToggle.setAttribute('aria-pressed', String(reelPaused));
@@ -67,8 +68,10 @@
     for (const link of $$('a', copy)) link.tabIndex = -1;
     return copy;
   }
-  strip.before(copyStrip());
-  strip.after(copyStrip());
+  if (film) {
+    strip.before(copyStrip());
+    strip.after(copyStrip());
+  }
 
   function measure() {
     const width = strip.getBoundingClientRect().width;
@@ -99,41 +102,44 @@
   }
 
   function refreshAnimation() {
+    if (!film) return;
     cancelAnimationFrame(animation);
     previousTime = undefined;
     if (onScreen && !document.hidden && !dialog.open && !reelPaused) animation = requestAnimationFrame(advance);
   }
 
-  measure();
-  new ResizeObserver(measure).observe(strip);
-  new IntersectionObserver(([entry]) => {
-    onScreen = entry.isIntersecting;
-    refreshAnimation();
-  }).observe(film);
-  film.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && hover.matches) pointerInside = true; });
-  film.addEventListener('pointerleave', () => { pointerInside = false; });
-  film.addEventListener('pointerdown', () => { touchInProgress = true; });
-  function releasePointer() {
-    if (!touchInProgress) return;
-    touchInProgress = false;
-    manualUntil = performance.now() + 1200;
-  }
-  window.addEventListener('pointerup', releasePointer);
-  window.addEventListener('pointercancel', releasePointer);
-  film.addEventListener('scrollend', () => { if (!touchInProgress) wrapScroll(); });
-  reelToggle.addEventListener('click', () => {
-    reelPaused = !reelPaused;
+  if (film) {
+    measure();
+    new ResizeObserver(measure).observe(strip);
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      refreshAnimation();
+    }).observe(film);
+    film.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && hover.matches) pointerInside = true; });
+    film.addEventListener('pointerleave', () => { pointerInside = false; });
+    film.addEventListener('pointerdown', () => { touchInProgress = true; });
+    function releasePointer() {
+      if (!touchInProgress) return;
+      touchInProgress = false;
+      manualUntil = performance.now() + 1200;
+    }
+    window.addEventListener('pointerup', releasePointer);
+    window.addEventListener('pointercancel', releasePointer);
+    film.addEventListener('scrollend', () => { if (!touchInProgress) wrapScroll(); });
+    reelToggle.addEventListener('click', () => {
+      reelPaused = !reelPaused;
+      setReelLabel();
+      refreshAnimation();
+    });
     setReelLabel();
-    refreshAnimation();
-  });
-  setReelLabel();
-  for (const button of $$('[data-step]')) button.addEventListener('click', () => {
-    manualUntil = performance.now() + 1600;
-    wrapScroll();
-    const spacing = parseFloat(getComputedStyle(strip).columnGap);
-    const distance = $('.film-card', strip).getBoundingClientRect().width + spacing;
-    film.scrollBy({left: Number(button.dataset.step) * distance, behavior: reduced.matches ? 'instant' : 'smooth'});
-  });
+    for (const button of $$('[data-step]')) button.addEventListener('click', () => {
+      manualUntil = performance.now() + 1600;
+      wrapScroll();
+      const spacing = parseFloat(getComputedStyle(strip).columnGap);
+      const distance = $('.film-card', strip).getBoundingClientRect().width + spacing;
+      film.scrollBy({left: Number(button.dataset.step) * distance, behavior: reduced.matches ? 'instant' : 'smooth'});
+    });
+  }
 
   function pagination(controls, step) {
     const bar = $('#media-pagination').content.firstElementChild.cloneNode(true);
@@ -406,7 +412,7 @@
     for (const event of ['pointerleave', 'blur']) link.addEventListener(event, () => { if (enlarged === link) dismissZoom(); });
   }
   window.addEventListener('scroll', dismissZoom, {passive: true});
-  film.addEventListener('scroll', () => {
+  if (film) film.addEventListener('scroll', () => {
     if (enlarged && film.contains(enlarged)) dismissZoom();
   }, {passive: true});
   $('.profile').addEventListener('scroll', dismissZoom, {passive: true});

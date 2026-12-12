@@ -7,7 +7,7 @@
   <meta name="author" content="Chunshen Li">
   <meta name="description" content="Chunshen Li, Ph.D. candidate at HUST, on full-stack millimeter-wave radar perception for robotics: radar hardware rigs, radar–inertial calibration, probabilistic registration, LiDAR-to-radar simulation, and interference mitigation.">
   <meta property="og:title" content="Chunshen Li · Full-stack mmWave radar perception">
-  <meta property="og:description" content="Research, hardware systems, project demos, and publications of Chunshen Li.">
+  <meta property="og:description" content="Research, publications, demos, and deployed projects of Chunshen Li.">
   <meta property="og:image" content="https://cslee.cc/images/avatar.jpg">
   <title>Chunshen Li · Research</title>
   <link rel="canonical" href="https://cslee.cc/">
@@ -17,8 +17,8 @@
   <link rel="icon" href="/images/avatar-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/images/avatar-icon.png">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/research.css?v=20261212b">
-  <script src="/assets/js/research.js?v=20261210" defer></script>
+  <link rel="stylesheet" href="/assets/css/research.css?v=20261212c">
+  <script src="/assets/js/research.js?v=20261212c" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#content">Skip to content</a>
@@ -52,11 +52,10 @@
     </div>
     <nav id="navigation" aria-label="Main navigation">
       <a href="#about-me" aria-current="location">About Me</a>
-      <a href="#projects">Projects</a>
+      <a href="#background">Education</a>
       <a href="#-news">News</a>
       <a href="#-publications">Publications</a>
-      <a href="#systems">Systems</a>
-      <a href="#background">Education</a>
+      <a href="#projects">Projects</a>
     </nav>
     <div class="profile-foot"><small>© 2026 Chunshen Li</small>
       <a href="/cn/" lang="zh-CN" hreflang="zh-CN">中文</a>
@@ -67,98 +66,23 @@
     <section id="about-me" aria-labelledby="intro-title">
       <div class="section-head"><h2 id="intro-title">About Me</h2></div>
       <p>I’m a Ph.D. candidate in the School of Electronic Information and Communications at <a target="_blank" rel="noopener" href="https://english.hust.edu.cn/">Huazhong University of Science and Technology</a> (HUST), China, working with <a target="_blank" rel="noopener" href="https://metaiot.group/weiwang.html">Prof. Wei Wang</a> in the <a target="_blank" rel="noopener" href="https://metaiot.group/team/">MetaIoT group</a>. I expect to graduate in March 2027.</p>
-      <p>My research focuses on <strong>full-stack millimeter-wave radar perception for robotics and sensing AI</strong>, spanning custom radar–LiDAR–IMU hardware rigs and ROS 2 raw-ADC pipelines to <strong>physics-aware algorithms</strong> for target-free radar–inertial calibration, probabilistic registration and mapping, LiDAR-to-radar simulation for embodied AI, and automotive radar interference mitigation. See <a href="#systems">Hardware &amp; Systems</a> below for my multi-sensor radar rigs and field-deployed industrial RF systems.</p>
+      <p>My research focuses on <strong>full-stack millimeter-wave radar perception for robotics and sensing AI</strong>, spanning custom radar–LiDAR–IMU hardware rigs and ROS 2 raw-ADC pipelines to <strong>physics-aware algorithms</strong> for target-free radar–inertial calibration, probabilistic registration and mapping, LiDAR-to-radar simulation for embodied AI, and automotive radar interference mitigation. See <a href="#projects">Projects</a> below for my multi-sensor radar platforms and field-deployed industrial RF systems.</p>
       <p>Before joining HUST, I earned an M.Eng. in Transportation Engineering from Wuhan University of Technology and a B.E. in Computer Science and Technology from Wuhan University.</p>
     </section>
-    <section id="projects" class="projects" aria-labelledby="project-title">
-      <div class="wrap">
-        <div class="section-head"><h2 id="project-title">Projects</h2>
-          <div class="reel-controls js-only" aria-label="Project reel controls">
-            <button type="button" class="reel-toggle" aria-pressed="false"><svg><use href="#i-pause"/></svg><span>Pause reel</span></button>
-            <button type="button" data-step="-1" aria-label="Previous project"><svg><use href="#i-prev"/></svg></button>
-            <button type="button" data-step="1" aria-label="Next project"><svg><use href="#i-next"/></svg></button>
-          </div>
-        </div>
-        <div class="film-shell"><div class="film-window" role="region" aria-label="Looping research project reel"><div class="film-track">
-          <div class="film-sequence">
-            <a class="film-card film-full-frame" href="/assets/research/projects/raforge-driving-full-frame.mp4" data-demo data-title="RaForge · Driving" data-description="RaForge combines a physics-based prior with diffusion to generate radar range–azimuth spectra from LiDAR geometry. All four panels of the CARLA driving sequence are shown together." data-project="https://shengpeng.wang/raforge/" aria-label="Watch CARLA driving demo for RaForge">
-              <span class="media-frame">
-                <img src="/assets/research/projects/raforge-driving-full-frame.webp" width="1280" height="720" alt="Four synchronized LiDAR, camera, and simulated radar panels from the CARLA driving sequence" loading="lazy" decoding="async">
-                <video muted loop playsinline preload="none" data-src="/assets/research/projects/raforge-driving-full-frame.mp4" aria-hidden="true"></video>
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>RaForge · Driving</strong><small>CARLA LiDAR-to-radar simulation</small></span>
-            </a>
-            <a class="film-card film-full-frame" href="/assets/research/papers/raforge-manipulation-full-frame.mp4" data-demo data-title="RaForge · Manipulation" data-description="Four radar configurations compared side by side on a LIBERO robotic tabletop manipulation task, with synchronized camera, LiDAR, Doppler–azimuth, and range–azimuth views." data-project="https://shengpeng.wang/raforge/" aria-label="Watch LIBERO manipulation demo for RaForge">
-              <span class="media-frame">
-                <img src="/assets/research/papers/raforge-manipulation-full-frame.webp" width="2560" height="1440" alt="Four radar configurations with camera, LiDAR, and radar spectra on a LIBERO robotic manipulation task" loading="lazy" decoding="async">
-                <video muted loop playsinline preload="none" data-src="/assets/research/papers/raforge-manipulation-full-frame.mp4" aria-hidden="true"></video>
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>RaForge · Manipulation</strong><small>LIBERO embodied radar simulation</small></span>
-            </a>
-            <a class="film-card film-full-frame" href="/assets/research/papers/calibration-demo.mp4" data-demo data-title="RadarCalib · Calibration demo" data-description="Three synchronized views compare mapping after iKalibr calibration, after RadarCalib calibration, and the LiDAR ground truth." data-project="https://doi.org/10.1007/978-3-032-36984-0_32" aria-label="Watch RadarCalib calibration demo">
-              <span class="media-frame">
-                <img src="/assets/research/papers/calibration-demo.webp" width="1536" height="568" alt="Mapping after iKalibr and RadarCalib calibration beside the LiDAR ground truth" loading="lazy" decoding="async">
-                <video muted loop playsinline preload="none" data-src="/assets/research/papers/calibration-demo.mp4" aria-hidden="true"></video>
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>RadarCalib</strong><small>Target-free radar–IMU calibration</small></span>
-            </a>
-            <a class="film-card" href="/assets/research/systems/multi-sensor-front.jpg" data-zoom data-title="Multi-sensor cascade &amp; single-chip radar rig" data-description="Carbon-fiber robotics rig integrating a TI AWR2243 four-chip cascade radar, single-chip TI radar with DCA1000, LiDAR, camera, and IMU." aria-label="View photograph of the multi-sensor cascade radar rig">
-              <span class="media-frame">
-                <img src="/assets/research/systems/multi-sensor-front.jpg" width="1600" height="1572" alt="Front view of the multi-sensor robotics rig with TI AWR2243 four-chip cascade radar, single-chip radar, LiDAR, and camera" loading="lazy" decoding="async">
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>Multi-sensor radar rig</strong><small>AWR2243 cascade + LiDAR + camera</small></span>
-            </a>
-            <a class="film-card" href="/assets/research/papers/ravf.mp4" data-demo data-title="RaVF" data-description="Folded ego Doppler, predicted occupancy, and moving regions recovered by RaVF from successive radar frames." data-project="https://shengpeng.wang/RaVF/" aria-label="Watch demo for RaVF">
-              <span class="media-frame">
-                <img src="/assets/research/papers/ravf.webp" width="896" height="504" alt="RaVF’s folded ego-Doppler curve and predicted moving regions" loading="lazy" decoding="async">
-                <video muted loop playsinline preload="none" data-src="/assets/research/papers/ravf-preview.mp4" aria-hidden="true"></video>
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>RaVF</strong><small>Radar velocity fields</small></span>
-            </a>
-            <a class="film-card film-photo" href="/assets/research/projects/radarcalib-hardware.webp" data-zoom data-title="Radar–IMU calibration rig" data-description="A front-facing TI AWR1843 radar and a top-mounted MicroStrain IMU share a 3D-printed multi-slot fixture in RadarCalib." data-project="https://doi.org/10.1007/978-3-032-36984-0_32" aria-label="View photograph of the radar–IMU calibration rig">
-              <span class="media-frame">
-                <img src="/assets/research/projects/radarcalib-hardware.webp" width="566" height="670" alt="The front-facing radar board and top-mounted IMU on the calibration rig" loading="lazy" decoding="async">
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>Radar–IMU calibration rig</strong><small>3D-printed CAD fixture</small></span>
-            </a>
-            <a class="film-card" href="/assets/research/papers/mmmic-testbed.jpg" data-zoom data-title="mmMic · Automotive multi-radar testbed" data-description="Vehicle-mounted 77 GHz TI IWR1443BOOST + DCA1000 EVM + Intel NUC testbed reproducing dense-traffic multi-radar mutual interference." data-project="https://doi.org/10.1109/TMC.2025.3610963" aria-label="View photograph of the mmMic automotive testbed">
-              <span class="media-frame">
-                <img src="/assets/research/papers/mmmic-testbed.jpg" width="1474" height="626" alt="TI radar board with Intel NUC and vehicle-mounted front and corner radars" loading="lazy" decoding="async">
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>Automotive radar testbed</strong><small>mmMic 77 GHz field rig</small></span>
-            </a>
-            <a class="film-card" href="/assets/research/systems/grid-deployment.jpg" data-zoom data-title="Power Grid RF IoT field deployment" data-description="Outdoor deployment of low-power RF sensing terminals and multi-antenna gateways across mountainous distributed photovoltaic stations." aria-label="View photographs of the Power Grid RF IoT deployment">
-              <span class="media-frame">
-                <img src="/assets/research/systems/grid-deployment.jpg" width="1600" height="548" alt="Three field photographs of low-power RF terminals and multi-antenna gateways deployed at mountainous photovoltaic stations" loading="lazy" decoding="async">
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>Power Grid RF IoT</strong><small>52 terminals · field deployment</small></span>
-            </a>
-            <a class="film-card" href="/assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP" data-description="RNP-ICP system diagram from radar-native point beliefs and spatial–Doppler likelihoods to responsibility-weighted registration." aria-label="Enlarge system diagram for RNP-ICP">
-              <span class="media-frame">
-                <img src="/assets/research/projects/rnp-icp.webp" width="2579" height="764" alt="RNP-ICP system diagram" loading="lazy" decoding="async">
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>RNP-ICP</strong><small>Probabilistic radar registration</small></span>
-            </a>
-            <a class="film-card" href="/assets/research/papers/v2x-figure-tour.mp4" data-demo data-title="V2X survey · Figure walkthrough" data-description="A guided look at the traffic scenarios and the collaboration workflow from the V2X cooperative perception survey." aria-label="Watch figure walkthrough for the V2X survey">
-              <span class="media-frame">
-                <img src="/assets/research/papers/v2x-figure-tour.webp" width="1280" height="720" alt="Illustrations of V2X traffic scenarios and the collaboration workflow" loading="lazy" decoding="async">
-                <video muted loop playsinline preload="none" data-src="/assets/research/papers/v2x-figure-tour.mp4" aria-hidden="true"></video>
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>V2X survey</strong><small>Cooperative perception workflow</small></span>
-            </a>
-          </div>
-        </div></div></div>
-      </div>
+    <section id="background" class="background" aria-labelledby="background-title">
+      <div class="section-head"><h2 id="background-title">Education</h2></div>
+      <div class="education-row"><time>2022 – 2027</time><div><strong>Ph.D., Electronic Information and Communications</strong><small>Huazhong University of Science and Technology · Advisor: Prof. Wei Wang · expected Mar 2027</small></div></div>
+      <div class="education-row"><time>2019 – 2022</time><div><strong>M.Eng., Transportation Engineering</strong><small>Wuhan University of Technology</small></div></div>
+      <div class="education-row"><time>2014 – 2019</time><div><strong>B.E., Computer Science and Technology</strong><small>Wuhan University</small></div></div>
+      <h3 class="background-sub">Honors</h3>
+      <ul class="award-timeline">
+        <li class="award-year"><span class="award-date">2024</span><ul class="award-items"><li><strong>Best Paper Award</strong>, ACM SenSys Workshop RFCom (co-author)</li></ul></li>
+        <li class="award-year"><span class="award-date">2022 – 2023</span><ul class="award-items"><li><strong>Zhixing Scholarship</strong>, Huazhong University of Science and Technology</li></ul></li>
+        <li class="award-year"><span class="award-date">2017</span><ul class="award-items"><li><strong>First Prize</strong>, 10th National College Student Information Security Contest</li></ul></li>
+        <li class="award-year"><span class="award-date">2016 – 2017</span><ul class="award-items"><li><strong>Outstanding Student Award &amp; Scholarship</strong>, Wuhan University</li></ul></li>
+      </ul>
+      <h3 class="background-sub">Service</h3>
+      <p>Reviewer for CVPR, ECCV, NeurIPS, ICLR, AAAI, IEEE Transactions on Mobile Computing, and IEEE Transactions on Intelligent Transportation Systems.</p>
     </section>
     <section id="-news" class="news" aria-labelledby="news-title">
       <div class="section-head"><h2 id="news-title">News</h2></div>
@@ -449,11 +373,20 @@
           </div>
         </article>
 
+        <article class="paper paper-text" id="paper-rfcom">
+          <div class="paper-copy">
+            <h3>A Unified Tunnel-diode Based Low Power Signal Waveform Transform Hardware for RF Computing</h3>
+            <p class="paper-summary">Low-power tunnel-diode hardware that transforms RF signal waveforms for RF computing.</p>
+            <p class="paper-authors">Huixin Dong, Liu Yang, Lehuan Yang, Zhiqing Luo, <strong>Chunshen Li</strong>, Xianan Zhang, Wei Wang</p>
+            <p class="paper-venue">ACM SenSys Workshop RFCom · 2024 <span>Best Paper Award</span></p>
+          </div>
+        </article>
+
         <p class="paper-note">* Equal contribution. † First student author and corresponding author.</p>
       </div>
     </section>
-    <section id="systems" class="systems" aria-labelledby="systems-title">
-      <div class="section-head"><h2 id="systems-title">Hardware &amp; Systems</h2></div>
+    <section id="projects" class="systems" aria-labelledby="systems-title">
+      <div class="section-head"><h2 id="systems-title">Projects</h2></div>
       <div class="systems-list">
         <article class="system-card">
           <div class="paper-gallery" role="group" aria-label="Multi-sensor cascade radar platform media">
@@ -670,20 +603,6 @@
           </div>
         </article>
       </div>
-    </section>
-    <section id="background" class="background" aria-labelledby="background-title">
-      <div class="section-head"><h2 id="background-title">Education</h2></div>
-      <div class="education-row"><time>2022 – 2027</time><div><strong>Ph.D., Electronic Information and Communications</strong><small>Huazhong University of Science and Technology · Advisor: Prof. Wei Wang · expected Mar 2027</small></div></div>
-      <div class="education-row"><time>2019 – 2022</time><div><strong>M.Eng., Transportation Engineering</strong><small>Wuhan University of Technology</small></div></div>
-      <div class="education-row"><time>2014 – 2019</time><div><strong>B.E., Computer Science and Technology</strong><small>Wuhan University</small></div></div>
-      <h3 class="background-sub">Honors</h3>
-      <ul class="award-timeline">
-        <li class="award-year"><span class="award-date">2022 – 2023</span><ul class="award-items"><li><strong>Zhixing Scholarship</strong>, Huazhong University of Science and Technology</li></ul></li>
-        <li class="award-year"><span class="award-date">2017</span><ul class="award-items"><li><strong>First Prize</strong>, 10th National College Student Information Security Contest</li></ul></li>
-        <li class="award-year"><span class="award-date">2016 – 2017</span><ul class="award-items"><li><strong>Outstanding Student Award &amp; Scholarship</strong>, Wuhan University</li></ul></li>
-      </ul>
-      <h3 class="background-sub">Service</h3>
-      <p>Reviewer for CVPR, ECCV, NeurIPS, ICLR, AAAI, IEEE Transactions on Mobile Computing, and IEEE Transactions on Intelligent Transportation Systems.</p>
     </section>
   </main>
   </div>

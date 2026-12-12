@@ -7,7 +7,7 @@
   <meta name="author" content="Chunshen Li">
   <meta name="description" content="华中科技大学博士研究生 Chunshen Li 的学术主页，介绍面向机器人的全栈毫米波雷达感知：雷达硬件平台、雷达–惯性标定、概率点云配准、激光雷达到雷达仿真与车载雷达干扰抑制。">
   <meta property="og:title" content="Chunshen Li · 全栈毫米波雷达感知">
-  <meta property="og:description" content="Chunshen Li 的研究项目、硬件系统、演示视频与发表论文。">
+  <meta property="og:description" content="Chunshen Li 的研究方向、发表论文、演示视频与落地项目。">
   <meta property="og:image" content="https://cslee.cc/images/avatar.jpg">
   <title>Chunshen Li · 学术主页</title>
   <link rel="canonical" href="https://cslee.cc/cn/">
@@ -17,8 +17,8 @@
   <link rel="icon" href="/images/avatar-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/images/avatar-icon.png">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/research.cn.css?v=20261212b">
-  <script src="/assets/js/research.cn.js?v=20261210" defer></script>
+  <link rel="stylesheet" href="/assets/css/research.cn.css?v=20261212c">
+  <script src="/assets/js/research.cn.js?v=20261212c" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#content">跳至正文</a>
@@ -52,11 +52,10 @@
     </div>
     <nav id="navigation" aria-label="主导航">
       <a href="#about-me" aria-current="location">个人简介</a>
-      <a href="#projects">研究项目</a>
+      <a href="#background">教育背景</a>
       <a href="#-news">最新动态</a>
       <a href="#-publications">发表论文</a>
-      <a href="#systems">硬件系统</a>
-      <a href="#background">教育背景</a>
+      <a href="#projects">项目经历</a>
     </nav>
     <div class="profile-foot"><small>© 2026 Chunshen Li</small>
       <a href="/" lang="en" hreflang="en">English</a>
@@ -67,98 +66,23 @@
     <section id="about-me" aria-labelledby="intro-title">
       <div class="section-head"><h2 id="intro-title">个人简介</h2></div>
       <p>我是<a target="_blank" rel="noopener" href="https://www.hust.edu.cn/">华中科技大学</a>电子信息与通信学院的博士研究生，师从<a target="_blank" rel="noopener" href="https://metaiot.group/weiwang.html">王巍教授</a>，是 <a target="_blank" rel="noopener" href="https://metaiot.group/team/">MetaIoT 课题组</a>成员，预计 2027 年 3 月毕业。</p>
-      <p>我的研究方向是<strong>面向机器人与智能感知的全栈毫米波雷达感知</strong>，涵盖自研雷达–激光雷达–IMU 硬件平台与 ROS 2 原始 ADC 数据链路，以及<strong>物理感知的算法</strong>，包括无标靶雷达–惯性标定、概率雷达配准与建图、面向具身智能的激光雷达到雷达仿真与车载雷达干扰抑制。自研多传感器雷达平台与工业级射频系统详见下方<a href="#systems">硬件与系统</a>。</p>
+      <p>我的研究方向是<strong>面向机器人与智能感知的全栈毫米波雷达感知</strong>，涵盖自研雷达–激光雷达–IMU 硬件平台与 ROS 2 原始 ADC 数据链路，以及<strong>物理感知的算法</strong>，包括无标靶雷达–惯性标定、概率雷达配准与建图、面向具身智能的激光雷达到雷达仿真与车载雷达干扰抑制。自研多传感器雷达平台与已部署的工业射频系统详见下方<a href="#projects">项目经历</a>。</p>
       <p>此前，我在武汉理工大学获得交通运输工程硕士学位，在武汉大学计算机学院获得计算机科学与技术学士学位。</p>
     </section>
-    <section id="projects" class="projects" aria-labelledby="project-title">
-      <div class="wrap">
-        <div class="section-head"><h2 id="project-title">研究项目</h2>
-          <div class="reel-controls js-only" aria-label="项目滚动控制">
-            <button type="button" class="reel-toggle" aria-pressed="false"><svg><use href="#i-pause"/></svg><span>暂停滚动</span></button>
-            <button type="button" data-step="-1" aria-label="上一个项目"><svg><use href="#i-prev"/></svg></button>
-            <button type="button" data-step="1" aria-label="下一个项目"><svg><use href="#i-next"/></svg></button>
-          </div>
-        </div>
-        <div class="film-shell"><div class="film-window" role="region" aria-label="循环滚动的研究项目"><div class="film-track">
-          <div class="film-sequence">
-            <a class="film-card film-full-frame" href="/assets/research/projects/raforge-driving-full-frame.mp4" data-demo data-title="RaForge · 驾驶仿真" data-description="RaForge 结合物理先验与扩散模型，由激光雷达几何生成雷达距离–方位谱。四个画面同步展示 CARLA 驾驶序列。" data-project="https://shengpeng.wang/raforge/" aria-label="观看 RaForge 驾驶仿真演示">
-              <span class="media-frame">
-                <img src="/assets/research/projects/raforge-driving-full-frame.webp" width="1280" height="720" alt="CARLA 驾驶序列中同步的激光雷达、相机与仿真雷达画面" loading="lazy" decoding="async">
-                <video muted loop playsinline preload="none" data-src="/assets/research/projects/raforge-driving-full-frame.mp4" aria-hidden="true"></video>
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>RaForge · 驾驶</strong><small>CARLA 激光雷达到雷达仿真</small></span>
-            </a>
-            <a class="film-card film-full-frame" href="/assets/research/papers/raforge-manipulation-full-frame.mp4" data-demo data-title="RaForge · 机械臂操作仿真" data-description="LIBERO 机械臂桌面操作任务下对比四种雷达配置，同步展示相机、激光雷达、多普勒–方位谱与距离–方位谱。" data-project="https://shengpeng.wang/raforge/" aria-label="观看 RaForge 机械臂操作仿真演示">
-              <span class="media-frame">
-                <img src="/assets/research/papers/raforge-manipulation-full-frame.webp" width="2560" height="1440" alt="LIBERO 机械臂桌面操作任务下的四种雷达配置对比画面" loading="lazy" decoding="async">
-                <video muted loop playsinline preload="none" data-src="/assets/research/papers/raforge-manipulation-full-frame.mp4" aria-hidden="true"></video>
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>RaForge · 具身操作</strong><small>LIBERO 具身智能雷达仿真</small></span>
-            </a>
-            <a class="film-card film-full-frame" href="/assets/research/papers/calibration-demo.mp4" data-demo data-title="RadarCalib · 标定演示" data-description="三个同步画面分别为 iKalibr 标定后建图、RadarCalib 标定后建图与激光雷达真值。" data-project="https://doi.org/10.1007/978-3-032-36984-0_32" aria-label="观看 RadarCalib 标定演示">
-              <span class="media-frame">
-                <img src="/assets/research/papers/calibration-demo.webp" width="1536" height="568" alt="iKalibr 与 RadarCalib 标定后的建图结果及激光雷达真值" loading="lazy" decoding="async">
-                <video muted loop playsinline preload="none" data-src="/assets/research/papers/calibration-demo.mp4" aria-hidden="true"></video>
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>RadarCalib</strong><small>无标靶雷达–IMU 标定</small></span>
-            </a>
-            <a class="film-card" href="/assets/research/systems/multi-sensor-front.jpg" data-zoom data-title="多传感器级联与单芯片雷达平台" data-description="碳纤维多传感器机器人平台，集成 TI AWR2243 四芯片级联雷达、单芯片 TI 雷达、激光雷达、相机与 IMU。" aria-label="查看多传感器级联雷达平台照片">
-              <span class="media-frame">
-                <img src="/assets/research/systems/multi-sensor-front.jpg" width="1600" height="1572" alt="集成 TI AWR2243 级联雷达、单芯片雷达、激光雷达与相机的碳纤维平台正面照" loading="lazy" decoding="async">
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>多传感器雷达平台</strong><small>AWR2243 级联 + 激光雷达</small></span>
-            </a>
-            <a class="film-card" href="/assets/research/papers/ravf.mp4" data-demo data-title="RaVF" data-description="RaVF 从连续雷达帧中恢复折叠自身多普勒、占据预测与运动区域。" data-project="https://shengpeng.wang/RaVF/" aria-label="观看 RaVF 演示">
-              <span class="media-frame">
-                <img src="/assets/research/papers/ravf.webp" width="896" height="504" alt="RaVF 的折叠自身多普勒曲线与预测的运动区域" loading="lazy" decoding="async">
-                <video muted loop playsinline preload="none" data-src="/assets/research/papers/ravf-preview.mp4" aria-hidden="true"></video>
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>RaVF</strong><small>雷达速度场</small></span>
-            </a>
-            <a class="film-card film-photo" href="/assets/research/projects/radarcalib-hardware.webp" data-zoom data-title="雷达–IMU 标定装置" data-description="RadarCalib 标定实验中，前向 TI AWR1843 雷达与顶部 MicroStrain IMU 固定在 3D 打印多槽位刚性外壳内。" data-project="https://doi.org/10.1007/978-3-032-36984-0_32" aria-label="查看雷达–IMU 标定装置照片">
-              <span class="media-frame">
-                <img src="/assets/research/projects/radarcalib-hardware.webp" width="566" height="670" alt="标定装置上的前向雷达板与顶部 IMU" loading="lazy" decoding="async">
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>雷达–IMU 标定装置</strong><small>3D 打印精密夹具</small></span>
-            </a>
-            <a class="film-card" href="/assets/research/papers/mmmic-testbed.jpg" data-zoom data-title="mmMic · 车载多雷达测试台" data-description="车载 77 GHz TI IWR1443BOOST + DCA1000 EVM + Intel NUC 测试台，复现密集交通多雷达互干扰。" data-project="https://doi.org/10.1109/TMC.2025.3610963" aria-label="查看 mmMic 车载多雷达测试台照片">
-              <span class="media-frame">
-                <img src="/assets/research/papers/mmmic-testbed.jpg" width="1474" height="626" alt="TI 雷达板、Intel NUC 及实车前向与角雷达安装照" loading="lazy" decoding="async">
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>车载多雷达测试台</strong><small>mmMic 77 GHz 实测</small></span>
-            </a>
-            <a class="film-card" href="/assets/research/systems/grid-deployment.jpg" data-zoom data-title="南方电网低功耗射频物联网现场部署" data-description="山区分布式光伏电站现场部署的低功耗射频传感终端与多天线通信网关。" aria-label="查看南方电网射频物联网现场部署图">
-              <span class="media-frame">
-                <img src="/assets/research/systems/grid-deployment.jpg" width="1600" height="548" alt="山区光伏电站现场安装的低功耗射频终端与多天线网关照片" loading="lazy" decoding="async">
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>电网射频物联网</strong><small>52 终端 · 山区现场部署</small></span>
-            </a>
-            <a class="film-card" href="/assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP" data-description="RNP-ICP 系统框图：从雷达原生点置信与空间–多普勒似然到责任加权配准。" aria-label="放大 RNP-ICP 系统框图">
-              <span class="media-frame">
-                <img src="/assets/research/projects/rnp-icp.webp" width="2579" height="764" alt="RNP-ICP 系统框图" loading="lazy" decoding="async">
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>RNP-ICP</strong><small>概率化雷达点云配准</small></span>
-            </a>
-            <a class="film-card" href="/assets/research/papers/v2x-figure-tour.mp4" data-demo data-title="V2X 综述 · 图示导览" data-description="导览 V2X 协同感知综述中的交通场景与协同工作流程插图。" aria-label="观看 V2X 综述图示导览">
-              <span class="media-frame">
-                <img src="/assets/research/papers/v2x-figure-tour.webp" width="1280" height="720" alt="V2X 交通场景与协同工作流程插图" loading="lazy" decoding="async">
-                <video muted loop playsinline preload="none" data-src="/assets/research/papers/v2x-figure-tour.mp4" aria-hidden="true"></video>
-                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              </span>
-              <span class="film-copy"><strong>V2X 综述</strong><small>协同感知工作流程</small></span>
-            </a>
-          </div>
-        </div></div></div>
-      </div>
+    <section id="background" class="background" aria-labelledby="background-title">
+      <div class="section-head"><h2 id="background-title">教育背景</h2></div>
+      <div class="education-row"><time>2022 – 2027</time><div><strong>博士，电子信息与通信学院</strong><small>华中科技大学 · 导师：王巍教授 · 预计 2027 年 3 月毕业</small></div></div>
+      <div class="education-row"><time>2019 – 2022</time><div><strong>硕士，交通运输工程</strong><small>武汉理工大学</small></div></div>
+      <div class="education-row"><time>2014 – 2019</time><div><strong>学士，计算机科学与技术</strong><small>武汉大学计算机学院</small></div></div>
+      <h3 class="background-sub">荣誉奖项</h3>
+      <ul class="award-timeline">
+        <li class="award-year"><span class="award-date">2024</span><ul class="award-items"><li><strong>最佳论文奖</strong>，ACM SenSys Workshop RFCom（合作者）</li></ul></li>
+        <li class="award-year"><span class="award-date">2022 – 2023</span><ul class="award-items"><li><strong>知行奖学金</strong>，华中科技大学</li></ul></li>
+        <li class="award-year"><span class="award-date">2017</span><ul class="award-items"><li><strong>一等奖</strong>，第十届全国大学生信息安全竞赛</li></ul></li>
+        <li class="award-year"><span class="award-date">2016 – 2017</span><ul class="award-items"><li><strong>优秀学生与优秀学生奖学金</strong>，武汉大学</li></ul></li>
+      </ul>
+      <h3 class="background-sub">学术服务</h3>
+      <p>担任 CVPR、ECCV、NeurIPS、ICLR、AAAI、IEEE TMC 和 IEEE T-ITS 审稿人。</p>
     </section>
     <section id="-news" class="news" aria-labelledby="news-title">
       <div class="section-head"><h2 id="news-title">最新动态</h2></div>
@@ -450,11 +374,20 @@
           </div>
         </article>
 
+        <article class="paper paper-text" id="paper-rfcom">
+          <div class="paper-copy">
+            <h3>A Unified Tunnel-diode Based Low Power Signal Waveform Transform Hardware for RF Computing</h3>
+            <p class="paper-summary">基于隧道二极管的低功耗射频信号波形变换硬件，用于射频计算。</p>
+            <p class="paper-authors">Huixin Dong, Liu Yang, Lehuan Yang, Zhiqing Luo, <strong>Chunshen Li</strong>, Xianan Zhang, Wei Wang</p>
+            <p class="paper-venue">ACM SenSys Workshop RFCom · 2024 <span>最佳论文奖</span></p>
+          </div>
+        </article>
+
         <p class="paper-note">* 表示共同第一作者；† 表示学生第一作者兼通讯作者。</p>
       </div>
     </section>
-    <section id="systems" class="systems" aria-labelledby="systems-title">
-      <div class="section-head"><h2 id="systems-title">硬件与系统</h2></div>
+    <section id="projects" class="systems" aria-labelledby="systems-title">
+      <div class="section-head"><h2 id="systems-title">项目经历</h2></div>
       <div class="systems-list">
         <article class="system-card">
           <div class="paper-gallery" role="group" aria-label="多传感器级联雷达平台媒体">
@@ -671,20 +604,6 @@
           </div>
         </article>
       </div>
-    </section>
-    <section id="background" class="background" aria-labelledby="background-title">
-      <div class="section-head"><h2 id="background-title">教育背景</h2></div>
-      <div class="education-row"><time>2022 – 2027</time><div><strong>博士，电子信息与通信学院</strong><small>华中科技大学 · 导师：王巍教授 · 预计 2027 年 3 月毕业</small></div></div>
-      <div class="education-row"><time>2019 – 2022</time><div><strong>硕士，交通运输工程</strong><small>武汉理工大学</small></div></div>
-      <div class="education-row"><time>2014 – 2019</time><div><strong>学士，计算机科学与技术</strong><small>武汉大学计算机学院</small></div></div>
-      <h3 class="background-sub">荣誉奖项</h3>
-      <ul class="award-timeline">
-        <li class="award-year"><span class="award-date">2022 – 2023</span><ul class="award-items"><li><strong>知行奖学金</strong>，华中科技大学</li></ul></li>
-        <li class="award-year"><span class="award-date">2017</span><ul class="award-items"><li><strong>一等奖</strong>，第十届全国大学生信息安全竞赛</li></ul></li>
-        <li class="award-year"><span class="award-date">2016 – 2017</span><ul class="award-items"><li><strong>优秀学生与优秀学生奖学金</strong>，武汉大学</li></ul></li>
-      </ul>
-      <h3 class="background-sub">学术服务</h3>
-      <p>担任 CVPR、ECCV、NeurIPS、ICLR、AAAI、IEEE TMC 和 IEEE T-ITS 审稿人。</p>
     </section>
   </main>
   </div>
