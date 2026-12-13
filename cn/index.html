@@ -17,8 +17,8 @@
   <link rel="icon" href="/images/avatar-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/images/avatar-icon.png">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/research.cn.css?v=20261212c">
-  <script src="/assets/js/research.cn.js?v=20261212c" defer></script>
+  <link rel="stylesheet" href="/assets/css/research.cn.css?v=20261213a">
+  <script src="/assets/js/research.cn.js?v=20261213a" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#content">跳至正文</a>
@@ -412,7 +412,87 @@
       </div>
     </section>
     <section id="projects" class="systems" aria-labelledby="systems-title">
-      <div class="section-head"><h2 id="systems-title">项目经历</h2></div>
+      <div class="section-head"><h2 id="systems-title">项目经历</h2>
+        <div class="reel-controls js-only" aria-label="项目胶片播放控件">
+            <button type="button" class="reel-toggle" aria-pressed="false"><svg><use href="#i-pause"/></svg><span>暂停滚动</span></button>
+            <button type="button" data-step="-1" aria-label="上一个项目"><svg><use href="#i-prev"/></svg></button>
+            <button type="button" data-step="1" aria-label="下一个项目"><svg><use href="#i-next"/></svg></button>
+          </div>
+      </div>
+      <div class="film-shell"><div class="film-window" role="region" aria-label="循环播放的研究项目胶片"><div class="film-track">
+          <div class="film-sequence">
+            <a class="film-card film-full-frame" href="/assets/research/projects/omniradar-spatial-enhancement.mp4" data-demo data-title="OmniRadar · 空间增强" data-description="在距离–方位、距离–多普勒和多普勒–方位三个视图中，并排对照原始输入、GRT 与 OmniRadar 的结果。" aria-label="播放 OmniRadar 空间增强完整演示">
+              <span class="media-frame">
+                <img src="/assets/research/projects/omniradar-spatial-enhancement.webp" width="768" height="432" alt="三列彩色雷达谱分别对应输入、GRT 和 OmniRadar" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/projects/omniradar-spatial-enhancement-preview.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>OmniRadar</strong><small>空间增强</small></span>
+            </a>
+            <a class="film-card film-photo" href="/assets/research/projects/rbmap-hardware.webp" data-zoom data-title="移动建图平台" data-description="实验室的轮式采集平台在同一支架上搭载了雷达采集板和激光雷达。" aria-label="查看移动建图平台实拍">
+              <span class="media-frame">
+                <img src="/assets/research/projects/rbmap-hardware.webp" width="1275" height="1700" alt="轮式雷达与激光雷达采集平台正面实拍" loading="lazy" decoding="async">
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>移动建图平台</strong><small>雷达与激光雷达采集装置</small></span>
+            </a>
+            <a class="film-card film-full-frame" href="/assets/research/projects/omniradar-progressive-mapping.mp4" data-demo data-title="OmniRadar · 渐进式建图" data-description="随传感器沿走廊移动，左侧展示激光雷达点云，右侧同步展示 OmniRadar 逐步构建的地图。" aria-label="播放 OmniRadar 渐进式建图完整演示">
+              <span class="media-frame">
+                <img src="/assets/research/projects/omniradar-progressive-mapping.webp" width="768" height="432" alt="走廊中的激光雷达点云与 OmniRadar 地图左右对照" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/projects/omniradar-progressive-mapping-preview.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>OmniRadar</strong><small>渐进式建图</small></span>
+            </a>
+            <a class="film-card film-full-frame" href="/assets/research/projects/raforge-driving-full-frame.mp4" data-demo data-title="RaForge" data-description="RaForge 将物理先验与扩散模型结合，从激光雷达几何信息生成雷达距离–方位谱。画面同步展示 CARLA 驾驶序列的四个原始窗口。" data-project="https://shengpeng.wang/raforge/" aria-label="播放 RaForge 演示">
+              <span class="media-frame">
+                <img src="/assets/research/projects/raforge-driving-full-frame.webp" width="1280" height="720" alt="CARLA 驾驶序列中的激光雷达、相机与雷达仿真四窗对照" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/projects/raforge-driving-full-frame.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RaForge</strong><small>从激光雷达生成雷达回波谱</small></span>
+            </a>
+            <a class="film-card" href="/assets/research/projects/radarsimrad.mp4" data-demo data-title="RadarSimRAD" data-description="在 LIBERO 操作任务中，同步展示机器人的相机画面和仿真的多普勒–方位谱。" aria-label="播放 RadarSimRAD 机器人操作雷达仿真">
+              <span class="media-frame">
+                <img src="/assets/research/projects/radarsimrad.webp" width="640" height="360" alt="机器人操作桌面物体，旁侧为仿真的雷达谱" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/projects/radarsimrad.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RadarSimRAD</strong><small>机器人操作中的雷达仿真</small></span>
+            </a>
+            <a class="film-card film-full-frame" href="/assets/research/projects/rbmap-ours-vs-lidar.mp4" data-demo data-title="RBMap · 与激光雷达对照" data-description="同一段运动轨迹下，左侧显示激光雷达参考地图，右侧显示 RBMap 估计的占据概率。" aria-label="播放 RBMap 与激光雷达对照完整演示">
+              <span class="media-frame">
+                <img src="/assets/research/projects/rbmap-ours-vs-lidar.webp" width="768" height="432" alt="激光雷达参考地图与 RBMap 占据概率图并排显示" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/projects/rbmap-ours-vs-lidar-preview.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RBMap</strong><small>与激光雷达对照</small></span>
+            </a>
+            <a class="film-card" href="/assets/research/projects/rbmap.mp4" data-demo data-comparison data-title="RBMap" data-description="连续雷达占据场沿传感器运动轨迹呈现走廊结构。" aria-label="播放 RBMap 雷达占据建图演示">
+              <span class="media-frame">
+                <img src="/assets/research/projects/rbmap-hero.webp" width="960" height="650" alt="蓝色与琥珀色的室内占据地图及传感器轨迹" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/projects/rbmap.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RBMap</strong><small>雷达占据建图</small></span>
+            </a>
+            <a class="film-card film-photo" href="/assets/research/projects/radarcalib-hardware.webp" data-zoom data-title="雷达与 IMU 标定装置" data-description="RadarCalib 标定实验将前向雷达与顶部的 IMU 固定在同一刚性外壳上。" data-project="https://doi.org/10.1007/978-3-032-36984-0_32" aria-label="查看雷达与 IMU 标定装置实拍">
+              <span class="media-frame">
+                <img src="/assets/research/projects/radarcalib-hardware.webp" width="566" height="670" alt="标定装置正面的雷达板与顶部的 IMU" loading="lazy" decoding="async">
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>雷达与 IMU 标定装置</strong><small>RadarCalib 实验设备</small></span>
+            </a>
+            <a class="film-card" href="/assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP" data-description="RNP-ICP 从雷达点的概率分布与空间–多普勒似然出发，按对应关系的后验概率加权完成配准。" aria-label="放大 RNP-ICP 系统图">
+              <span class="media-frame">
+                <img src="/assets/research/projects/rnp-icp.webp" width="2579" height="764" alt="RNP-ICP 从雷达点概率建模到空间–多普勒似然估计与加权配准的流程" loading="lazy" decoding="async">
+
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RNP-ICP</strong><small>概率雷达点云配准</small></span>
+            </a>
+          </div>
+        </div></div></div>
       <div class="systems-list">
         <article class="system-card">
           <div class="paper-gallery" role="group" aria-label="多传感器级联雷达平台媒体">

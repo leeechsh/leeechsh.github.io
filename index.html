@@ -17,8 +17,8 @@
   <link rel="icon" href="/images/avatar-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/images/avatar-icon.png">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/research.css?v=20261212c">
-  <script src="/assets/js/research.js?v=20261212c" defer></script>
+  <link rel="stylesheet" href="/assets/css/research.css?v=20261213a">
+  <script src="/assets/js/research.js?v=20261213a" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#content">Skip to content</a>
@@ -412,7 +412,87 @@
       </div>
     </section>
     <section id="projects" class="systems" aria-labelledby="systems-title">
-      <div class="section-head"><h2 id="systems-title">Projects</h2></div>
+      <div class="section-head"><h2 id="systems-title">Projects</h2>
+        <div class="reel-controls js-only" aria-label="Project reel controls">
+            <button type="button" class="reel-toggle" aria-pressed="false"><svg><use href="#i-pause"/></svg><span>Pause reel</span></button>
+            <button type="button" data-step="-1" aria-label="Previous project"><svg><use href="#i-prev"/></svg></button>
+            <button type="button" data-step="1" aria-label="Next project"><svg><use href="#i-next"/></svg></button>
+          </div>
+      </div>
+      <div class="film-shell"><div class="film-window" role="region" aria-label="Looping research project reel"><div class="film-track">
+          <div class="film-sequence">
+            <a class="film-card film-full-frame" href="/assets/research/projects/omniradar-spatial-enhancement.mp4" data-demo data-title="OmniRadar · Spatial enhancement" data-description="Raw input, GRT, and OmniRadar are shown side by side in the range–azimuth, range–Doppler, and Doppler–azimuth views." aria-label="Watch OmniRadar: Spatial enhancement">
+              <span class="media-frame">
+                <img src="/assets/research/projects/omniradar-spatial-enhancement.webp" width="768" height="432" alt="Three columns of radar spectra comparing the input, GRT, and OmniRadar" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/projects/omniradar-spatial-enhancement-preview.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>OmniRadar</strong><small>Spatial enhancement</small></span>
+            </a>
+            <a class="film-card film-photo" href="/assets/research/projects/rbmap-hardware.webp" data-zoom data-title="Mobile mapping rig" data-description="The lab’s wheeled acquisition platform carries radar capture boards and a LiDAR sensor on a shared frame." aria-label="View photograph of the mobile mapping rig">
+              <span class="media-frame">
+                <img src="/assets/research/projects/rbmap-hardware.webp" width="1275" height="1700" alt="Front view of the wheeled radar and LiDAR acquisition platform" loading="lazy" decoding="async">
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>Mobile mapping rig</strong><small>Radar and LiDAR hardware</small></span>
+            </a>
+            <a class="film-card film-full-frame" href="/assets/research/projects/omniradar-progressive-mapping.mp4" data-demo data-title="OmniRadar · Progressive mapping" data-description="As the sensor moves down a hallway, the LiDAR point cloud on the left and the evolving OmniRadar map on the right follow the same trajectory." aria-label="Watch OmniRadar: Progressive mapping">
+              <span class="media-frame">
+                <img src="/assets/research/projects/omniradar-progressive-mapping.webp" width="768" height="432" alt="A hallway point cloud beside the map built progressively by OmniRadar" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/projects/omniradar-progressive-mapping-preview.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>OmniRadar</strong><small>Progressive mapping</small></span>
+            </a>
+            <a class="film-card film-full-frame" href="/assets/research/projects/raforge-driving-full-frame.mp4" data-demo data-title="RaForge" data-description="RaForge combines a physics-based prior with diffusion to generate radar range–azimuth spectra from LiDAR geometry. All four panels of the original CARLA driving sequence are shown together." data-project="https://shengpeng.wang/raforge/" aria-label="Watch demo for RaForge">
+              <span class="media-frame">
+                <img src="/assets/research/projects/raforge-driving-full-frame.webp" width="1280" height="720" alt="Four synchronized LiDAR, camera, and simulated radar panels from the CARLA driving sequence" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/projects/raforge-driving-full-frame.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RaForge</strong><small>LiDAR-to-radar generation</small></span>
+            </a>
+            <a class="film-card" href="/assets/research/projects/radarsimrad.mp4" data-demo data-title="RadarSimRAD" data-description="A LIBERO manipulation sequence pairs the robot’s camera view with its simulated Doppler–azimuth spectrum." aria-label="Watch RadarSimRAD: Radar simulation for manipulation">
+              <span class="media-frame">
+                <img src="/assets/research/projects/radarsimrad.webp" width="640" height="360" alt="A robot manipulates objects on a table next to the simulated radar spectrum" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/projects/radarsimrad.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RadarSimRAD</strong><small>Radar simulation for manipulation</small></span>
+            </a>
+            <a class="film-card film-full-frame" href="/assets/research/projects/rbmap-ours-vs-lidar.mp4" data-demo data-title="RBMap · Comparison with LiDAR" data-description="The LiDAR reference map on the left and the RBMap occupancy probabilities on the right follow the same sensor trajectory." aria-label="Watch RBMap: Comparison with LiDAR">
+              <span class="media-frame">
+                <img src="/assets/research/projects/rbmap-ours-vs-lidar.webp" width="768" height="432" alt="LiDAR reference geometry beside the radar occupancy map estimated by RBMap" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/projects/rbmap-ours-vs-lidar-preview.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RBMap</strong><small>Comparison with LiDAR</small></span>
+            </a>
+            <a class="film-card" href="/assets/research/projects/rbmap.mp4" data-demo data-comparison data-title="RBMap" data-description="A continuous radar occupancy field reveals the hallway layout along the sensor’s trajectory." aria-label="Watch RBMap: Radar occupancy mapping">
+              <span class="media-frame">
+                <img src="/assets/research/projects/rbmap-hero.webp" width="960" height="650" alt="A blue and amber indoor occupancy map and sensor trajectory" loading="lazy" decoding="async">
+                <video muted loop playsinline preload="none" data-src="/assets/research/projects/rbmap.mp4" aria-hidden="true"></video>
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RBMap</strong><small>Radar occupancy mapping</small></span>
+            </a>
+            <a class="film-card film-photo" href="/assets/research/projects/radarcalib-hardware.webp" data-zoom data-title="Radar–IMU calibration rig" data-description="A front-facing radar and a top-mounted IMU share a rigid housing in RadarCalib’s calibration experiments." data-project="https://doi.org/10.1007/978-3-032-36984-0_32" aria-label="View photograph of the radar–imu calibration rig">
+              <span class="media-frame">
+                <img src="/assets/research/projects/radarcalib-hardware.webp" width="566" height="670" alt="The front-facing radar board and top-mounted IMU on the calibration rig" loading="lazy" decoding="async">
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>Radar–IMU calibration rig</strong><small>RadarCalib hardware</small></span>
+            </a>
+            <a class="film-card" href="/assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP" data-description="RNP-ICP system diagram from radar-native point beliefs and spatial–Doppler likelihoods to responsibility-weighted registration." aria-label="Enlarge system diagram for RNP-ICP">
+              <span class="media-frame">
+                <img src="/assets/research/projects/rnp-icp.webp" width="2579" height="764" alt="RNP-ICP system diagram from radar-native point beliefs and spatial–Doppler likelihoods to responsibility-weighted registration" loading="lazy" decoding="async">
+
+                <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+              </span>
+              <span class="film-copy"><strong>RNP-ICP</strong><small>Probabilistic radar registration</small></span>
+            </a>
+          </div>
+        </div></div></div>
       <div class="systems-list">
         <article class="system-card">
           <div class="paper-gallery" role="group" aria-label="Multi-sensor cascade radar platform media">
